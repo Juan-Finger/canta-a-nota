@@ -28,7 +28,8 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 #gato .o,#gato .b{display:none}#gato[data-m=espera] .espera,#gato[data-m=feliz] .feliz,#gato[data-m=bravo] .bravo{display:block}
 </style>
 <header><div><h1>Canta a nota</h1><p class="canta uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve uma">Ouve a nota e diz qual é.</p>
-<p class="canta inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve inter">Ouve duas notas e diz qual é o intervalo.</p></div>
+<p class="canta inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve inter">Ouve duas notas e diz qual é o intervalo.</p>
+<p class="canta escala">Ouve a primeira nota e canta a escala.</p><p class="ouve escala">Ouve a escala e diz qual é.</p></div>
 <svg id="gato" data-m="espera" viewBox="0 0 130 96" role="img" aria-label="Gato que reage ao teu canto">
 <path d="M18 96C10 60 18 40 22 8L46 28Q65 22 84 28L108 8C112 40 120 60 112 96Z" fill="#d9682f"/><path d="M84 28L108 8C112 40 120 60 112 96H88C98 70 96 44 84 28Z" fill="#b9501f"/>
 <path d="M27 19L41 31L28 36ZM103 19L89 31L102 36Z" fill="#ffc9a8"/><path d="M58 26V40M65 25V43M72 26V40" stroke="#8f3a12" stroke-width="4" stroke-linecap="round"/>
@@ -39,9 +40,10 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 
 <style>
 /* Cada modo e cada treino esconde o que é só do outro */
-[data-modo=canta] .ouve,[data-modo=ouve] .canta,[data-treino=uma] .inter,[data-treino=inter] .uma{display:none!important}
-.troca{display:flex;gap:10px;margin:0 0 10px}#palco{margin-top:14px}.troca button{flex:1}.troca [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-#notas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 18px}#notas button{border-color:var(--on);min-height:56px;padding:6px 4px;white-space:pre-line}[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}
+[data-modo=canta] .ouve,[data-modo=ouve] .canta,[data-treino=uma] .inter,[data-treino=uma] .escala,[data-treino=inter] .uma,[data-treino=inter] .escala,[data-treino=escala] .uma,[data-treino=escala] .inter,[data-treino=uma] #pedido,[data-treino=escala] #pauta{display:none!important}
+.troca{display:flex;gap:10px;margin:0 0 10px}#palco{margin-top:14px}.troca button{flex:1;padding:8px 4px;font-size:clamp(15px,4.4vw,17px)}.troca [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+#notas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 18px}#notas button{border-color:var(--on);min-height:56px;padding:6px 4px;white-space:pre-line}[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas{grid-template-columns:1fr 1fr}
+#pautaL{display:block;width:100%;max-width:520px;margin:auto;padding:0 10px;color:var(--on)}[data-treino=escala] #graf{height:clamp(170px,30vh,260px)}
 #pedido{margin:0;padding:0 18px 8px;font-size:24px;font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
 #notas .certa{background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1}#notas .errada{text-decoration:line-through}
 #palco{background:var(--panel);color:var(--on);border-radius:22px;overflow:hidden}
@@ -51,20 +53,21 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 #dica{min-height:62px;padding:8px 18px 14px;font-size:21px;font-weight:500;line-height:1.25;margin:0}
 #seg{height:10px;background:var(--line)}#seg i{display:block;height:100%;width:0;background:var(--ok)}
 #pauta{width:132px;height:84px;flex:none;color:var(--on);overflow:visible}
-#braco{display:block;width:100%;max-width:520px;margin:auto;padding:12px 10px 0}#braco[hidden]{display:none}#braco:not([hidden])+#dica,[data-treino=inter] #dica{min-height:76px}
+#braco{display:block;width:100%;max-width:520px;margin:auto;padding:12px 10px 0}#braco[hidden]{display:none}#braco:not([hidden])+#dica,[data-treino=inter] #dica,[data-treino=escala] #dica{min-height:76px}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:20px;min-height:56px}
 </style>
 <div class="troca" role="group" aria-label="Modo"><button id="mCanta">Cantar</button><button id="mOuve">Ouvir</button></div>
-<div class="troca" role="group" aria-label="Treino"><button id="tUma">Uma nota</button><button id="tInter">Intervalos</button></div>
+<div class="troca" role="group" aria-label="Treino"><button id="tUma">Uma nota</button><button id="tInter">Intervalos</button><button id="tEscala">Escalas</button></div>
 <section id="palco" aria-label="Treino">
-<div class="topo"><div><span class="uma">Nota tocada</span><span class="inter">Notas</span><b id="alvo">?</b></div><svg id="pauta" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta" style="text-align:right"><span>Tua voz</span><b id="voz">–</b></div></div>
-<p id="pedido" class="canta inter"></p>
+<div class="topo"><div><span class="uma">Nota tocada</span><span class="inter">Notas</span><span class="escala">Escala</span><b id="alvo">?</b></div><svg id="pauta" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta" style="text-align:right"><span>Tua voz</span><b id="voz">–</b></div></div>
+<svg id="pautaL" class="escala" viewBox="0 0 340 112" aria-hidden="true"></svg>
+<p id="pedido" class="canta"></p>
 <div id="notas" class="ouve" role="group" aria-label="Respostas"></div>
 <canvas id="graf" class="canta" role="img" aria-label="Gráfico da afinação: a faixa verde é a nota certa e a linha é a tua voz"></canvas>
 <div id="seg" class="canta" aria-hidden="true"><i></i></div>
 <svg id="braco" viewBox="0 0 340 112" role="img" hidden></svg>
 <p id="dica" role="status">Toca no botão, escuta e canta de volta.</p></section>
-<div class="acoes"><button id="ir">Ouvir e cantar</button><button id="rep" disabled>Ouvir de novo</button><button id="pul" disabled>Pular</button><button id="ref" class="ouve uma">Ouvir o dó</button></div>
+<div class="acoes"><button id="ir">Ouvir e cantar</button><button id="rep" disabled>Ouvir de novo</button><button id="pul" disabled>Pular</button><button id="ref" class="ouve uma">Ouvir o dó</button><button id="refEsc" class="canta escala" disabled>Ouvir a escala</button></div>
 
 <style>
 .placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin:0 0 20px}.placar div{padding:10px 4px;text-align:center}.placar b{display:block;font-size:32px;line-height:1.1;font-weight:600}
@@ -78,6 +81,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 <label>Altura da voz<select id="alt"><option value="51">Grave</option><option value="59" selected>Média</option><option value="66">Aguda</option><option value="0" hidden>Minha voz</option></select></label>
 <label>Notas<select id="pool"><option value="n">Só dó, ré, mi…</option><option value="t">Com sustenidos e bemóis</option></select></label>
 <label class="inter">Intervalos<select id="ints"><option value="tercas">Terças e quinta</option><option value="quinta">Até a quinta</option><option value="todos">Todos</option></select></label>
+<label class="escala">Tipos de escala<select id="esc"><option value="mm">Maior e menor</option><option value="todas">Com harmônica e melódica</option></select></label>
 <label class="inter">Direção<select id="dir"><option value="1">Acima</option><option value="-1">Abaixo</option><option value="0">Acima e abaixo</option></select></label>
 <label class="canta">Precisão<select id="prec"><option value="50">Fácil</option><option value="30">Médio</option><option value="15">Difícil</option></select></label></div>
 <div class="acoes"><button id="cal" class="canta">Achar minha altura</button><button id="ex" class="canta">Ver um exemplo</button><button id="pers" aria-expanded="false" aria-controls="visual">Personalizar</button><button id="off" hidden>Desligar microfone</button></div>
@@ -88,6 +92,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 <p class="nota">A principal é o fundo no tema claro e o destaque no escuro. A secundária é a do painel. Se ficar difícil de ler, o site ajusta o tom sozinho.</p>
 <div class="acoes"><button id="orig">Voltar às cores originais</button></div></section>
 <p class="nota canta">Vale cantar em qualquer oitava. O som é analisado aqui no aparelho: nada é gravado nem enviado.</p>
+<p class="nota ouve escala">Difícil? Presta atenção na terceira nota: na escala maior ela fica mais longe da primeira e soa mais clara. Só vale ponto acertar de primeira.</p>
 <p class="nota ouve inter">Difícil? Canta baixinho da primeira nota até a segunda e conta os passos. Só vale ponto acertar de primeira.</p>
 <p class="nota ouve uma">Difícil? Ouve o dó e compara com a nota. Só vale ponto acertar de primeira. Este modo não usa o microfone.</p>
 </main>
@@ -99,16 +104,16 @@ const escreve=(m,bemol)=>{const l=NATURAL.indexOf(pc(m));if(l>=0)return{m,l,a:0}
 const nomeDe=n=>LETRAS[n.l]+['♭','','♯'][n.a+1];
 let usaBemol=false;const nome=m=>nomeDe(escreve(m,usaBemol));
 const guarda=(k,v)=>{try{localStorage.setItem('canta-'+k,v)}catch{}},le=k=>{try{return localStorage.getItem('canta-'+k)}catch{return null}};
-let ctx,an,fluxo,buf,estado='parado',alvo=null,base=null,escAlvo=null,escBase=null,intervalo=null,centro=59,trilha=[],ult=[],seguro=0,quase=0,antes=0,errou=false,fim=0,calib=[],exemplo=0;
+let ctx,an,fluxo,buf,estado='parado',alvo=null,base=null,escAlvo=null,escBase=null,intervalo=null,seq=[],grau=0,tipo=null,centro=59,trilha=[],ult=[],seguro=0,quase=0,antes=0,errou=false,fim=0,calib=[],exemplo=0;
 let modo=le('modo')==='ouve'?'ouve':'canta';const ouve=()=>modo==='ouve';
-let treino=le('treino')==='inter'?'inter':'uma';const inter=()=>treino==='inter';
+let treino=['inter','escala'].includes(le('treino'))?le('treino'):'uma';const inter=()=>treino==='inter',escala=()=>treino==='escala';
 // Um placar para cada combinação de modo e treino. O texto é o nome com que o recorde fica guardado
-const RECORDE={'canta uma':'rc','ouve uma':'rc-ouve','canta inter':'rc-canta-inter','ouve inter':'rc-ouve-inter'},placar={};
+const RECORDE={'canta uma':'rc','ouve uma':'rc-ouve','canta inter':'rc-canta-inter','ouve inter':'rc-ouve-inter','canta escala':'rc-canta-escala','ouve escala':'rc-ouve-escala'},placar={};
 for(const k in RECORDE)placar[k]={ac:0,sq:0,rc:+le(RECORDE[k])||0};const qual=()=>modo+' '+treino;
 function mostraPlacar(){for(const i of['ac','sq','rc'])$(i).textContent=placar[qual()][i]}
 function ponto(){const p=placar[qual()];p.ac++;p.sq++;if(p.sq>p.rc){p.rc=p.sq;guarda(RECORDE[qual()],p.rc)}mostraPlacar()}
 function perdeSeguidas(){placar[qual()].sq=0;mostraPlacar()}
-for(const i of['inst','pool','prec','ints','dir']){const v=le(i);if(v&&[...$(i).options].some(o=>o.value===v))$(i).value=v}
+for(const i of['inst','pool','prec','ints','dir','esc']){const v=le(i);if(v&&[...$(i).options].some(o=>o.value===v))$(i).value=v}
 const poeAltura=v=>{centro=+v;const o=$('alt').options;if(![...o].some(x=>x.value===String(v))){o[3].value=v;o[3].hidden=false}$('alt').value=String(v)};
 if(+le('alt'))poeAltura(le('alt'));
 
@@ -122,7 +127,9 @@ const INST={
  orgao:{ondas:[.38,.32,.19,.16,0,.08,0,.06],ataque:.03,dura:1.1,queda:0,estica:0,sustenta:true}};
 const freq=m=>440*2**((m-69)/12);
 function audio(){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
-function som(m,espera=0){const r=INST[$('inst').value],c=audio(),t=c.currentTime+.05+espera,g=c.createGain();g.gain.value=.5;g.connect(c.destination);
+// espera: segundos até tocar | corta: segundos até calar a nota, para uma não embolar na outra
+let saida=null;function cala(){saida?.disconnect();saida=null}
+function som(m,espera=0,corta=0){const r=INST[$('inst').value],c=audio(),t=c.currentTime+.05+espera,g=c.createGain();g.gain.value=.5;if(!saida){saida=c.createGain();saida.connect(c.destination)}g.connect(saida);if(corta){g.gain.setValueAtTime(.5,t+corta);g.gain.linearRampToValueAtTime(0,t+corta+.08)}
  r.ondas.forEach((a,i)=>{if(!a)return;const o=c.createOscillator(),v=c.createGain(),fim=t+r.dura/(1+i*r.queda);o.frequency.value=freq(m)*(i+1)*(1+r.estica*i*i);
   v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(a,t+r.ataque);if(r.sustenta)v.gain.setValueAtTime(a,fim-.12);v.gain.exponentialRampToValueAtTime(.0008,fim);
   o.connect(v).connect(g);o.start(t);o.stop(fim+.1)})}
@@ -163,7 +170,8 @@ const distancia=m=>{const meio=base==null?alvo:(base+alvo)/2;return dobra(m-meio
 // ---------- 4. JOGO ----------
 const baixo=()=>$('inst').value==='baixo';
 const dica=t=>{if($('dica').textContent!==t)$('dica').textContent=t},gato=m=>$('gato').dataset.m=m;
-function para(){estado='parado';alvo=base=escAlvo=escBase=intervalo=null;$('pedido').textContent='';trilha=[];ult=[];seguro=0;exemplo=0;$('alvo').textContent='?';$('voz').textContent='–';$('seg').firstChild.style.width=0;$('ir').textContent=ouve()?(inter()?'Ouvir o intervalo':'Ouvir a nota'):'Ouvir e cantar';$('ir').disabled=false;$('rep').disabled=$('pul').disabled=true;pauta();braco();botoes();gato('espera');dica('Toca no botão, escuta e '+(ouve()?(inter()?'diz qual é o intervalo.':'diz que nota é.'):(inter()?'canta o intervalo.':'canta de volta.')))}
+function para(){cala();estado='parado';alvo=base=escAlvo=escBase=intervalo=tipo=null;seq=[];grau=0;$('pedido').textContent='';trilha=[];ult=[];seguro=0;exemplo=0;$('alvo').textContent='?';$('voz').textContent='–';$('seg').firstChild.style.width=0;
+ $('ir').textContent=ouve()?tr().ouvir:'Ouvir e cantar';$('ir').disabled=false;$('rep').disabled=$('pul').disabled=$('refEsc').disabled=true;pauta();braco();botoes();gato('espera');dica('Toca no botão, escuta e '+(ouve()?tr().fazOuvindo:tr().fazCantando))}
 function sorteia(){const p=[],[de,ate]=baixo()?[28,55]:[centro-6,centro+6];for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==alvo)p.push(m);return p[Math.floor(Math.random()*p.length)]}
 
 // ---------- INTERVALOS: [semitons, letras que anda, nome curto, nome] ----------
@@ -183,36 +191,70 @@ function monta(b,i,dir){ // entre dó♯ e ré♭, fica com a escrita que precis
  [escBase,escAlvo]=peso(op[0])===peso(op[1])?um(op):op[0];base=b;alvo=escAlvo.m;intervalo={nome:i[3],semi:i[0],lado:dir>0?'acima':'abaixo'}}
 const peso=l=>l.reduce((t,n)=>t+n.a*n.a,0);
 const pedido=()=>intervalo.nome+' '+intervalo.lado,maiuscula=t=>t[0].toUpperCase()+t.slice(1);
-const resposta=()=>inter()?`${maiuscula(pedido())} de ${nomeDe(escBase)}: ${nomeDe(escAlvo)}.`:`Era ${nomeDe(escAlvo)}${escAlvo.a?` (igual a ${nomeDe(escreve(alvo,escAlvo.a>0))})`:''}.`;
+
+// ---------- ESCALAS: semitons a partir da primeira nota (a tônica). A menor melódica é a versão que sobe ----------
+const ESCALAS={maior:{nome:'maior',passos:[0,2,4,5,7,9,11,12]},natural:{nome:'menor natural',passos:[0,2,3,5,7,8,10,12]},harmonica:{nome:'menor harmônica',passos:[0,2,3,5,7,8,11,12]},melodica:{nome:'menor melódica',passos:[0,2,3,5,7,9,11,12]}};
+const tipos=()=>$('esc').value==='todas'?Object.keys(ESCALAS):['maior','natural'];
+const nomeTipo=t=>t==='natural'&&tipos().length===2?'menor':ESCALAS[t].nome;
+const notasDa=(tonica,t)=>ESCALAS[t].passos.map((semi,i)=>anda(tonica,[semi,i],1)); // uma letra por grau
+// Armadura: os acidentes fixos do tom, um para cada letra. As três menores usam a da natural
+const armadura=()=>{const l=Array(7).fill(0);if(seq.length)for(const n of notasDa(seq[0],tipo==='maior'?'maior':'natural'))l[n.l]=n.a;return l};
+function sorteiaEscala(){const [de,ate]=baixo()?[28,43]:[centro-9,centro+2],antes=seq[0]?.m,t=um(tipos()),p=[];
+ for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==antes)p.push(m);montaEscala(um(p),t)}
+function montaEscala(m,t){ // entre dó♯ e ré♭, fica com a tônica que pede menos acidentes e nenhum dobrado
+ const op=[true,false].map(b=>escreve(m,b)).map(n=>[n,[...notasDa(n,t),...notasDa(n,t==='maior'?t:'natural')]]).filter(([,l])=>l.every(n=>Math.abs(n.a)<=1)).sort((x,y)=>peso(x[1])-peso(y[1]));
+ tipo=t;seq=notasDa(op[0][0],t);grau=0;poeGrau()}
+function poeGrau(){escAlvo=seq[grau];alvo=escAlvo.m;escBase=grau?seq[grau-1]:null;base=grau?escBase.m:null} // o alvo é a nota do momento, e a base é a anterior
+function avanca(){const de=alvo;grau++;poeGrau();seguro=0;for(const p of trilha)if(p.v!=null)p.v+=de-alvo; // a linha acompanha o alvo novo
+ $('pedido').textContent=tr().pedido();pauta();braco(de)}
+function tocaEscala(){seq.forEach((n,i)=>som(n.m,i*.42,.45));return seq.length*.42+.5}
+$('refEsc').onclick=()=>{if(!seq.length)return;cala();const d=tocaEscala();if(estado==='mostra')return;estado='tocando';trilha=[];ult=[];seguro=0;fim=performance.now()+d*1000;dica('Escuta a escala…')};
+
+// ---------- TREINOS: o que muda de um para o outro. O resto do jogo é igual para todos ----------
+const TREINOS={
+ uma:{ouvir:'Ouvir a nota',proximo:'Próxima nota',outro:'Bora outra?',pergunta:'Que nota é essa?',fazOuvindo:'diz que nota é.',fazCantando:'canta de volta.',
+  sorteia(){alvo=sorteia();base=escBase=null;escAlvo=escreve(alvo,Math.random()<.5)},
+  toca(){som(alvo)},repete:null,pedido:()=>'',titulo:fim=>fim?nomeDe(escAlvo):'?',
+  resposta:()=>`Era ${nomeDe(escAlvo)}${escAlvo.a?` (igual a ${nomeDe(escreve(alvo,escAlvo.a>0))})`:''}.`,
+  opcoes:()=>[...Array(12).keys()].filter(i=>$('pool').value==='t'||NATURAL.includes(i)).map(i=>[i,NATURAL.includes(i)?nomeDe(escreve(i)):nomeDe(escreve(i,false))+'\n'+nomeDe(escreve(i,true))]),certa:()=>pc(alvo)},
+ inter:{ouvir:'Ouvir o intervalo',proximo:'Próximo intervalo',outro:'Bora outro?',pergunta:'Que intervalo é esse?',fazOuvindo:'diz qual é o intervalo.',fazCantando:'canta o intervalo.',
+  sorteia(){sorteiaIntervalo()},
+  toca(){if(ouve())tocaPar();else som(base)},repete:()=>tocaPar(),pedido:()=>maiuscula(pedido()),titulo:fim=>nomeDe(escBase)+' → '+(fim?nomeDe(escAlvo):'?'),
+  resposta:()=>`${maiuscula(pedido())} de ${nomeDe(escBase)}: ${nomeDe(escAlvo)}.`,
+  opcoes:()=>usados().map(i=>[i[0],i[2]]),certa:()=>intervalo.semi},
+ escala:{ouvir:'Ouvir a escala',proximo:'Próxima escala',outro:'Bora outra?',pergunta:'Que escala é essa?',fazOuvindo:'diz qual é a escala.',fazCantando:'canta a escala, uma nota por vez.',
+  sorteia(){sorteiaEscala()},
+  toca(){if(ouve())tocaEscala();else som(seq[0].m)},repete:()=>tocaEscala(),pedido:()=>`Canta: ${nomeDe(escAlvo)} (${grau+1} de 8)`,titulo:fim=>nomeDe(seq[0])+' '+(fim||!ouve()?nomeTipo(tipo):'?'),
+  resposta(){const n=armadura().filter(a=>a).length,q=armadura().some(a=>a<0)?['bemol','bemóis']:['sustenido','sustenidos'];return`${this.titulo(true)}. Armadura ${n?`com ${n} ${q[n>1?1:0]}`:'sem acidentes'}.`},
+  opcoes:()=>tipos().map(t=>[t,maiuscula(nomeTipo(t))]),certa:()=>tipo}};
+const tr=()=>TREINOS[treino];
 
 function tocaPar(){som(base);som(alvo,.9)}
-function toca(){if(!inter())som(alvo);else if(ouve())tocaPar();else som(base);
- estado='tocando';trilha=[];ult=[];seguro=0;fim=performance.now()+1300;dica('Escuta…');gato('espera');if(ouve()){estado='responde';dica(inter()?'Que intervalo é esse?':'Que nota é essa?')}}
-function nova(){if(inter())sorteiaIntervalo();else{alvo=sorteia();base=escBase=null;escAlvo=escreve(alvo,Math.random()<.5)}
- usaBemol=escAlvo.a<0||escBase?.a<0;errou=false;$('alvo').textContent=inter()?nomeDe(escBase)+' → ?':'?';$('pedido').textContent=inter()?maiuscula(pedido()):'';pauta(escBase);braco(null,base);
- $('ir').textContent=inter()?'Próximo intervalo':'Próxima nota';$('ir').disabled=true;$('rep').disabled=$('pul').disabled=false;toca();botoes()}
+function toca(){cala();tr().toca();
+ estado='tocando';trilha=[];ult=[];seguro=0;fim=performance.now()+1300;dica('Escuta…');gato('espera');if(ouve()){estado='responde';dica(tr().pergunta)}}
+function nova(){estado='tocando';tr().sorteia();
+ usaBemol=escAlvo.a<0||escBase?.a<0||seq.some(n=>n.a<0);errou=false;$('alvo').textContent=tr().titulo(false);$('pedido').textContent=tr().pedido();pauta(escBase);braco(null,escala()?alvo:base);
+ $('ir').textContent=tr().proximo;$('ir').disabled=true;$('rep').disabled=$('pul').disabled=$('refEsc').disabled=false;toca();botoes()}
 $('ir').onclick=async()=>{exemplo=0;$('ir').disabled=true;if(ouve()||await mic())nova();else $('ir').disabled=false};
-$('rep').onclick=()=>{if(alvo==null)return;if(estado==='mostra')tocaPar();else toca()};
-$('pul').onclick=()=>{perdeSeguidas();mostra();gato('bravo');dica(resposta()+(inter()?' Bora outro?':' Bora outra?'))};
+$('rep').onclick=()=>{if(alvo==null)return;if(estado==='mostra'){cala();tr().repete?.()}else toca()};
+$('pul').onclick=()=>{perdeSeguidas();mostra();gato('bravo');dica(tr().resposta()+' '+tr().outro)};
 $('cal').onclick=async()=>{if(!await mic())return;para();calib=[];estado='calibra';dica('Canta "ááá" numa nota confortável, sem forçar.')};
 $('ex').onclick=()=>{audio();exemplo=performance.now();nova();$('ir').disabled=false};
-function mostra(){estado='mostra';$('alvo').textContent=inter()?nomeDe(escBase)+' → '+nomeDe(escAlvo):nomeDe(escAlvo);pauta(escBase,escAlvo);botoes();$('ir').disabled=false;$('pul').disabled=true;$('rep').disabled=!inter()}
-function acertou(){const ex=exemplo,onde=baixo()?' '+braco(alvo,base):'';mostra();gato('feliz');if(ex){exemplo=0;dica(`${resposta()}${onde} É assim que funciona, agora é contigo!`);return}
- if(errou){dica(`Agora sim! ${resposta()}${onde}`);return}
- ponto();dica(`Isso! ${resposta()}${onde}`)}
+function mostra(){estado='mostra';$('pedido').textContent=escala()?'':tr().pedido();$('alvo').textContent=tr().titulo(true);pauta(escBase,escAlvo);botoes();$('ir').disabled=false;$('pul').disabled=true;$('rep').disabled=!tr().repete}
+function acertou(){const ex=exemplo;let onde='';if(escala()){grau=8;braco(alvo,seq[0].m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`);return}
+ if(errou){dica(`Agora sim! ${tr().resposta()}${onde}`);return}
+ ponto();dica(`Isso! ${tr().resposta()}${onde}`)}
 $('alt').onchange=e=>{centro=+e.target.value;guarda('alt',centro);para()};
-for(const i of['pool','prec','ints','dir'])$(i).onchange=e=>{guarda(i,e.target.value);if(i!=='prec')para()};
+for(const i of['pool','prec','ints','dir','esc'])$(i).onchange=e=>{guarda(i,e.target.value);if(i!=='prec')para()};
 // O baixo tem região própria: ao entrar ou sair dele, a nota atual não serve mais e a altura da voz não muda o sorteio
 function modoBaixo(){$('braco').toggleAttribute('hidden',!baixo());$('alt').disabled=$('cal').disabled=baixo()}
 $('inst').onchange=e=>{guarda('inst',e.target.value);if($('braco').hasAttribute('hidden')===baixo()){modoBaixo();para()}};
 
 // ---------- MODO OUVIR: a pessoa responde tocando num botão ----------
 // Cada opção é [valor, texto]. O valor é a nota (0 = dó … 11 = si) ou o número de semitons do intervalo
-const opcoes=()=>inter()?usados().map(i=>[i[0],i[2]]):[...Array(12).keys()].filter(i=>$('pool').value==='t'||NATURAL.includes(i)).map(i=>[i,NATURAL.includes(i)?nomeDe(escreve(i)):nomeDe(escreve(i,false))+'\n'+nomeDe(escreve(i,true))]);
-const certa=()=>inter()?intervalo.semi:pc(alvo);
-function botoes(){if(!ouve())return;$('notas').replaceChildren(...opcoes().map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.disabled=estado!=='responde';
-  if(estado==='mostra'&&v===certa())b.className='certa';b.onclick=()=>responde(v,b);return b}))}
-function responde(v,b){if(estado!=='responde')return;if(v===certa())return acertou();
+function botoes(){if(!ouve())return;$('notas').replaceChildren(...tr().opcoes().map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.disabled=estado!=='responde';
+  if(estado==='mostra'&&v===tr().certa())b.className='certa';b.onclick=()=>responde(v,b);return b}))}
+function responde(v,b){if(estado!=='responde')return;if(v===tr().certa())return acertou();
  errou=true;perdeSeguidas();b.disabled=true;b.className='errada';gato('bravo');dica(`Não é ${b.textContent.replace('\n','/')}. Escuta de novo e tenta outra.`)}
 
 // ---------- PERSONALIZAR: a pessoa escolhe duas cores e as outras saem delas ----------
@@ -238,21 +280,32 @@ $('orig').onclick=()=>{guarda('cor1',ORIG[0]);guarda('cor2',ORIG[1]);pinta()};
 $('pers').onclick=()=>{const v=$('visual');v.hidden=!v.hidden;$('pers').setAttribute('aria-expanded',!v.hidden)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',pinta); // no automático, acompanha o aparelho
 $('ref').onclick=()=>som(baixo()?36:Math.round(centro/12)*12); // o dó mais perto do meio da região
-const marca=(ligado,desligado)=>{$(ligado).setAttribute('aria-pressed',true);$(desligado).setAttribute('aria-pressed',false)};
-function trocaTreino(t){treino=t;document.body.dataset.treino=t;inter()?marca('tInter','tUma'):marca('tUma','tInter');mostraPlacar();para()}
-for(const[i,t]of[['tUma','uma'],['tInter','inter']])$(i).onclick=()=>{if(t===treino)return;guarda('treino',t);trocaTreino(t)};
+const BOTOES=[['tUma','uma'],['tInter','inter'],['tEscala','escala']];
+function trocaTreino(t){treino=t;document.body.dataset.treino=t;for(const[i,x]of BOTOES)$(i).setAttribute('aria-pressed',x===t);mostraPlacar();para()}
+for(const[i,t]of BOTOES)$(i).onclick=()=>{if(t===treino)return;guarda('treino',t);trocaTreino(t)};
 function trocaModo(m){modo=m;document.body.dataset.modo=m;$('mCanta').setAttribute('aria-pressed',m==='canta');$('mOuve').setAttribute('aria-pressed',m==='ouve');mostraPlacar();para()}
 for(const[i,m]of[['mCanta','canta'],['mOuve','ouve']])$(i).onclick=()=>{if(m===modo)return;desligaMic();guarda('modo',m);trocaModo(m)};
 
 // ---------- 5. PAUTA ----------
 // O baixo é escrito em clave de fá, uma oitava acima do som real
-function pauta(...notas){notas=notas.filter(n=>n);const y=s=>60-s*4,traco=(x1,x2,s)=>`<path d="M${x1} ${y(s)}H${x2}" stroke="currentColor" stroke-width="1.300"/>`;let h='';for(let i=0;i<5;i++)h+=traco(6,126,i*2);
- const media=notas.length?notas.reduce((t,n)=>t+n.m,0)/notas.length:centro,sol=!baixo()&&media>=57;h+=sol?`<text x="8" y="${y(0)}" font-size="32" font-family="'Noto Music',serif" fill="currentColor">\u{1D11E}</text>`:`<text x="8" y="${y(2)+5}" font-size="32" font-family="'Noto Music',serif" fill="currentColor">\u{1D122}</text>`;
- notas.forEach((n,i)=>{const x=inter()?[62,106][i]:91,cor=n===escBase?'var(--on)':'var(--ok)',m=n.m+(baixo()?12:0);
-  const s=n.l+7*(Math.floor((m-n.a)/12)-1)-(sol?30:18); // a linha depende da letra, sem o acidente
-  for(let i=-2;i>=s;i-=2)h+=traco(x-13,x+13,i);for(let i=10;i<=s;i+=2)h+=traco(x-13,x+13,i);
-  h+=`<ellipse cx="${x}" cy="${y(s)}" rx="6.500" ry="4.500" transform="rotate(-18 ${x} ${y(s)})" style="fill:${cor}"/>`+(n.a?`<text x="${x-(n.a>0?24:20)}" y="${y(s)+(n.a>0?6:4)}" font-size="18" style="fill:${cor}">${n.a>0?'♯':'♭'}</text>`:'')});
- $('pauta').innerHTML=h}
+const alturaLinha=s=>60-s*4; // s conta linhas e espaços a partir da linha de baixo
+const traco=(x1,x2,s)=>`<path d="M${x1} ${alturaLinha(s)}H${x2}" stroke="currentColor" stroke-width="1.300"/>`;
+const sinal=(a,x,s,cor)=>`<text x="${x}" y="${alturaLinha(s)+(a<0?4:6)}" font-size="18" style="fill:${cor}">${['♭','♮','♯'][a+1]}</text>`;
+const usaSol=(notas,limite=57)=>!baixo()&&(notas.length?notas.reduce((t,n)=>t+n.m,0)/notas.length:centro)>=limite;
+function linhasEClave(fim,sol){let h='';for(let i=0;i<5;i++)h+=traco(6,fim,i*2);return h+`<text x="8" y="${sol?alturaLinha(0):alturaLinha(2)+5}" font-size="32" font-family="'Noto Music',serif" fill="currentColor">${sol?'\u{1D11E}':'\u{1D122}'}</text>`}
+function bolinha(n,x,cor,sol,doTom=0){ // doTom: acidente que a armadura já dá para essa letra e que não precisa repetir
+ const m=n.m+(baixo()?12:0),s=n.l+7*(Math.floor((m-n.a)/12)-1)-(sol?30:18),y=alturaLinha(s);let h=''; // a linha depende da letra, sem o acidente
+ for(let i=-2;i>=s;i-=2)h+=traco(x-13,x+13,i);for(let i=10;i<=s;i+=2)h+=traco(x-13,x+13,i);
+ return h+`<ellipse cx="${x}" cy="${y}" rx="6.500" ry="4.500" transform="rotate(-18 ${x} ${y})" style="fill:${cor}"/>`+(n.a!==doTom?sinal(n.a,x-(n.a>0?24:20),s,cor):'')}
+function pauta(...notas){if(escala())return pautaLarga();notas=notas.filter(n=>n);const sol=usaSol(notas);
+ $('pauta').innerHTML=linhasEClave(126,sol)+notas.map((n,i)=>bolinha(n,inter()?[62,106][i]:91,n===escBase?'var(--on)':'var(--ok)',sol)).join('')}
+// Ordem em que os acidentes entram na armadura: [letra, linha na clave de sol]. Na de fá, ficam 2 posições abaixo
+const SUSTENIDOS=[[3,8],[0,5],[4,9],[1,6],[5,3],[2,7],[6,4]],BEMOIS=[[6,4],[2,7],[5,3],[1,6],[4,2],[0,5],[3,1]];
+function pautaLarga(){const sol=usaSol(seq,60),visivel=estado==='mostra'||!ouve(),arm=visivel?armadura():Array(7).fill(0);let h=linhasEClave(334,sol),x=38;
+ for(const[l,s]of arm.some(a=>a<0)?BEMOIS:SUSTENIDOS)if(arm[l]){h+=sinal(arm[l],x,s-(sol?0:2),'var(--on)');x+=9}
+ x+=24;const espaco=(322-x)/7; // ouvindo, antes da resposta, só a tônica aparece
+ (visivel?seq:seq.slice(0,1)).forEach((n,i)=>h+=`<g opacity="${i>grau&&estado!=='mostra'?.45:1}">${bolinha(n,x+i*espaco,visivel&&i<grau?'var(--ok)':'var(--on)',sol,arm[n.l])}</g>`);
+ $('pautaL').innerHTML=h}
 
 // ---------- 6. BRAÇO DO BAIXO: cada casa sobe meio tom, então casa = nota - corda solta ----------
 const CORDAS=[[43,'sol'],[38,'ré'],[33,'lá'],[28,'mi']]; // da mais fina para a mais grossa, como na tablatura
@@ -285,9 +338,9 @@ function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if
   $('voz').textContent=m==null?'–':nome(Math.round(m));
   if(estado==='calibra'){if(m!=null){calib.push(m);$('seg').firstChild.style.width=Math.min(100,calib.length*3)+'%';if(calib.length>=34){const c=Math.round(calib.sort((a,b)=>a-b)[17]);para();poeAltura(Math.max(46,Math.min(74,c+2)));guarda('alt',centro);pauta();dica(`Pronto, tua nota confortável é ${nome(c)}. Ajustei o treino em volta dela.`)}}}
   else{const v=m==null?null:distancia(m);trilha.push({t,v});while(trilha[0]&&t-trilha[0].t>5200)trilha.shift();
-   if(v!=null&&Math.abs(v)<=tol){seguro+=dt;quase=0}else if((quase+=dt)>200)seguro=Math.max(0,seguro-dt*2);
-   $('seg').firstChild.style.width=Math.min(100,seguro/10)+'%';
-   if(seguro>=1000)acertou();else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}
+   if(v!=null&&Math.abs(v)<=tol){seguro+=dt;quase=0}else if((quase+=dt)>200)seguro=Math.max(0,seguro-dt*2);const meta=escala()?500:1000; // milissegundos segurando a nota
+   $('seg').firstChild.style.width=Math.min(100,seguro/meta*100)+'%';
+   if(seguro>=meta){if(escala()&&grau<7)avanca();else acertou()}else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?escala()?`Boa! Agora sobe para ${nomeDe(escAlvo)}.`:`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}
  desenha(estado==='mostra'&&trilha.length?trilha.at(-1).t:t,tol)}
 pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);requestAnimationFrame(passo);
 }

@@ -24,23 +24,24 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `escreve(m, bemol)` e `nomeDe(n)`: nota escrita, com altura, letra e acidente (dó♯ e ré♭ são diferentes).
 - `pauta(...notas)`: desenha notas escritas na partitura, em clave de sol ou de fá (o baixo sempre em fá, escrito uma oitava acima).
 - `braco(m, b)`: desenha o braço do baixo, a posição da nota `m` e a da nota de partida `b`. O baixo sorteia de mi (28) a sol (55).
-- `modo`: "canta" ou "ouve". As classes `canta` e `ouve` no HTML marcam o que só aparece em cada um. `treino`: "uma" ou "inter", com as classes `uma` e `inter`. Há um placar para cada combinação.
+- `modo`: "canta" ou "ouve". As classes `canta` e `ouve` no HTML marcam o que só aparece em cada um. `treino`: "uma", "inter" ou "escala", também com classes de mesmo nome. Há um placar para cada combinação.
 - `INTERVALOS`, `sorteiaIntervalo()` e `distancia(m)`: treino de intervalos. A oitava só aparece no Ouvir.
+- `TREINOS`: o que muda de um treino para outro (textos, sorteio, som, respostas). `tr()` dá o atual.
+- `ESCALAS`, `seq` e `grau`: treino de escalas. `seq` é a lista de notas a cantar, `grau` a nota do momento e `avanca()` passa para a próxima.
+- `pautaLarga()` e `armadura()`: pauta das escalas, com os acidentes fixos do tom.
 - `botoes()` e `responde(v, b)`: respostas do modo Ouvir. Só vale ponto acertar de primeira.
 - `pinta()`: aplica o tema (automático, claro, escuro) e tira a paleta das cores principal e secundária, garantindo contraste.
 - Estados: parado, tocando, ouvindo, responde, mostra, calibra.
 
 ## Situação
-- Testado com sons gerados e gravações de voz no computador. Falta testar com microfone de verdade, no Safari e num aparelho antigo.
+- No ar pelo GitHub Pages, a partir da `main`: o que entra nela aparece no site.
+- Testado com gravações de voz no computador e num celular real. Falta testar num aparelho antigo.
 
 ## Próximos passos, nesta ordem
-1. Ajustar a detecção depois do teste com voz real.
-2. Hospedar no GitHub Pages (o microfone no celular precisa de https).
-3. Escalas e tonalidades.
-4. Solfejo de 3 ou 4 notas.
-5. Ditado melódico curto.
-6. Acordes: maior, menor, diminuto, aumentado e com sétima.
-7. Sequências de acordes.
-8. Ritmo.
-9. Modo livre: só ver a linha da voz.
-10. Três gatos: um ranzinza, um energético e um manhoso, conforme o resultado.
+1. Solfejo de 3 ou 4 notas.
+2. Ditado melódico curto.
+3. Acordes: maior, menor, diminuto, aumentado e com sétima.
+4. Sequências de acordes.
+5. Ritmo.
+6. Modo livre: só ver a linha da voz.
+7. Três gatos: um ranzinza, um energético e um manhoso, conforme o resultado.
