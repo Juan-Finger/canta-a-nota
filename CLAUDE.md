@@ -24,10 +24,12 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `escreve(m, bemol)` e `nomeDe(n)`: nota escrita, com altura, letra e acidente (dó♯ e ré♭ são diferentes).
 - `pauta(...notas)`: desenha notas escritas na partitura, em clave de sol ou de fá (o baixo sempre em fá, escrito uma oitava acima).
 - `braco(m, b)`: desenha o braço do baixo, a posição da nota `m` e a da nota de partida `b`. O baixo sorteia de mi (28) a sol (55).
-- `modo`: "canta" ou "ouve". As classes `canta` e `ouve` no HTML marcam o que só aparece em cada um. `treino`: "uma", "inter" ou "escala", também com classes de mesmo nome. Há um placar para cada combinação.
+- `modo`: "canta" ou "ouve". As classes `canta` e `ouve` no HTML marcam o que só aparece em cada um. `treino`: "uma", "inter", "escala" ou "melodia" (solfejo, só em Cantar). `data-so="uma inter"` no HTML marca o que só aparece nesses treinos. Há um placar para cada combinação.
 - `INTERVALOS`, `sorteiaIntervalo()` e `distancia(m)`: treino de intervalos. A oitava só aparece no Ouvir.
 - `TREINOS`: o que muda de um treino para outro (textos, sorteio, som, respostas). `tr()` dá o atual.
 - `ESCALAS`, `seq` e `grau`: treino de escalas. `seq` é a lista de notas a cantar, `grau` a nota do momento e `avanca()` passa para a próxima.
+- `sorteiaMelodia()`, `sorteiaGraus()` e `notaDoGrau(d)`: solfejo. A melodia é uma lista de graus a partir da `tonica`.
+- `emSerie()`: verdadeiro nos treinos em que se canta uma nota por vez (escalas e solfejo).
 - `pautaLarga()` e `armadura()`: pauta das escalas, com os acidentes fixos do tom.
 - `botoes()` e `responde(v, b)`: respostas do modo Ouvir. Só vale ponto acertar de primeira.
 - `pinta()`: aplica o tema (automático, claro, escuro) e tira a paleta das cores principal e secundária, garantindo contraste.
@@ -38,10 +40,9 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - Testado com gravações de voz no computador e num celular real. Falta testar num aparelho antigo.
 
 ## Próximos passos, nesta ordem
-1. Solfejo de 3 ou 4 notas.
-2. Ditado melódico curto.
-3. Acordes: maior, menor, diminuto, aumentado e com sétima.
-4. Sequências de acordes.
-5. Ritmo.
-6. Modo livre: só ver a linha da voz.
-7. Três gatos: um ranzinza, um energético e um manhoso, conforme o resultado.
+1. Ditado melódico curto.
+2. Acordes: maior, menor, diminuto, aumentado e com sétima.
+3. Sequências de acordes.
+4. Ritmo.
+5. Modo livre: só ver a linha da voz.
+6. Três gatos: um ranzinza, um energético e um manhoso, conforme o resultado.
