@@ -29,7 +29,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 </style>
 <header><div><h1>Canta a nota</h1><p class="canta" data-so="uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve" data-so="uma">Ouve a nota e diz qual é.</p>
 <p class="canta" data-so="inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve" data-so="inter">Ouve duas notas e diz qual é o intervalo.</p>
-<p class="canta" data-so="escala">Ouve a primeira nota e canta a escala.</p><p class="canta" data-so="melodia">Lê a partitura e canta a melodia.</p><p class="ouve" data-so="escala">Ouve a escala e diz qual é.</p><p class="canta" data-so="acorde">Ouve a nota mais grave e canta o acorde.</p><p class="ouve" data-so="acorde">Ouve o acorde e diz qual é.</p><p class="ouve" data-so="melodia">Ouve a melodia e escreve na partitura.</p></div>
+<p class="canta" data-so="escala">Ouve a primeira nota e canta a escala.</p><p class="canta" data-so="melodia">Lê a partitura e canta a melodia.</p><p class="ouve" data-so="escala">Ouve a escala e diz qual é.</p><p class="canta" data-so="acorde">Ouve a nota e canta o acorde.</p><p class="ouve" data-so="acorde">Ouve o acorde e diz qual é.</p><p class="ouve" data-so="melodia">Ouve a melodia e escreve na partitura.</p></div>
 <svg id="gato" data-m="espera" viewBox="0 0 130 96" role="img" aria-label="Gato que reage ao teu canto">
 <path d="M18 96C10 60 18 40 22 8L46 28Q65 22 84 28L108 8C112 40 120 60 112 96Z" fill="#d9682f"/><path d="M84 28L108 8C112 40 120 60 112 96H88C98 70 96 44 84 28Z" fill="#b9501f"/>
 <path d="M27 19L41 31L28 36ZM103 19L89 31L102 36Z" fill="#ffc9a8"/><path d="M58 26V40M65 25V43M72 26V40" stroke="#8f3a12" stroke-width="4" stroke-linecap="round"/>
@@ -44,7 +44,8 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 .troca{display:flex;gap:10px;margin:0 0 10px}#palco{margin-top:14px}.troca button{flex:1}#qualTreino{display:flex;align-items:center;gap:12px;font-weight:500}#treino{flex:1}.troca [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 #notas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 18px}#notas button{border-color:var(--on);min-height:56px;padding:6px 4px;white-space:pre-line}[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
 #ditado{padding:0 18px 6px}#ditado button{border-color:var(--on);min-height:52px;padding:6px 4px}#ditado #escrita{padding:0 0 10px}#setas{display:grid;grid-template-columns:1fr 1fr;gap:10px}#conf{grid-column:1/-1}#conf:not(:disabled){background:var(--ok);border-color:var(--ok);color:var(--panel)}
-#pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 10px;color:var(--on)}[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(170px,30vh,260px)}
+#pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 10px;color:var(--on)}[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(140px,21vh,220px)}
+[data-treino=acorde] #notas{padding-block:6px}@media(min-width:370px){#notas.muitos{grid-template-columns:repeat(3,1fr);gap:8px}#notas.muitos button{font-size:15px;line-height:1.2;min-height:50px}}
 #pedido,#escrita{margin:0;padding:0 18px 8px;font-size:24px;font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
 #notas .certa{background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1}#notas .errada{text-decoration:line-through}
 #palco{background:var(--panel);color:var(--on);border-radius:22px;overflow:hidden}
@@ -114,7 +115,7 @@ const escreve=(m,bemol)=>{const l=NATURAL.indexOf(pc(m));if(l>=0)return{m,l,a:0}
 const nomeDe=n=>LETRAS[n.l]+['♭','','♯'][n.a+1];
 let usaBemol=false;const nome=m=>nomeDe(escreve(m,usaBemol));
 const guarda=(k,v)=>{try{localStorage.setItem('canta-'+k,v)}catch{}},le=k=>{try{return localStorage.getItem('canta-'+k)}catch{return null}};
-let ctx,an,fluxo,buf,estado='parado',alvo=null,base=null,escAlvo=null,escBase=null,intervalo=null,seq=[],grau=0,tipo=null,tonica=null,ajudou=false,graus=[],escrito=[],vez=0,conferido=[],centro=59,trilha=[],ult=[],seguro=0,quase=0,antes=0,errou=false,fim=0,calib=[],exemplo=0;
+let ctx,an,fluxo,buf,estado='parado',alvo=null,base=null,escAlvo=null,escBase=null,intervalo=null,seq=[],grau=0,tipo=null,tonica=null,ajudou=false,graus=[],escrito=[],vez=0,conferido=[],centro=59,trilha=[],ult=[],seguro=0,quase=0,antes=0,errou=false,fim=0,fimSom=0,calib=[],exemplo=0;
 let modo=le('modo')==='ouve'?'ouve':'canta';const ouve=()=>modo==='ouve';
 let treino=['inter','escala','melodia','acorde'].includes(le('treino'))?le('treino'):'uma';const inter=()=>treino==='inter',escala=()=>treino==='escala',melodia=()=>treino==='melodia',ditado=()=>ouve()&&melodia(),acorde=()=>treino==='acorde',emSerie=()=>escala()||melodia()||acorde(); // emSerie: canta várias notas, uma por vez
 // Um placar para cada combinação de modo e treino. O texto é o nome com que o recorde fica guardado
@@ -136,7 +137,9 @@ const INST={
  baixo:{ondas:[.9,.75,.4,.2,.1,.05],ataque:.012,dura:1.7,queda:.25,estica:.0001},
  orgao:{ondas:[.38,.32,.19,.16,0,.08,0,.06],ataque:.03,dura:1.1,queda:0,estica:0,sustenta:true}};
 const freq=m=>440*2**((m-69)/12);
-function audio(){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
+// No iPhone, 'playback' faz o som sair mesmo com a chave no silencioso. Com o microfone ligado, o tipo é outro
+function sessao(tipo){try{if(navigator.audioSession)navigator.audioSession.type=tipo}catch{}}
+function audio(){if(!ctx)sessao('playback');ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
 // espera: segundos até tocar | corta: segundos até calar a nota, para uma não embolar na outra | forca: volume
 let saida=null;function cala(){saida?.disconnect();saida=null}
 function som(m,espera=0,corta=0,forca=.5){const r=INST[$('inst').value],c=audio(),t=c.currentTime+.05+espera,g=c.createGain();g.gain.value=forca;if(!saida){saida=c.createGain();saida.connect(c.destination)}g.connect(saida);if(corta){g.gain.setValueAtTime(forca,t+corta);g.gain.linearRampToValueAtTime(0,t+corta+.08)}
@@ -147,11 +150,11 @@ function som(m,espera=0,corta=0,forca=.5){const r=INST[$('inst').value],c=audio(
 // ---------- 2. MICROFONE ----------
 async function mic(){if(fluxo)return true;audio();
  try{if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotFoundError'});
-  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  sessao('play-and-record');
   fluxo=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);ctx.createMediaStreamSource(fluxo).connect(an);$('off').hidden=false;if(ouve()){desligaMic();return false}return true}
  catch(e){if(!ouve())dica(e.name==='NotFoundError'?'Não achei um microfone neste aparelho.':'O microfone não foi liberado aqui. Se estiver num aplicativo, abre o link no navegador.');return false}}
-function desligaMic(){fluxo?.getTracks().forEach(t=>t.stop());fluxo=an=null;$('off').hidden=true;try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}}
+function desligaMic(){fluxo?.getTracks().forEach(t=>t.stop());fluxo=an=null;$('off').hidden=true;sessao('playback')}
 $('off').onclick=()=>{desligaMic();para();dica('Microfone desligado.')};
 
 // ---------- 3. ACHAR A NOTA NA VOZ (método McLeod): compara a onda com ela mesma deslocada e procura onde mais se parece ----------
@@ -219,7 +222,7 @@ function poeGrau(){escAlvo=seq[grau];alvo=escAlvo.m;escBase=grau?seq[grau-1]:nul
 function avanca(){const de=alvo;grau++;poeGrau();seguro=0;for(const p of trilha)if(p.v!=null)p.v+=de-alvo; // a linha acompanha o alvo novo
  $('pedido').textContent=tr().pedido();pauta();braco(de)}
 function tocaSerie(espera=0){const p=ditado()?.75:.42;seq.forEach((n,i)=>som(n.m,espera+i*p,p+.03));return espera+seq.length*p+.5} // o ditado toca mais devagar
-$('refEsc').onclick=()=>{if(!seq.length)return;cala();const d=acorde()?tocaAcorde():tocaSerie();if(estado==='mostra')return;estado='tocando';trilha=[];ult=[];seguro=0;fim=performance.now()+d*1000;dica(melodia()?'Escuta a melodia…':acorde()?'Escuta o acorde…':'Escuta a escala…');ajudou=melodia()};
+$('refEsc').onclick=()=>{if(!seq.length)return;cala();const d=acorde()?tocaAcorde():tocaSerie();if(estado==='mostra')return;estado='tocando';trilha=[];ult=[];seguro=0;marcaFim(d);dica(melodia()?'Escuta a melodia…':acorde()?'Escuta o acorde…':'Escuta a escala…');ajudou=melodia()};
 
 // ---------- ACORDES: [semitons, letras] a partir da nota de baixo (a fundamental). cifra: o que vem depois da letra ----------
 const ACORDES={maior:{nome:'maior',cifra:'',notas:[[0,0],[4,2],[7,4]]},menor:{nome:'menor',cifra:'m',notas:[[0,0],[3,2],[7,4]]},
@@ -228,8 +231,9 @@ const ACORDES={maior:{nome:'maior',cifra:'',notas:[[0,0],[4,2],[7,4]]},menor:{no
 const tiposAcorde=()=>Object.keys(ACORDES).slice(0,{mm:2,triades:4,todos:7}[$('aco').value]);
 // Escreve o acorde com menos acidentes. Volta vazio se só desse para escrever com acidente dobrado (si aumentado, por exemplo)
 const notasAcorde=(m,t)=>[true,false].map(b=>ACORDES[t].notas.map(i=>anda(escreve(m,b),i,1))).filter(l=>l.every(n=>Math.abs(n.a)<=1)).sort((x,y)=>peso(x)-peso(y))[0];
-function sorteiaAcorde(){const [de,ate]=baixo()?[28,43]:[centro-7,centro+3],antes=tonica?.m,t=um(tiposAcorde()),p=[];
- for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==antes&&notasAcorde(m,t))p.push(m);montaAcorde(um(p),t)}
+// No baixo, os acordes começam mais agudos: muito graves, embolam e somem no alto-falante do celular. A nota mais aguda ainda cabe na 12ª casa
+function sorteiaAcorde(){const [de,ate]=baixo()?[38,48]:[centro-7,centro+3],antes=tonica?.m,t=um(tiposAcorde()),p=[];
+ for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==antes&&notasAcorde(m,t)&&!(baixo()&&notasAcorde(m,t).at(-1).m>55))p.push(m);montaAcorde(um(p),t)}
 function montaAcorde(m,t){tipo=t;seq=notasAcorde(m,t);tonica=seq[0];grau=0;poeGrau()}
 function tocaAcorde(){const jeito=$('jeito').value,n=seq.length;let t=0;
  if(jeito!=='juntas'){seq.forEach((x,i)=>som(x.m,i*.5,jeito==='dois'?.42:0,jeito==='dois'?.5:.22));t=n*.5+.15}
@@ -293,9 +297,11 @@ const TREINOS={
   opcoes:()=>tiposAcorde().map(t=>[t,maiuscula(ACORDES[t].nome)]),certa:()=>tipo}};
 const tr=()=>TREINOS[treino];
 
+// Quando o som acaba, pelo relógio do próprio som: se ele atrasar para começar, o microfone também espera. O outro relógio é só garantia, caso o som trave
+function marcaFim(seg){fimSom=ctx.currentTime+seg;fim=performance.now()+seg*1000}
 function tocaPar(){som(base);som(alvo,.9)}
 function toca(){cala();tr().toca();
- estado='tocando';trilha=[];ult=[];seguro=0;fim=performance.now()+1300;dica('Escuta…');gato('espera');if(ouve()){estado='responde';dica(tr().pergunta)}}
+ estado='tocando';trilha=[];ult=[];seguro=0;marcaFim(1.3);dica('Escuta…');gato('espera');if(ouve()){estado='responde';dica(tr().pergunta)}}
 function nova(){estado='tocando';tr().sorteia();
  usaBemol=escAlvo.a<0||escBase?.a<0||seq.some(n=>n.a<0);errou=ajudou=false;$('alvo').textContent=tr().titulo(false);$('pedido').textContent=tr().pedido();pauta(escBase);braco(null,emSerie()?tonica.m:base);
  $('ir').textContent=tr().proximo;$('ir').disabled=true;$('rep').disabled=$('pul').disabled=$('refEsc').disabled=false;toca();botoes()}
@@ -317,7 +323,7 @@ $('inst').onchange=e=>{guarda('inst',e.target.value);if($('braco').hasAttribute(
 
 // ---------- MODO OUVIR: a pessoa responde tocando num botão ----------
 // Cada opção é [valor, texto]. O valor é a nota (0 = dó … 11 = si) ou o número de semitons do intervalo
-function botoes(){mostraDitado();if(!ouve())return;$('notas').replaceChildren(...tr().opcoes().map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.disabled=estado!=='responde';
+function botoes(){mostraDitado();if(!ouve())return;$('notas').classList.toggle('muitos',acorde()&&tiposAcorde().length>4);$('notas').replaceChildren(...tr().opcoes().map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.disabled=estado!=='responde';
   if(estado==='mostra'&&v===tr().certa())b.className='certa';b.onclick=()=>responde(v,b);return b}))}
 function responde(v,b){if(estado!=='responde')return;if(v===tr().certa())return acertou();
  errou=true;perdeSeguidas();b.disabled=true;b.className='errada';gato('bravo');dica(`Não é ${b.textContent.replace('\n','/')}. Escuta de novo e tenta outra.`)}
@@ -380,7 +386,7 @@ function pautaLarga(){const{sol,x,espaco}=lugarLargo(),fim=estado==='mostra',vis
  // ouvindo uma escala, antes da resposta, só a tônica aparece
  else (visivel?seq:tonicaVisivel()?seq.slice(0,1):[]).forEach((n,i)=>h+=`<g opacity="${i>grau&&!fim?.45:1}">${bolinha(n,x+i*espaco,visivel&&(i<grau||fim&&(ditado()||acorde()&&ouve()))?'var(--ok)':'var(--on)',sol,arm[n.l])}</g>`);
  if(acorde()&&fim)seq.forEach((n,i)=>h+=bolinha(n,x+seq.length*espaco+18,'var(--ok)',sol,0,i%2*11)); // o acorde empilhado
- $('pautaL').innerHTML=h}
+ $('pautaL').setAttribute('viewBox',`0 0 340 ${ditado()?112:92}`);$('pautaL').innerHTML=h}
 
 // ---------- 6. BRAÇO DO BAIXO: cada casa sobe meio tom, então casa = nota - corda solta ----------
 const CORDAS=[[43,'sol'],[38,'ré'],[33,'lá'],[28,'mi']]; // da mais fina para a mais grossa, como na tablatura
@@ -405,7 +411,7 @@ function desenha(t,tol){g.clearRect(0,0,W,H);const u=H/9,Y=v=>H/2-v*u,x=W-70;
  for(const p of trilha){if(p.v==null){lig=false;continue}const v=Math.max(-4.3,Math.min(4.3,p.v)),px=x-(t-p.t)*x/5000;if(lig&&Math.abs(v-py)<3)g.lineTo(px,Y(v));else g.moveTo(px,Y(v));lig=true;py=v}g.stroke();
  const z=trilha.at(-1);if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.beginPath();g.arc(x-(t-z.t)*x/5000,Y(v),11,0,7);g.fillStyle=Math.abs(z.v)<=tol?'#8fe3a8':'#ff7a5c';g.fill()}}
 function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if(dt<30)return;antes=t;if(ouve())return;const tol=$('prec').value/100;
- if(estado==='tocando'&&t>fim){estado='ouvindo';dica(exemplo?'Exemplo: a linha é a voz de quem canta.':'Agora canta!')}
+ if(estado==='tocando'&&(ctx.currentTime>=fimSom||t>fim+3000)){fim=t;estado='ouvindo';dica(exemplo?'Exemplo: a linha é a voz de quem canta.':'Agora canta!')}
  if(estado==='ouvindo'||estado==='calibra'){let m=null;
   if(exemplo&&estado==='ouvindo'){const s=(t-fim)/1000;m=alvo+(s<2.2?-2.6*(1-s/2.2)**2:0)+.08*Math.sin(s*30)}
   else if(an){an.getFloatTimeDomainData(buf);const f=altura(buf,ctx.sampleRate);if(f)m=midi(f)}

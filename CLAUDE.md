@@ -41,8 +41,12 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - No ar pelo GitHub Pages, a partir da `main`: o que entra nela aparece no site.
 - Testado com gravações de voz no computador e num celular real. Falta testar num aparelho antigo.
 
-## Próximos passos, nesta ordem
-1. Sequências de acordes.
-2. Ritmo.
-3. Modo livre: só ver a linha da voz.
-4. Três gatos: um ranzinza, um energético e um manhoso, conforme o resultado.
+## Antes de entregar, uma etapa por vez
+1. Acordes: teste e correções.
+2. Aparelho: medir quanto o site baixa e quanto a detecção pesa.
+3. Outras vozes: feminina e mais grave.
+4. Começo simples: botão "Começar por aqui", que leva para Uma nota, no fácil, com piano.
+5. Três gatos em SVG: ranzinza (erra ou pula), energético (acerta) e manhoso (espera). Mostrar os desenhos antes de colocar no site.
+
+## Para depois do primeiro uso real (não começar sem pedido)
+Sequências de acordes, ritmo, modo livre e os opcionais.
