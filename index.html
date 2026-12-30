@@ -114,7 +114,8 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 
 <style>
 .placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin:0 0 20px}.placar div{padding:10px 4px;text-align:center}.placar b{display:block;font-size:32px;line-height:1.1;font-weight:600}
-.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.aj label{display:grid;gap:4px;font-weight:500}.aj select{width:100%}.aj .inteira{grid-column:1/-1}
+/* 280px: o texto mais longo cabe inteiro no campo */
+.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.aj label{display:grid;gap:4px;font-weight:500}.aj select{width:100%}
 #visual{margin:0 0 16px}#visual[hidden]{display:none}#visual input{width:100%;height:46px;padding:4px;border:2px solid var(--ink);border-radius:14px;background:transparent;cursor:pointer}
 .nota{font-size:15px;margin:18px 0 0;max-width:62ch}
 </style>
@@ -128,7 +129,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 <label data-so="melodia">Movimento<select id="mov"><option value="passos">Notas vizinhas</option><option value="saltos">Com saltos</option></select></label>
 <label data-so="melodia">Tom<select id="tom"><option value="do">Só dó maior</option><option value="maior">Tons maiores</option><option value="mm">Maiores e menores</option></select></label>
 <label data-so="acorde">Tipos de acorde<select id="aco"><option value="mm">Maior e menor</option><option value="triades">Mais diminuto e aumentado</option><option value="todos">Todos, com sétima</option></select></label>
-<label data-so="acorde" class="inteira">Como toca<select id="jeito"><option value="dois">Separadas e depois juntas</option><option value="juntas">Só juntas</option><option value="separadas">Só separadas</option></select></label>
+<label data-so="acorde">Como toca<select id="jeito"><option value="dois">Separadas e depois juntas</option><option value="juntas">Só juntas</option><option value="separadas">Só separadas</option></select></label>
 <label data-so="escala">Tipos de escala<select id="esc"><option value="mm">Maior e menor</option><option value="todas">Com harmônica e melódica</option></select></label>
 <label data-so="inter">Direção<select id="dir"><option value="1">Acima</option><option value="-1">Abaixo</option><option value="0">Acima e abaixo</option></select></label>
 <label class="canta">Precisão<select id="prec"><option value="50">Fácil</option><option value="30">Médio</option><option value="15">Difícil</option></select></label></div>
