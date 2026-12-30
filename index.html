@@ -83,6 +83,8 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 #pauta{width:132px;height:84px;flex:none;color:var(--on);overflow:visible}
 #braco{display:block;width:100%;max-width:520px;margin:auto;padding:12px 10px 0}#braco[hidden]{display:none}#braco:not([hidden])+#dica,[data-treino=inter] #dica,[data-treino=escala] #dica,[data-treino=melodia] #dica,[data-treino=acorde] #dica{min-height:76px}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:20px;min-height:56px}
+/* Tela estreita: o principal na linha toda e, embaixo, Ouvir de novo e Pular lado a lado */
+@media(max-width:520px){#jogo{display:grid;grid-template-columns:1fr 1fr}#jogo button{padding-inline:6px}#ir,#ref,#refEsc{grid-column:1/-1}}
 </style>
 <div class="troca" role="group" aria-label="Modo"><button id="mCanta">Cantar</button><button id="mOuve">Ouvir</button></div>
 <label id="qualTreino">Treino<select id="treino"><option value="uma">Uma nota</option><option value="inter">Intervalos</option><option value="escala">Escalas</option><option value="melodia">Solfejo</option><option value="acorde">Acordes</option></select></label>
@@ -96,7 +98,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 <div id="seg" class="canta" aria-hidden="true"><i></i></div>
 <svg id="braco" viewBox="0 0 340 112" role="img" hidden></svg>
 <p id="dica" role="status">Toca no botão, escuta e canta de volta.</p></section>
-<div class="acoes"><button id="ir">Ouvir e cantar</button><button id="rep" disabled>Ouvir de novo</button><button id="pul" disabled>Pular</button><button id="ref" class="ouve" data-so="uma">Ouvir o dó</button><button id="refEsc" class="canta" data-so="escala melodia acorde" disabled>Ouvir a escala</button></div>
+<div class="acoes" id="jogo"><button id="ir">Ouvir e cantar</button><button id="rep" disabled>Ouvir de novo</button><button id="pul" disabled>Pular</button><button id="ref" class="ouve" data-so="uma">Ouvir o dó</button><button id="refEsc" class="canta" data-so="escala melodia acorde" disabled>Ouvir a escala</button></div>
 
 <style>
 .placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin:0 0 20px}.placar div{padding:10px 4px;text-align:center}.placar b{display:block;font-size:32px;line-height:1.1;font-weight:600}
