@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Canta a nota</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310312e'/%3E%3Cellipse cx='12' cy='22.500' rx='5' ry='4' fill='%23f8c93e'/%3E%3Cpath d='M15.500 22.500V7Q22 9 22 15' fill='none' stroke='%23f8c93e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Treino de afinação para quem canta. A página toca uma nota de piano, a pessoa canta de volta no microfone e vê a própria voz como uma linha subindo ou descendo até a faixa certa. Fundo amarelo, gráfico escuro e um gato que reage. Parecido com um afinador vocal ou jogo de solfejo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Music&display=swap">
@@ -43,7 +44,7 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 <section id="inicio" aria-label="Início"><div><h1>Canta a nota</h1><p>Treina o ouvido e a voz, uma nota de cada vez.</p></div>
 <div id="cena"></div>
 <div class="depois"><button id="comeca">Começar por aqui</button><p id="comecaTxt" style="margin-top:8px;font-size:15px"></p></div>
-<div class="depois"><p id="outrosTxt" style="font-size:15px">Ou escolhe outro treino</p><div id="outros"></div></div></section>
+<div class="depois"><p id="outrosTxt" style="font-size:15px">Ou escolhe um treino</p><div id="outros"></div></div></section>
 <style>
 header{display:flex;align-items:end;justify-content:space-between;gap:12px}
 header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:block;margin-bottom:-4px}
@@ -443,12 +444,13 @@ function abertura(){const s=$('inicio');if(matchMedia('(prefers-reduced-motion:r
 
 // ---------- TELA INICIAL: na primeira visita, um caminho só. Depois, continua de onde parou ----------
 const NOMES={'canta uma':'Cantar uma nota','ouve uma':'Reconhecer notas','canta inter':'Cantar intervalos','ouve inter':'Reconhecer intervalos','canta escala':'Cantar escalas','ouve escala':'Reconhecer escalas','canta melodia':'Solfejo','ouve melodia':'Ditado','canta acorde':'Cantar acordes','ouve acorde':'Reconhecer acordes'};
+const LISTA=[['uma','Notas'],['inter','Intervalos'],['escala','Escalas'],['melodia','Solfejo e ditado'],['acorde','Acordes']]; // os botões da tela inicial. Cada um abre no último modo usado, Cantar ou Ouvir
 function abre(m,t){guarda('visto','1');guarda('modo',m);guarda('treino',t);trocaTreino(t);trocaModo(m);document.body.dataset.tela='treino';scrollTo(0,0)}
 function inicio(){desligaMic();para();const visto=!!(le('visto')||le('treino')||le('modo'));document.body.dataset.tela='inicio';scrollTo(0,0);
  $('comeca').textContent=visto?'Continuar':'Começar por aqui';$('comecaTxt').textContent=visto?NOMES[qual()]:'Ouve uma nota do piano e canta igual.';
  $('comeca').onclick=()=>{if(visto)return abre(modo,treino); // na primeira vez: uma nota, no fácil, com piano
   for(const[i,v]of[['inst','piano'],['pool','n'],['prec','50']]){$(i).value=v;guarda(i,v)}modoBaixo();abre('canta','uma')};
- $('outros').replaceChildren(...Object.keys(NOMES).filter(k=>k!==(visto?qual():'canta uma')).map(k=>{const b=document.createElement('button');b.textContent=NOMES[k];b.onclick=()=>abre(...k.split(' '));return b}))}
+ $('outros').replaceChildren(...LISTA.map(([t,nome])=>{const b=document.createElement('button');b.textContent=nome;b.onclick=()=>abre(modo,t);return b}))}
 $('volta').onclick=inicio;
 
 // ---------- 5. PAUTA ----------
