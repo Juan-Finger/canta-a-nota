@@ -49,7 +49,7 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 2. Aparelho: feito. O site baixa uns 130 KB, e a detecção é leve.
 3. Outras vozes: feito com vozes simuladas. Falta testar com pessoas.
 4. Começo simples: feito.
-5. Três gatos em SVG: ranzinza (erra ou pula), energético (acerta) e manhoso (espera). Mostrar os desenhos antes de colocar no site.
+5. Três gatos e abertura animada: feito. Falta decidir os nomes.
 
 ## Para depois do primeiro uso real (não começar sem pedido)
 Sequências de acordes, ritmo, modo livre e os opcionais.
