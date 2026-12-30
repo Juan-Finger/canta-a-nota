@@ -40,7 +40,8 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `HUMOR`, `companhia()` e `mostraCompanhia()`: "Como tu tá hoje?". O gato tocado na tela inicial acompanha o treino até o fim do dia, guardado só no aparelho. `data-g` no cabeçalho diz qual aparece. Em "tres", eles se revezam.
 - Reações no treino: curtas e iguais para os três. Pulinho no acerto, cabeça inclinada no erro, nunca com cara de reprovação.
 - O gato que está cantando recebe a classe `cantando`. Não usar `canta` nem `ouve` para outra coisa: elas escondem o que é do outro modo.
-- `data-contorno`: em fundo escuro, `pinta()` liga um contorno claro em volta dos gatos.
+- `data-contorno`: em fundo escuro, `pinta()` liga um contorno claro em volta dos gatos. A classe `bigode` é a parte do fio fora do rosto, que também fica clara.
+- O corpo dos gatos continua por baixo da cabeça, para ela poder subir e inclinar sem descolar.
 - `pausa()` e `telaAcesa()`: desliga o microfone ao sair da página e não deixa a tela apagar enquanto a pessoa canta.
 - Estados: parado, tocando, ouvindo, responde, mostra, calibra.
 
