@@ -30,36 +30,43 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 #inicio p{margin:0}#inicio h1{font-size:clamp(40px,12vw,60px)}
 #cena svg{display:block;width:100%;overflow:visible}
 /* Sem a caixa do navegador em volta do gato. No teclado, um brilho mostra qual está escolhido */
-#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}#cena .entra{animation:pousa .5s cubic-bezier(.3,1.4,.6,1) backwards}
+#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}#inicio.abertura .entra{animation:pousa .5s cubic-bezier(.3,1.4,.6,1) backwards}
 #cena .canta .cabeca{animation:solta .5s ease-in-out}#cena .canta .pata{animation:acena .25s ease-in-out 2 alternate}
 .tecla{fill:#fff;stroke:#12312c;stroke-width:5;transition:fill .15s}.tecla.toca{fill:var(--ok)}
 .voa{font-size:56px;fill:var(--ink);opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
 @keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
 @keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
+/* A tecla do gato que vai junto no treino fica marcada */
+.tecla.minha{fill:var(--voz)}.tecla.minha.toca{fill:var(--ok)}
+#inicio #humor{margin-top:10px;font-weight:500}
 /* Durante a abertura, só o título e os gatos. O resto já tem o lugar guardado, para nada pular */
 #inicio .depois{transition:opacity .6s,transform .6s}#inicio.abertura .depois{opacity:0;transform:translateY(14px);visibility:hidden}
 #comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:22px;min-height:64px;width:100%}
 #outros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}#outros button{font-size:15px;border-width:1px;padding:6px 14px;min-height:44px}
 </style>
 <section id="inicio" aria-label="Início"><div><h1>Canta a nota</h1><p>Treina o ouvido e a voz, uma nota de cada vez.</p></div>
-<div id="cena"></div>
+<div><div id="cena"></div><p id="humor" class="depois" aria-live="polite"></p></div>
 <div class="depois"><button id="comeca">Começar por aqui</button><p id="comecaTxt" style="margin-top:8px;font-size:15px"></p></div>
 <div class="depois"><p id="outrosTxt" style="font-size:15px">Ou escolhe um treino</p><div id="outros"></div></div></section>
 <style>
 header{display:flex;align-items:end;justify-content:space-between;gap:12px}
 header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display:block;margin-bottom:-4px}
-/* Um gato para cada momento. O que entra sobe de trás do quadro */
-#gato{overflow:hidden}.bicho{display:none}[data-m=espera] .manhoso,[data-m=feliz] .energetico,[data-m=bravo] .ranzinza{display:block;animation:sobe .35s cubic-bezier(.3,1.5,.6,1)}
+/* data-g diz quem acompanha o treino. Em "tres", há um gato para cada momento. O que entra sobe de trás do quadro */
+#gato{overflow:hidden}.bicho{display:none}[data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=bravo] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block;animation:sobe .35s cubic-bezier(.3,1.5,.6,1)}
 .gato .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pisca 4.2s infinite}
 .gato .aberta,.canta .fechada{display:none}.canta .aberta{display:block}
 .gato .rabo{animation:rabo 2.6s ease-in-out infinite alternate}
 .manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}.manhoso .olhos{animation-duration:6s}
 .energetico .rabo{animation-duration:.8s}.energetico .pata{animation:acena 1.2s ease-in-out infinite alternate}.ranzinza .rabo{animation-duration:1.6s}
 [data-m=feliz] .energetico .cabeca{animation:pula .45s ease-in-out 5}[data-m=bravo] .ranzinza .cabeca{animation:nega .4s ease-in-out 2}
+/* Quando um gato só acompanha, ele reage aos dois resultados do jeito dele */
+[data-m=feliz] .manhoso .cabeca{animation:embala .5s ease-in-out 4 alternate}[data-m=bravo] .manhoso .cabeca{animation:murcha 1.8s ease-in-out}
+[data-m=bravo] .energetico .cabeca{animation:nega .3s ease-in-out 2}[data-m=feliz] .ranzinza .cabeca{animation:aceita .7s ease-in-out}
 /* Em fundo escuro, um contorno claro separa os gatos do fundo */
 .contorno{display:none;fill:none;stroke:#fff4d2;stroke-linecap:round;stroke-linejoin:round}[data-contorno=sim] .contorno{display:block}
 @keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
 @keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}50%{transform:translateY(-22px)}}@keyframes nega{0%,100%{transform:none}25%{transform:translateX(-18px)}75%{transform:translateX(18px)}}
+@keyframes murcha{25%,75%{transform:translateY(26px) rotate(-7deg)}}@keyframes aceita{50%{transform:translateY(20px)}}
 @keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
 </style>
 <header><div><h1>Canta a nota</h1><p class="canta" data-so="uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve" data-so="uma">Ouve a nota e diz qual é.</p>
@@ -430,9 +437,14 @@ function desenhaGato(nome){const {x,cor,partes}=GATOS[nome];
 const QUADRO={manhoso:'translate(-38 -174) scale(.46)',energetico:'translate(-120 -116) scale(.37)',ranzinza:'translate(-281 -177) scale(.46)'};
 // A cena: três gatos em cima de um piano de cinco teclas. Cada um tem a sua nota, e juntas formam o acorde de dó maior
 const CANTORES=[['manhoso',250,440,60,0],['energetico',345,420,64,2],['ranzinza',705,460,67,4]]; // gato, de onde sai a notinha (x e y), nota, tecla
+// "Como tu tá hoje?": o gato tocado vira a companhia do treino. Vale até o fim do dia e fica só no aparelho
+const HUMOR={manhoso:'Dia de manha.',energetico:'Dia de energia.',ranzinza:'Dia de rabugice.'};
+function companhia(){const [g,dia]=(le('gato')||'').split('|');return HUMOR[g]&&dia===new Date().toDateString()?g:'tres'}
+function mostraCompanhia(){const g=companhia();$('gato').dataset.g=g;$('humor').textContent=HUMOR[g]?HUMOR[g]+' Ele treina contigo.':'Como tu tá hoje? Toca num gato.';
+ document.querySelectorAll('.lugar').forEach((e,i)=>{const meu=CANTORES[i][0]===g;e.setAttribute('aria-pressed',meu);document.querySelectorAll('.tecla')[CANTORES[i][4]].classList.toggle('minha',meu)})}
 function montaCena(){const teclas=[0,1,2,3,4].map(i=>`<rect class="tecla" x="${128+i*149}" y="638" width="149" height="116" rx="16"/>`).join('')+[1,2,4].map(i=>`<path d="M${91+i*149} 638h74v52q0 12 -12 12h-50q-12 0 -12 -12z" fill="#12312c"/>`).join('');
- $('cena').innerHTML=`<svg viewBox="80 325 830 435" role="group" aria-label="Três gatos num piano">${teclas}`+CANTORES.map(([g],i)=>`<g class="lugar" role="button" tabindex="0" aria-label="Gato ${['preto e branco','preto','laranja'][i]}: ouvir ${['dó','mi','sol'][i]}"><g class="entra" style="animation-delay:${.2+i*.35}s"><g class="gato ${g}">${desenhaGato(g)}</g></g></g>`).join('')+'<g id="notinhas"></g></svg>';
- document.querySelectorAll('.lugar').forEach((e,i)=>{const f=()=>{if($('inicio').classList.contains('abertura'))return;som(CANTORES[i][3],0,.9,.3);mia(i)};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}}})}
+ $('cena').innerHTML=`<svg viewBox="80 325 830 435" role="group" aria-label="Três gatos num piano">${teclas}`+CANTORES.map(([g],i)=>`<g class="lugar" role="button" tabindex="0" aria-label="Gato ${['preto e branco','preto','laranja'][i]}: ${HUMOR[g].slice(0,-1).toLowerCase()}, nota ${['dó','mi','sol'][i]}"><g class="entra" style="animation-delay:${.2+i*.35}s"><g class="gato ${g}">${desenhaGato(g)}</g></g></g>`).join('')+'<g id="notinhas"></g></svg>';
+ document.querySelectorAll('.lugar').forEach((e,i)=>{const f=()=>{if($('inicio').classList.contains('abertura'))return;som(CANTORES[i][3],0,.9,.3);mia(i);guarda('gato',CANTORES[i][0]+'|'+new Date().toDateString());mostraCompanhia()};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}}})}
 function mia(i){const g=document.querySelectorAll('#cena .gato')[i],t=document.querySelectorAll('.tecla')[CANTORES[i][4]];g.classList.add('canta');t.classList.add('toca');setTimeout(()=>{g.classList.remove('canta');t.classList.remove('toca')},520);
  const n=document.createElementNS('http://www.w3.org/2000/svg','g');n.setAttribute('transform',`translate(${CANTORES[i][1]} ${CANTORES[i][2]})`);n.innerHTML=`<text class="voa">${['♪','♫','♪'][i]}</text>`;$('notinhas').append(n);setTimeout(()=>n.remove(),1500)}
 // A abertura: os gatos sobem, cantam um por um e depois juntos. É muda, porque o celular só deixa tocar som depois de um toque
@@ -445,7 +457,7 @@ function abertura(){const s=$('inicio');if(matchMedia('(prefers-reduced-motion:r
 const NOMES={'canta uma':'Cantar uma nota','ouve uma':'Reconhecer notas','canta inter':'Cantar intervalos','ouve inter':'Reconhecer intervalos','canta escala':'Cantar escalas','ouve escala':'Reconhecer escalas','canta melodia':'Solfejo','ouve melodia':'Ditado','canta acorde':'Cantar acordes','ouve acorde':'Reconhecer acordes'};
 const LISTA=[['uma','Notas'],['inter','Intervalos'],['escala','Escalas'],['melodia','Solfejo e ditado'],['acorde','Acordes']]; // os botões da tela inicial. Cada um abre no último modo usado, Cantar ou Ouvir
 function abre(m,t){guarda('visto','1');guarda('modo',m);guarda('treino',t);trocaTreino(t);trocaModo(m);document.body.dataset.tela='treino';scrollTo(0,0)}
-function inicio(){desligaMic();para();const visto=!!(le('visto')||le('treino')||le('modo'));document.body.dataset.tela='inicio';scrollTo(0,0);
+function inicio(){desligaMic();para();const visto=!!(le('visto')||le('treino')||le('modo'));document.body.dataset.tela='inicio';scrollTo(0,0);mostraCompanhia();
  $('comeca').textContent=visto?'Continuar':'Começar por aqui';$('comecaTxt').textContent=visto?NOMES[qual()]:'Ouve uma nota do piano e canta igual.';
  $('comeca').onclick=()=>{if(visto)return abre(modo,treino); // na primeira vez: uma nota, no fácil, com piano
   for(const[i,v]of[['inst','piano'],['pool','n'],['prec','50']]){$(i).value=v;guarda(i,v)}modoBaixo();abre('canta','uma')};
