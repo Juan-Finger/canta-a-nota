@@ -30,12 +30,12 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 #inicio p{margin:0}#inicio h1{font-size:clamp(40px,12vw,60px)}
 #cena svg{display:block;width:100%;overflow:visible}
 /* Sem a caixa do navegador em volta do gato. No teclado, um brilho mostra qual está escolhido */
-#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}#cena .entra{animation:sobe .6s cubic-bezier(.3,1.4,.6,1) backwards}
-#cena .canta .cabeca{animation:solta .5s ease-in-out}#cena .canta .pata.d{animation:aperta .5s ease-in-out}
-.tecla{fill:#fff;stroke:#10312e;stroke-width:2;transition:fill .15s}.tecla.toca{fill:var(--ok)}
-.voa{font-size:26px;fill:var(--ink);opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
-@keyframes solta{40%{transform:translateY(-6px) scale(1.04)}}@keyframes aperta{40%{transform:translateY(9px)}}
-@keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-62px) rotate(14deg)}}
+#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}#cena .entra{animation:pousa .5s cubic-bezier(.3,1.4,.6,1) backwards}
+#cena .canta .cabeca{animation:solta .5s ease-in-out}#cena .canta .pata{animation:acena .25s ease-in-out 2 alternate}
+.tecla{fill:#fff;stroke:#12312c;stroke-width:5;transition:fill .15s}.tecla.toca{fill:var(--ok)}
+.voa{font-size:56px;fill:var(--ink);opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
+@keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
+@keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
 /* Durante a abertura, só o título e os gatos. O resto já tem o lugar guardado, para nada pular */
 #inicio .depois{transition:opacity .6s,transform .6s}#inicio.abertura .depois{opacity:0;transform:translateY(14px);visibility:hidden}
 #comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:22px;min-height:64px;width:100%}
@@ -47,22 +47,25 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 <div class="depois"><p id="outrosTxt" style="font-size:15px">Ou escolhe um treino</p><div id="outros"></div></div></section>
 <style>
 header{display:flex;align-items:end;justify-content:space-between;gap:12px}
-header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:block;margin-bottom:-4px}
-/* Um gato para cada momento. O que entra sobe de trás do botão */
+header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display:block;margin-bottom:-4px}
+/* Um gato para cada momento. O que entra sobe de trás do quadro */
 #gato{overflow:hidden}.bicho{display:none}[data-m=espera] .manhoso,[data-m=feliz] .energetico,[data-m=bravo] .ranzinza{display:block;animation:sobe .35s cubic-bezier(.3,1.5,.6,1)}
-.gato .cabeca,.gato .rabo,.gato .olhos,.gato .pata{transform-box:fill-box;transform-origin:50% 100%}
+.gato .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pisca 4.2s infinite}
 .gato .aberta,.canta .fechada{display:none}.canta .aberta{display:block}
-.gato .rabo{animation:rabo 2.6s ease-in-out infinite alternate}.gato .olhos{transform-origin:50% 50%;animation:pisca 4.2s infinite}
-.manhoso .olhos{animation:none}.manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}
-.energetico .rabo{animation-duration:.7s}.energetico .cabeca{animation:pula 1.1s ease-in-out infinite}.ranzinza .rabo{animation-duration:1.4s}
+.gato .rabo{animation:rabo 2.6s ease-in-out infinite alternate}
+.manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}.manhoso .olhos{animation-duration:6s}
+.energetico .rabo{animation-duration:.8s}.energetico .pata{animation:acena 1.2s ease-in-out infinite alternate}.ranzinza .rabo{animation-duration:1.6s}
 [data-m=feliz] .energetico .cabeca{animation:pula .45s ease-in-out 5}[data-m=bravo] .ranzinza .cabeca{animation:nega .4s ease-in-out 2}
-@keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
-@keyframes embala{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}50%{transform:translateY(-5px)}}@keyframes nega{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* Em fundo escuro, um contorno claro separa os gatos do fundo */
+.contorno{display:none;fill:none;stroke:#fff4d2;stroke-linecap:round;stroke-linejoin:round}[data-contorno=sim] .contorno{display:block}
+@keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}50%{transform:translateY(-22px)}}@keyframes nega{0%,100%{transform:none}25%{transform:translateX(-18px)}75%{transform:translateX(18px)}}
+@keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
 </style>
 <header><div><h1>Canta a nota</h1><p class="canta" data-so="uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve" data-so="uma">Ouve a nota e diz qual é.</p>
 <p class="canta" data-so="inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve" data-so="inter">Ouve duas notas e diz qual é o intervalo.</p>
 <p class="canta" data-so="escala">Ouve a primeira nota e canta a escala.</p><p class="canta" data-so="melodia">Lê a partitura e canta a melodia.</p><p class="ouve" data-so="escala">Ouve a escala e diz qual é.</p><p class="canta" data-so="acorde">Ouve a nota e canta o acorde.</p><p class="ouve" data-so="acorde">Ouve o acorde e diz qual é.</p><p class="ouve" data-so="melodia">Ouve a melodia e escreve na partitura.</p></div>
-<svg id="gato" data-m="espera" viewBox="-68 -120 136 120" role="img" aria-label="Gato que reage ao teu canto"></svg></header>
+<svg id="gato" data-m="espera" viewBox="0 0 136 120" role="img" aria-label="Gato que reage ao teu canto"></svg></header>
 
 <style>
 /* Esconde o que é só do outro modo. O que é só de alguns treinos tem data-so no HTML e ganha a classe some */
@@ -378,6 +381,7 @@ function pinta(){const escuro=temaEscuro(),p=cor(0),s=cor(1),v={};raiz.dataset.t
   else{v.bg=p;v.ink=v.btn=legivel(p,v.panel,CREME)}
   v.btnink=legivel(v.btn,escuro?v.panel:CREME,CREME)}
  for(const k of['bg','ink','panel','line','btn','btnink'])v[k]?raiz.style.setProperty('--'+k,v[k]):raiz.style.removeProperty('--'+k);
+ raiz.dataset.contorno=contraste(v.bg||(escuro?'#0c2624':ORIG[0]),'#12312c')<3?'sim':'nao'; // fundo escuro: os gatos ganham contorno
  grade=v.line?v.line+'80':'#24474380'}
 $('tema').value={claro:'claro',escuro:'escuro'}[le('tema')]||'auto';
 $('tema').onchange=e=>{guarda('tema',e.target.value);pinta()};
@@ -394,50 +398,43 @@ function trocaModo(m){modo=m;$('treino').querySelector('[value=melodia]').textCo
 for(const[i,m]of[['mCanta','canta'],['mOuve','ouve']])$(i).onclick=()=>{if(m===modo)return;desligaMic();guarda('modo',m);trocaModo(m)};
 
 // ---------- GATOS: ranzinza (errou ou pulou), energético (acertou) e manhoso (espera) ----------
-// Cada gato é desenhado com a base no ponto 0,0. As classes mexem: olhos piscam, rabo balança, boca abre ao cantar
+// Cada gato é feito de partes: [classe, eixo x, eixo y, formas, detalhes]. As classes mexem: olhos piscam, rabo balança, boca abre ao cantar.
+// O eixo é o ponto em volta do qual a parte gira. Forma é [desenho] ou, se for um traço grosso, [desenho, grossura]
 const GATOS={
- // cinza, largo, orelhas para os lados e olhar de quem não gostou
- ranzinza:`<path class="rabo" d="M44 -8C66 -10 64 -40 54 -50" fill="none" stroke="#5d6b78" stroke-width="13" stroke-linecap="round"/>
-<path d="M-50 0C-54 -28 -34 -40 0 -40S54 -28 50 0Z" fill="#7f8fa0"/><path d="M-20 0C-20 -22 20 -22 20 0Z" fill="#a9b6c2"/>
-<g class="cabeca"><path d="M-50 -62L-60 -97L-24 -88ZM50 -62L60 -97L24 -88Z" fill="#7f8fa0"/><path d="M-48 -72L-53 -90L-33 -85ZM48 -72L53 -90L33 -85Z" fill="#e8b4ab"/>
-<path d="M0 -92C34 -92 54 -78 55 -56C64 -50 60 -46 54 -44C56 -38 50 -36 46 -34C36 -20 18 -18 0 -18S-36 -20 -46 -34C-50 -36 -56 -38 -54 -44C-60 -46 -64 -50 -55 -56C-54 -78 -34 -92 0 -92Z" fill="#7f8fa0"/>
-<path d="M-9 -91L-6 -76M0 -92V-73M9 -91L6 -76" stroke="#5d6b78" stroke-width="5" stroke-linecap="round"/>
-<ellipse cx="0" cy="-34" rx="21" ry="13" fill="#a9b6c2"/>
-<g class="olhos"><circle cx="-24" cy="-54" r="11" fill="#f4d35e"/><circle cx="24" cy="-54" r="11" fill="#f4d35e"/><circle cx="-22" cy="-52" r="5" fill="#10312e"/><circle cx="22" cy="-52" r="5" fill="#10312e"/></g>
-<path d="M-38 -70H-10V-55L-38 -62ZM38 -70H10V-55L38 -62Z" fill="#7f8fa0"/><path d="M-37 -63L-11 -55M37 -63L11 -55" stroke="#3f4b57" stroke-width="5" stroke-linecap="round"/>
-<path d="M-6 -42H6L0 -36Z" fill="#c9736b"/><path class="fechada" d="M-10 -25Q0 -35 10 -25" fill="none" stroke="#3f4b57" stroke-width="3.500" stroke-linecap="round"/><ellipse class="aberta" cx="0" cy="-27" rx="7" ry="6" fill="#6b2323"/>
-<path d="M-34 -38L-58 -36M-33 -32L-55 -26M34 -38L58 -36M33 -32L55 -26" stroke="#3f4b57" stroke-width="2" stroke-linecap="round"/></g>
-<ellipse class="pata e" cx="-20" cy="-3" rx="13" ry="9" fill="#a9b6c2"/><ellipse class="pata d" cx="20" cy="-3" rx="13" ry="9" fill="#a9b6c2"/>`,
- // laranja, topete, olhos enormes e sorriso aberto
- energetico:`<path class="rabo" d="M32 -8C62 -14 48 -44 62 -66" fill="none" stroke="#c95a1c" stroke-width="11" stroke-linecap="round"/>
-<path d="M-38 0C-42 -30 -26 -42 0 -42S42 -30 38 0Z" fill="#ea7a2f"/><path d="M-16 0C-16 -24 16 -24 16 0Z" fill="#ffe0bd"/><path d="M-37 -14L-26 -16M-36 -24L-27 -24M37 -14L26 -16M36 -24L27 -24" stroke="#c95a1c" stroke-width="5" stroke-linecap="round"/>
-<g class="cabeca"><path d="M-46 -60C-50 -84 -47 -104 -43 -113Q-26 -106 -10 -94ZM46 -60C50 -84 47 -104 43 -113Q26 -106 10 -94Z" fill="#ea7a2f"/><path d="M-37 -78L-36 -104L-20 -92ZM37 -78L36 -104L20 -92Z" fill="#ffc3b0"/>
-<path d="M0 -99C32 -99 48 -82 48 -60S30 -22 0 -22S-48 -38 -48 -60S-32 -99 0 -99Z" fill="#ea7a2f"/>
-<path d="M-8 -97C-10 -108 -2 -112 2 -116C2 -110 8 -110 10 -98Z" fill="#ea7a2f"/><path d="M-12 -94L-9 -82M0 -95V-79M12 -94L9 -82M-47 -62L-37 -61M-45 -50L-36 -52M47 -62L37 -61M45 -50L36 -52" stroke="#c95a1c" stroke-width="5" stroke-linecap="round"/>
-<path d="M0 -50C16 -50 24 -42 24 -35C24 -26 12 -23 0 -23S-24 -26 -24 -35C-24 -42 -16 -50 0 -50Z" fill="#ffe0bd"/>
-<g class="olhos"><circle cx="-20" cy="-62" r="12.500" fill="#10312e"/><circle cx="20" cy="-62" r="12.500" fill="#10312e"/><circle cx="-16" cy="-67" r="4.500" fill="#fff"/><circle cx="24" cy="-67" r="4.500" fill="#fff"/><circle cx="-24" cy="-57" r="2.200" fill="#fff"/><circle cx="16" cy="-57" r="2.200" fill="#fff"/></g>
-<circle cx="-35" cy="-44" r="6" fill="#ff8f70" opacity=".75"/><circle cx="35" cy="-44" r="6" fill="#ff8f70" opacity=".75"/>
-<path d="M-5 -49H5L0 -44Z" fill="#a3402a"/><g class="fechada"><path d="M-12 -40H12Q11 -27 0 -27T-12 -40Z" fill="#7a1f1f"/><path d="M-7 -30Q0 -36 7 -30Q4 -27 0 -27T-7 -30Z" fill="#ff8f8f"/><path d="M-9 -40H-4L-6.500 -35Z" fill="#fff"/></g><g class="aberta"><ellipse cx="0" cy="-34" rx="11" ry="10" fill="#7a1f1f"/><ellipse cx="0" cy="-28" rx="6" ry="4" fill="#ff8f8f"/></g></g>
-<ellipse class="pata e" cx="-17" cy="-3" rx="11" ry="8" fill="#ffe0bd"/><ellipse class="pata d" cx="17" cy="-3" rx="11" ry="8" fill="#ffe0bd"/>`,
- // creme com pontas marrons, olhinhos fechados e cabeça de lado
- manhoso:`<path class="rabo" d="M-34 -8C-64 -6 -66 -34 -50 -36C-40 -37 -40 -24 -48 -24" fill="none" stroke="#8b5e48" stroke-width="10" stroke-linecap="round"/>
-<path d="M-42 0C-48 -26 -30 -38 0 -38S48 -26 42 0Z" fill="#fff3dc"/>
-<g class="cabeca"><g transform="rotate(-7 0 -50)"><path d="M-44 -62C-50 -84 -46 -100 -38 -102S-18 -92 -12 -86ZM44 -62C50 -84 46 -100 38 -102S18 -92 12 -86Z" fill="#8b5e48"/><path d="M-37 -74C-40 -86 -38 -92 -34 -92S-24 -86 -21 -82ZM37 -74C40 -86 38 -92 34 -92S24 -86 21 -82Z" fill="#e9a6a0"/>
-<path d="M0 -92C32 -92 51 -76 51 -54S32 -18 0 -18S-51 -32 -51 -54S-32 -92 0 -92Z" fill="#fff3dc"/>
-<path d="M0 -66C14 -66 26 -54 26 -42C26 -28 14 -22 0 -22S-26 -28 -26 -42C-26 -54 -14 -66 0 -66Z" fill="#d9b092" opacity=".6"/>
-<g class="olhos" fill="none" stroke="#4a2c20" stroke-width="4" stroke-linecap="round"><path d="M-34 -53Q-25 -43 -15 -52M15 -52Q25 -43 34 -53"/><path d="M-35 -52L-40 -56M35 -52L40 -56" stroke-width="3"/></g>
-<ellipse cx="-35" cy="-38" rx="7.500" ry="5" fill="#f7a6a0" opacity=".8"/><ellipse cx="35" cy="-38" rx="7.500" ry="5" fill="#f7a6a0" opacity=".8"/>
-<path d="M-5 -43Q0 -46 5 -43Q3 -37 0 -37T-5 -43Z" fill="#d5736e"/><path class="fechada" d="M-10 -33Q-5 -28 0 -34Q5 -28 10 -33" fill="none" stroke="#4a2c20" stroke-width="3" stroke-linecap="round"/><ellipse class="aberta" cx="0" cy="-29" rx="6" ry="6.500" fill="#7a1f1f"/>
-<path d="M-42 -44L-60 -46M-42 -37L-59 -34M42 -44L60 -46M42 -37L59 -34" stroke="#c9a184" stroke-width="2" stroke-linecap="round"/></g></g>
-<ellipse class="pata e" cx="-18" cy="-3" rx="12" ry="8" fill="#8b5e48"/><ellipse class="pata d" cx="18" cy="-3" rx="12" ry="8" fill="#8b5e48"/>`};
+ // preto e branco: esparramado, cabeça de lado e olhar pidão
+ manhoso:{x:80,cor:'#12312c',partes:[
+  ['corpo',0,0,[['M320 572 C150 580 42 680 42 790 C42 850 70 905 110 937 H812 C808 850 770 730 680 668 L400 560Z']],``],
+  ['rabo',120,900,[['M108 900 C68 960 66 1040 88 1092 C104 1132 128 1160 152 1166',72],['M138 1141a42 61 0 1 0 84 0a42 61 0 1 0 -84 0']],``],
+  ['',0,0,[],`<path d="M357 863 C362 800 385 760 412 742 L640 725 C700 750 745 790 752 840 C800 850 858 858 858 918 C858 960 830 975 790 978 C700 984 560 992 400 980 C320 974 264 965 264 935 C264 905 310 880 357 863Z" fill="#fff7e4"/><path d="M774 936V966M816 928V957" stroke="#12312c" stroke-width="9" fill="none"/>`],
+  ['cabeca',530,740,[['M291 418 Q293 404 306 408 C350 420 395 445 422 478 C460 455 505 450 540 452 C552 410 580 365 612 338 Q624 330 630 345 L680 500 C692 540 700 590 698 615 C695 690 640 740 560 765 C480 785 420 770 390 745 C340 705 318 620 313 570Z']],`<path d="M496 512 C520 545 540 570 565 605 C590 630 650 622 697 630 C692 690 640 740 560 765 C500 781 430 775 400 752 C380 738 365 722 366 712 C390 685 440 672 468 640 C480 600 490 550 496 512Z" fill="#fff7e4"/><path d="M412 758 C450 778 510 780 562 765 C600 753 630 738 650 720" stroke="#dccfae" stroke-width="5" fill="none"/><path d="M327 459 Q365 462 396 490 Q360 515 341 558Z M613 393 L645 489 Q610 458 566 452 Q585 415 613 393Z" fill="#e58f7c"/><g class="olhos"><path d="M389 636 Q405 600 440 600 Q468 605 478 624 Q462 660 432 660 Q405 658 389 636Z M551 610 Q562 570 598 563 Q622 560 635 575 Q632 615 598 624 Q568 628 551 610Z" fill="#c6d065"/><ellipse cx="441" cy="626" rx="27" ry="25" fill="#0b1f1b"/><ellipse cx="597" cy="588" rx="27" ry="25" fill="#0b1f1b"/><ellipse cx="431" cy="611" rx="7" ry="7" fill="#fff"/><ellipse cx="585" cy="576" rx="7" ry="7" fill="#fff"/></g><path d="M506 670 Q525 658 546 660 Q542 685 528 688 Q512 684 506 670Z" fill="#e58f7c"/><path d="M530 686L536 704" fill="none" stroke="#12312c" stroke-width="9"/><g class="fechada"><path d="M506 721Q525 717 536 704Q552 711 568 707" fill="none" stroke="#12312c" stroke-width="9"/></g><ellipse class="aberta" cx="534" cy="716" rx="17" ry="20" fill="#a8483f"/><path d="M647 656Q700 626 768 618M651 672Q710 662 775 669M368 711L413 710M384 738L418 727" stroke="#12312c" stroke-width="6" fill="none"/>`]]},
+ // preto: sentado, chamando com a pata
+ energetico:{x:400,cor:'#12312c',partes:[
+  ['pata',185,590,[['M72 407 C80 480 110 545 180 582',76]],`<path d="M50 378L51 404M86 376L88 402" fill="none" stroke="#2d5a50" stroke-width="9"/>`],
+  ['corpo',0,0,[['M232 455 C150 590 112 720 112 850 C112 890 116 920 122 948 H505 Q540 945 538 870 C535 700 480 540 415 440Z']],`<path d="M269 718Q286 820 264 943M408 718Q390 820 408 943" fill="none" stroke="#2d5a50" stroke-width="9"/>`],
+  ['rabo',528,886,[['M528 886 C590 903 615 960 614 1020 C612 1092 586 1152 548 1151',60],['M489 1121a31 47 0 1 0 62 0a31 47 0 1 0 -62 0']],``],
+  ['cabeca',320,440,[['M102 105 Q105 90 120 94 C165 108 205 140 228 172 C265 152 310 150 346 154 C360 110 395 70 425 45 Q440 37 445 52 L485 225 C495 270 497 310 494 330 C485 395 440 440 380 460 C310 475 240 470 205 450 C155 420 135 365 122 300 C112 235 106 165 102 105Z']],`<path d="M135 146 Q175 155 202 183 Q165 210 142 247Z M426 99 L450 198 Q415 165 374 156 Q395 122 426 99Z" fill="#7d5a54"/><g class="olhos"><path d="M184 326 Q205 295 232 296 Q262 300 276 322 Q262 354 228 354 Q200 352 184 326Z M348 318 Q358 278 395 268 Q420 265 433 280 Q430 318 392 331 Q365 335 348 318Z" fill="#f2d64b"/><ellipse cx="218" cy="321" rx="15" ry="26" fill="#0b1f1b"/><ellipse cx="377" cy="298" rx="16" ry="26" fill="#0b1f1b" transform="rotate(-12 377 298)"/><ellipse cx="209" cy="305" rx="6" ry="6" fill="#fff"/><ellipse cx="366" cy="287" rx="6" ry="6" fill="#fff"/></g><path d="M299 370 Q318 360 339 362 Q336 386 322 389 Q307 386 299 370Z" fill="#7d5a54"/><path d="M322 388L324 400" fill="none" stroke="#2d5a50" stroke-width="9"/><g class="fechada"><path d="M294 408Q312 419 324 400Q340 417 356 400" fill="none" stroke="#2d5a50" stroke-width="9"/></g><ellipse class="aberta" cx="324" cy="412" rx="17" ry="19" fill="#a8483f"/><path d="M492 346Q528 336 565 335M480 380Q525 378 567 388M112 406L150 401M120 447Q145 435 172 429" stroke="#12312c" stroke-width="6" fill="none"/>`]]},
+ // laranja: deitado, olhos meio fechados
+ ranzinza:{x:400,cor:'#e9782b',partes:[
+  ['rabo',1405,930,[['M1405 922 C1441 970 1446 1050 1425 1096 C1408 1140 1382 1165 1356 1166',72],['M1290 1135a40 55 0 1 0 80 0a40 55 0 1 0 -80 0']],`<path d="M1418 1000L1442 994M1414 1082L1438 1090" stroke="#bf5217" stroke-width="24" fill="none"/>`],
+  ['corpo',0,0,[['M1090 636 C1275 630 1440 740 1441 915 Q1440 942 1405 942 H1000Z']],`<path d="M1100 645Q1130 712 1112 785M1192 650Q1235 730 1217 805M1288 688Q1328 760 1313 837" stroke="#bf5217" stroke-width="28" fill="none"/>`],
+  ['',0,0,[['M740 760 C700 815 692 860 692 900 C692 930 696 948 702 955 Q715 970 740 971 H870 Q895 968 906 947 Q920 970 945 971 H1070 Q1105 970 1110 942 L1085 740Z']],`<path d="M786 936V964M828 936V964M990 936V964M1032 936V964" stroke="#bf5217" stroke-width="10" fill="none"/>`],
+  ['cabeca',905,800,[['M750 462 Q755 445 770 449 C810 470 840 510 854 553 C890 546 940 548 973 562 C1000 520 1040 485 1080 476 Q1094 476 1095 490 V720 C1090 800 1010 870 905 870 C800 870 725 800 716 720 C716 640 735 540 750 462Z']],`<path d="M771 503 Q805 525 827 557 Q785 572 753 604Z M1065 530 V632 Q1040 592 1000 572 Q1030 540 1065 530Z" fill="#f3b596"/><path d="M869 562Q874 590 863 621M913 560L908 619M959 571Q950 600 953 629M724 711Q742 714 756 726M728 760Q745 757 760 762M1041 750Q1065 741 1083 742M1033 785Q1055 783 1072 789" stroke="#bf5217" stroke-width="18" fill="none"/><path d="M897 731 C930 733 945 765 985 775 C1008 783 1010 800 1008 815 C995 850 950 870 905 870 C850 868 780 835 776 800 C775 775 800 768 825 764 C855 755 870 733 897 731Z" fill="#fff7e4"/><g class="olhos"><path d="M776 702 Q820 695 865 706 Q850 728 818 730 Q790 727 776 702Z M936 716 Q980 708 1024 716 Q1005 744 980 744 Q950 742 936 716Z" fill="#d3d868"/><path d="M806 699H838Q836 728 822 729Q806 728 806 699Z M968 712H1000Q998 742 984 743Q968 742 968 712Z" fill="#0b1f1b"/><path d="M773 697Q820 686 868 703M933 714Q980 704 1030 714" stroke="#bf5217" stroke-width="12" fill="none"/></g><path d="M875 760Q895 756 916 760Q912 782 895 785Q880 780 875 760Z" fill="#d8705c"/><path d="M895 785V798" fill="none" stroke="#12312c" stroke-width="9"/><g class="fechada"><path d="M860 815Q895 783 925 821" fill="none" stroke="#12312c" stroke-width="9"/></g><ellipse class="aberta" cx="893" cy="815" rx="18" ry="19" fill="#a8483f"/><path d="M650 749Q715 744 776 769M651 800Q710 785 776 788M1014 790Q1075 778 1142 793M1011 808Q1070 815 1131 843" stroke="#12312c" stroke-width="6" fill="none"/>`]]}};
+// Primeiro vão os contornos de todas as partes (só aparecem em fundo escuro) e por cima os gatos. Assim não sobra linha no meio do corpo
+function desenhaGato(nome){const {x,cor,partes}=GATOS[nome];
+ const camada=f=>partes.map(([classe,px,py,formas,detalhes])=>`<g transform="translate(${px} ${py})"><g class="${classe}"><g transform="translate(${-px} ${-py})">${f(formas,detalhes)}</g></g></g>`).join('');
+ return `<g transform="translate(${x} 320) scale(.33333)" stroke-linecap="round" stroke-linejoin="round">`+
+  camada(formas=>formas.map(([d,w=0])=>`<path class="contorno" d="${d}" stroke-width="${w+36}"/>`).join(''))+
+  camada((formas,detalhes)=>formas.map(([d,w])=>`<path d="${d}" ${w?`fill="none" stroke="${cor}" stroke-width="${w}"`:`fill="${cor}"`}/>`).join('')+detalhes)+'</g>'}
 
-// A cena: três gatos atrás de um piano de cinco teclas. Cada um tem a sua nota, e juntas formam o acorde de dó maior
-const CANTORES=[['manhoso',48,60,0],['energetico',180,64,2],['ranzinza',312,67,4]]; // gato, posição, nota, tecla
-function montaCena(){const teclas=[0,1,2,3,4].map(i=>`<rect class="tecla" x="${15+i*66}" y="150" width="66" height="52" rx="7"/>`).join('')+[0,1,3].map(i=>`<rect x="${64+i*66}" y="148" width="34" height="30" rx="5" fill="#10312e"/>`).join('');
- $('cena').innerHTML=`<svg viewBox="-24 10 408 194" role="group" aria-label="Três gatos num piano"><defs><clipPath id="atras"><path d="M-60 -60H420V160H-60Z"/></clipPath></defs>${teclas}<g clip-path="url(#atras)">`+CANTORES.map(([g,x],i)=>`<g class="lugar" role="button" tabindex="0" aria-label="Gato ${['manhoso','energético','ranzinza'][i]}: ouvir ${['dó','mi','sol'][i]}"><g class="entra" style="animation-delay:${.2+i*.35}s"><g class="gato ${g}" transform="translate(${x} 152)">${GATOS[g]}</g></g></g>`).join('')+'</g><g id="notinhas"></g></svg>';
- document.querySelectorAll('.lugar').forEach((e,i)=>{const f=()=>{if($('inicio').classList.contains('abertura'))return;som(CANTORES[i][2],0,.9,.3);mia(i)};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}}})}
-function mia(i){const g=document.querySelectorAll('#cena .gato')[i],t=document.querySelectorAll('.tecla')[CANTORES[i][3]];g.classList.add('canta');t.classList.add('toca');setTimeout(()=>{g.classList.remove('canta');t.classList.remove('toca')},520);
- const n=document.createElementNS('http://www.w3.org/2000/svg','g');n.setAttribute('transform',`translate(${CANTORES[i][1]+34} 40)`);n.innerHTML=`<text class="voa">${['♪','♫','♪'][i]}</text>`;$('notinhas').append(n);setTimeout(()=>n.remove(),1500)}
+// No cabeçalho do treino cabe um gato por vez. Aqui, o tamanho e o lugar de cada um
+const QUADRO={manhoso:'translate(-38 -174) scale(.46)',energetico:'translate(-120 -116) scale(.37)',ranzinza:'translate(-281 -177) scale(.46)'};
+// A cena: três gatos em cima de um piano de cinco teclas. Cada um tem a sua nota, e juntas formam o acorde de dó maior
+const CANTORES=[['manhoso',250,440,60,0],['energetico',345,420,64,2],['ranzinza',705,460,67,4]]; // gato, de onde sai a notinha (x e y), nota, tecla
+function montaCena(){const teclas=[0,1,2,3,4].map(i=>`<rect class="tecla" x="${128+i*149}" y="638" width="149" height="116" rx="16"/>`).join('')+[1,2,4].map(i=>`<path d="M${91+i*149} 638h74v52q0 12 -12 12h-50q-12 0 -12 -12z" fill="#12312c"/>`).join('');
+ $('cena').innerHTML=`<svg viewBox="80 325 830 435" role="group" aria-label="Três gatos num piano">${teclas}`+CANTORES.map(([g],i)=>`<g class="lugar" role="button" tabindex="0" aria-label="Gato ${['preto e branco','preto','laranja'][i]}: ouvir ${['dó','mi','sol'][i]}"><g class="entra" style="animation-delay:${.2+i*.35}s"><g class="gato ${g}">${desenhaGato(g)}</g></g></g>`).join('')+'<g id="notinhas"></g></svg>';
+ document.querySelectorAll('.lugar').forEach((e,i)=>{const f=()=>{if($('inicio').classList.contains('abertura'))return;som(CANTORES[i][3],0,.9,.3);mia(i)};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}}})}
+function mia(i){const g=document.querySelectorAll('#cena .gato')[i],t=document.querySelectorAll('.tecla')[CANTORES[i][4]];g.classList.add('canta');t.classList.add('toca');setTimeout(()=>{g.classList.remove('canta');t.classList.remove('toca')},520);
+ const n=document.createElementNS('http://www.w3.org/2000/svg','g');n.setAttribute('transform',`translate(${CANTORES[i][1]} ${CANTORES[i][2]})`);n.innerHTML=`<text class="voa">${['♪','♫','♪'][i]}</text>`;$('notinhas').append(n);setTimeout(()=>n.remove(),1500)}
 // A abertura: os gatos sobem, cantam um por um e depois juntos. É muda, porque o celular só deixa tocar som depois de um toque
 function abertura(){const s=$('inicio');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;s.classList.add('abertura');
  const fim=()=>{s.classList.remove('abertura');horas.forEach(clearTimeout);removeEventListener('pointerdown',fim);removeEventListener('keydown',fim)};
@@ -520,6 +517,6 @@ function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if
    $('seg').firstChild.style.width=Math.min(100,seguro/meta*100)+'%';
    if(seguro>=meta){if(emSerie()&&grau<seq.length-1)avanca();else acertou()}else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?melodia()?'Boa! Agora lê a próxima nota.':emSerie()?`Boa! Agora sobe para ${nomeDe(escAlvo)}.`:`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}
  desenha(estado==='mostra'&&trilha.length?trilha[trilha.length-1].t:t,tol)}
-pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('gato').innerHTML=Object.keys(GATOS).map(k=>`<g class="bicho gato ${k}">${GATOS[k]}</g>`).join('');montaCena();inicio();abertura();requestAnimationFrame(passo);
+pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('gato').innerHTML=Object.entries(QUADRO).map(([k,t])=>`<g class="bicho gato ${k}"><g transform="${t}">${desenhaGato(k)}</g></g>`).join('');montaCena();inicio();abertura();requestAnimationFrame(passo);
 }
 </script></body></html>
