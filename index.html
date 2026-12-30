@@ -21,11 +21,24 @@ button:disabled,select:disabled{opacity:.45;cursor:default}:focus-visible{outlin
 // Fica no começo para a página já abrir no tema certo, sem piscar
 const temaEscuro=()=>{let t;try{t=localStorage.getItem('canta-tema')}catch{}return t==='escuro'||t!=='claro'&&matchMedia('(prefers-color-scheme:dark)').matches};
 document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
-</script></head><body data-modo="canta" data-treino="uma"><main>
+</script></head><body data-tela="inicio" data-modo="canta" data-treino="uma"><main>
+<style>
+/* A tela inicial e a do treino nunca aparecem juntas */
+[data-tela=inicio] main>:not(#inicio),[data-tela=treino] #inicio{display:none!important}
+#inicio{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;max-width:460px;margin:auto}
+#inicio p{margin:0}#inicio h1{font-size:clamp(40px,12vw,60px)}
+#cena svg{display:block;width:clamp(150px,44vw,210px);margin:auto}
+#comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:22px;min-height:64px;width:100%}
+#outros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}#outros button{font-size:15px;border-width:1px;padding:6px 14px;min-height:44px}
+</style>
+<section id="inicio" aria-label="Início"><div><h1>Canta a nota</h1><p>Treina o ouvido e a voz, uma nota de cada vez.</p></div>
+<div id="cena"></div>
+<div><button id="comeca">Começar por aqui</button><p id="comecaTxt" style="margin-top:8px;font-size:15px"></p></div>
+<div><p id="outrosTxt" style="font-size:15px">Ou escolhe outro treino</p><div id="outros"></div></div></section>
 <style>
 header{display:flex;align-items:end;justify-content:space-between;gap:12px}
 header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:block;margin-bottom:-4px}
-#gato .o,#gato .b{display:none}#gato[data-m=espera] .espera,#gato[data-m=feliz] .feliz,#gato[data-m=bravo] .bravo{display:block}
+[data-m] .o,[data-m] .b{display:none}[data-m=espera] .espera,[data-m=feliz] .feliz,[data-m=bravo] .bravo{display:block}
 </style>
 <header><div><h1>Canta a nota</h1><p class="canta" data-so="uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve" data-so="uma">Ouve a nota e diz qual é.</p>
 <p class="canta" data-so="inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve" data-so="inter">Ouve duas notas e diz qual é o intervalo.</p>
@@ -51,7 +64,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 #palco{background:var(--panel);color:var(--on);border-radius:22px;overflow:hidden}
 .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 6px}
 .topo b{display:block;font-size:30px;line-height:1.1;font-weight:600}.topo span{font-size:15px}
-#graf{display:block;width:100%;height:clamp(230px,42vh,340px)}
+#graf{display:block;width:100%;height:clamp(150px,27vh,300px)}
 #dica{min-height:62px;padding:8px 18px 14px;font-size:21px;font-weight:500;line-height:1.25;margin:0}
 #seg{height:10px;background:var(--line)}#seg i{display:block;height:100%;width:0;background:var(--ok)}
 #pauta{width:132px;height:84px;flex:none;color:var(--on);overflow:visible}
@@ -92,7 +105,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(92px,22vw,130px);flex:none;display:
 <label data-so="escala">Tipos de escala<select id="esc"><option value="mm">Maior e menor</option><option value="todas">Com harmônica e melódica</option></select></label>
 <label data-so="inter">Direção<select id="dir"><option value="1">Acima</option><option value="-1">Abaixo</option><option value="0">Acima e abaixo</option></select></label>
 <label class="canta">Precisão<select id="prec"><option value="50">Fácil</option><option value="30">Médio</option><option value="15">Difícil</option></select></label></div>
-<div class="acoes"><button id="cal" class="canta">Achar minha altura</button><button id="ex" class="canta">Ver um exemplo</button><button id="pers" aria-expanded="false" aria-controls="visual">Personalizar</button><button id="off" hidden>Desligar microfone</button></div>
+<div class="acoes"><button id="cal" class="canta">Achar minha altura</button><button id="ex" class="canta">Ver um exemplo</button><button id="pers" aria-expanded="false" aria-controls="visual">Personalizar</button><button id="volta">Tela inicial</button><button id="off" hidden>Desligar microfone</button></div>
 <section id="visual" aria-label="Personalizar" hidden><div class="aj">
 <label>Tema<select id="tema"><option value="auto">Automático</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
 <label>Cor principal<input type="color" id="cor1"></label>
@@ -139,7 +152,7 @@ const INST={
 const freq=m=>440*2**((m-69)/12);
 // No iPhone, 'playback' faz o som sair mesmo com a chave no silencioso. Com o microfone ligado, o tipo é outro
 function sessao(tipo){try{if(navigator.audioSession)navigator.audioSession.type=tipo}catch{}}
-function audio(){if(!ctx)sessao('playback');ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
+function audio(){if(!ctx)sessao('playback');ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()?.catch?.(()=>{});return ctx}
 // espera: segundos até tocar | corta: segundos até calar a nota, para uma não embolar na outra | forca: volume
 let saida=null;function cala(){saida?.disconnect();saida=null}
 function som(m,espera=0,corta=0,forca=.5){const r=INST[$('inst').value],c=audio(),t=c.currentTime+.05+espera,g=c.createGain();g.gain.value=forca;if(!saida){saida=c.createGain();saida.connect(c.destination)}g.connect(saida);if(corta){g.gain.setValueAtTime(forca,t+corta);g.gain.linearRampToValueAtTime(0,t+corta+.08)}
@@ -152,15 +165,22 @@ async function mic(){if(fluxo)return true;audio();
  try{if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotFoundError'});
   sessao('play-and-record');
   fluxo=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);ctx.createMediaStreamSource(fluxo).connect(an);$('off').hidden=false;if(ouve()){desligaMic();return false}return true}
+  an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);ctx.createMediaStreamSource(fluxo).connect(an);$('off').hidden=false;fluxo.getTracks().forEach(t=>t.onended=pausa);telaAcesa();if(ouve()){desligaMic();return false}return true}
  catch(e){if(!ouve())dica(e.name==='NotFoundError'?'Não achei um microfone neste aparelho.':'O microfone não foi liberado aqui. Se estiver num aplicativo, abre o link no navegador.');return false}}
-function desligaMic(){fluxo?.getTracks().forEach(t=>t.stop());fluxo=an=null;$('off').hidden=true;sessao('playback')}
+// Enquanto a pessoa canta ela não toca na tela, e o celular apagaria sozinho
+let acesa=null;async function telaAcesa(){try{const l=await navigator.wakeLock?.request('screen');if(fluxo)acesa=l;else l?.release()}catch{}}
+// Ao bloquear o celular ou trocar de aplicativo, o microfone pode voltar mudo. Por isso ele é desligado, e o botão liga de novo
+function pausa(){if(!fluxo)return;desligaMic();para();dica('Fizemos uma pausa. Toca no botão para continuar.')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
+function desligaMic(){fluxo?.getTracks().forEach(t=>t.stop());fluxo=an=null;$('off').hidden=true;acesa?.release().catch(()=>{});acesa=null;sessao('playback')}
 $('off').onclick=()=>{desligaMic();para();dica('Microfone desligado.')};
 
 // ---------- 3. ACHAR A NOTA NA VOZ (método McLeod): compara a onda com ela mesma deslocada e procura onde mais se parece ----------
 // Método de Philip McLeod e Geoff Wyvill ("A Smarter Way to Find Pitch"). Referência: biblioteca Pitchy, de Ian Johnson (licença MIT)
 const CLAREZA=.7; // de 0 a 1: quanto a onda precisa se repetir para contar como nota
-function altura(x,sr){const n=x.length,L=Math.min(Math.ceil(sr/38)+1,n*.75|0),re=new Float32Array(2*n),im=new Float32Array(2*n);
+// Num vibrato largo, a voz grave muda de altura dentro da própria janela e a onda não se repete bem. Aí tenta de novo só com a metade mais recente, exigindo mais clareza
+function altura(x,sr){return compara(x,sr,CLAREZA)||compara(x.subarray(x.length/2),sr,CLAREZA+.1)}
+function compara(x,sr,minimo){const n=x.length,L=Math.min(Math.ceil(sr/38)+1,n*.75|0),re=new Float32Array(2*n),im=new Float32Array(2*n);
  let media=0,e=0;for(const v of x)media+=v/n;for(let i=0;i<n;i++){re[i]=x[i]-media;e+=re[i]*re[i]}if(Math.sqrt(e/n)<.002)return 0; // silêncio
  const y=re.slice(0,n);fft(re,im);for(let i=0;i<2*n;i++){re[i]=re[i]*re[i]+im[i]*im[i];im[i]=0}fft(re,im);
  // sem[k]: semelhança com a cópia deslocada k amostras (1 = igual, 0 = nada a ver, -1 = invertida)
@@ -169,10 +189,10 @@ function altura(x,sr){const n=x.length,L=Math.min(Math.ceil(sr/38)+1,n*.75|0),re
  const picos=[];let k=1,alto=0;while(k<L&&sem[k]>0)k++;
  for(;k<L;k++){if(sem[k]>0){if(k>=sr/1200&&sem[k]>=sem[k-1]&&sem[k]>sem[k+1]&&(!alto||sem[k]>sem[alto]))alto=k}else if(alto){picos.push(alto);alto=0}}
  if(alto)picos.push(alto);
- const maior=Math.max(0,...picos.map(k=>sem[k]));if(maior<CLAREZA)return 0;
+ const maior=Math.max(0,...picos.map(k=>sem[k]));if(maior<minimo)return 0;
  k=picos.find(k=>sem[k]>=.9*maior);const a=sem[k-1],c=sem[k+1],q=a+c-2*sem[k];return sr/(k+(q?(a-c)/(2*q):0))} // o topo pode cair entre duas amostras
-// FFT: separa o som em frequências. Com ela, todas as comparações de altura() saem de uma vez
-let giro;function fft(re,im){const n=re.length;if(giro?.n!==n){giro={n,c:new Float32Array(n/2),s:new Float32Array(n/2)};for(let i=0;i<n/2;i++){giro.c[i]=Math.cos(2*Math.PI*i/n);giro.s[i]=-Math.sin(2*Math.PI*i/n)}}
+// FFT: separa o som em frequências. Com ela, todas as comparações saem de uma vez
+const giros={};function fft(re,im){const n=re.length;let giro=giros[n];if(!giro){giro=giros[n]={c:new Float32Array(n/2),s:new Float32Array(n/2)};for(let i=0;i<n/2;i++){giro.c[i]=Math.cos(2*Math.PI*i/n);giro.s[i]=-Math.sin(2*Math.PI*i/n)}}
  for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
  for(let t=2;t<=n;t*=2)for(let i=0,h=t/2,p=n/t;i<n;i+=t)for(let j=0;j<h;j++){const c=giro.c[j*p],s=giro.s[j*p],u=i+j,v=u+h,r=re[v]*c-im[v]*s,w=re[v]*s+im[v]*c;re[v]=re[u]-r;im[v]=im[u]-w;re[u]+=r;im[u]+=w}}
 const midi=f=>69+12*Math.log2(f/440);
@@ -233,7 +253,7 @@ const tiposAcorde=()=>Object.keys(ACORDES).slice(0,{mm:2,triades:4,todos:7}[$('a
 const notasAcorde=(m,t)=>[true,false].map(b=>ACORDES[t].notas.map(i=>anda(escreve(m,b),i,1))).filter(l=>l.every(n=>Math.abs(n.a)<=1)).sort((x,y)=>peso(x)-peso(y))[0];
 // No baixo, os acordes começam mais agudos: muito graves, embolam e somem no alto-falante do celular. A nota mais aguda ainda cabe na 12ª casa
 function sorteiaAcorde(){const [de,ate]=baixo()?[38,48]:[centro-7,centro+3],antes=tonica?.m,t=um(tiposAcorde()),p=[];
- for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==antes&&notasAcorde(m,t)&&!(baixo()&&notasAcorde(m,t).at(-1).m>55))p.push(m);montaAcorde(um(p),t)}
+ for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==antes&&notasAcorde(m,t)&&!(baixo()&&notasAcorde(m,t).slice(-1)[0].m>55))p.push(m);montaAcorde(um(p),t)}
 function montaAcorde(m,t){tipo=t;seq=notasAcorde(m,t);tonica=seq[0];grau=0;poeGrau()}
 function tocaAcorde(){const jeito=$('jeito').value,n=seq.length;let t=0;
  if(jeito!=='juntas'){seq.forEach((x,i)=>som(x.m,i*.5,jeito==='dois'?.42:0,jeito==='dois'?.5:.22));t=n*.5+.15}
@@ -358,6 +378,16 @@ function trocaModo(m){modo=m;$('treino').querySelector('[value=melodia]').textCo
  document.body.dataset.modo=m;$('mCanta').setAttribute('aria-pressed',m==='canta');$('mOuve').setAttribute('aria-pressed',m==='ouve');mostraPlacar();para()}
 for(const[i,m]of[['mCanta','canta'],['mOuve','ouve']])$(i).onclick=()=>{if(m===modo)return;desligaMic();guarda('modo',m);trocaModo(m)};
 
+// ---------- TELA INICIAL: na primeira visita, um caminho só. Depois, continua de onde parou ----------
+const NOMES={'canta uma':'Cantar uma nota','ouve uma':'Reconhecer notas','canta inter':'Cantar intervalos','ouve inter':'Reconhecer intervalos','canta escala':'Cantar escalas','ouve escala':'Reconhecer escalas','canta melodia':'Solfejo','ouve melodia':'Ditado','canta acorde':'Cantar acordes','ouve acorde':'Reconhecer acordes'};
+function abre(m,t){guarda('visto','1');guarda('modo',m);guarda('treino',t);trocaTreino(t);trocaModo(m);document.body.dataset.tela='treino';scrollTo(0,0)}
+function inicio(){desligaMic();para();const visto=!!(le('visto')||le('treino')||le('modo'));document.body.dataset.tela='inicio';scrollTo(0,0);
+ $('comeca').textContent=visto?'Continuar':'Começar por aqui';$('comecaTxt').textContent=visto?NOMES[qual()]:'Ouve uma nota do piano e canta igual.';
+ $('comeca').onclick=()=>{if(visto)return abre(modo,treino); // na primeira vez: uma nota, no fácil, com piano
+  for(const[i,v]of[['inst','piano'],['pool','n'],['prec','50']]){$(i).value=v;guarda(i,v)}modoBaixo();abre('canta','uma')};
+ $('outros').replaceChildren(...Object.keys(NOMES).filter(k=>k!==(visto?qual():'canta uma')).map(k=>{const b=document.createElement('button');b.textContent=NOMES[k];b.onclick=()=>abre(...k.split(' '));return b}))}
+$('volta').onclick=inicio;
+
 // ---------- 5. PAUTA ----------
 // O baixo é escrito em clave de fá, uma oitava acima do som real
 const alturaLinha=s=>60-s*4; // s conta linhas e espaços a partir da linha de baixo
@@ -409,7 +439,7 @@ function desenha(t,tol){g.clearRect(0,0,W,H);const u=H/9,Y=v=>H/2-v*u,x=W-70;
  g.font='500 14px Fredoka,sans-serif';g.fillStyle='#fff4d2';g.textAlign='left';g.fillText('mais agudo',14,20);g.fillText('mais grave',14,H-10);
  g.strokeStyle='#ff7a5c';g.lineWidth=5;g.lineJoin=g.lineCap='round';g.beginPath();let lig=false,py=0;
  for(const p of trilha){if(p.v==null){lig=false;continue}const v=Math.max(-4.3,Math.min(4.3,p.v)),px=x-(t-p.t)*x/5000;if(lig&&Math.abs(v-py)<3)g.lineTo(px,Y(v));else g.moveTo(px,Y(v));lig=true;py=v}g.stroke();
- const z=trilha.at(-1);if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.beginPath();g.arc(x-(t-z.t)*x/5000,Y(v),11,0,7);g.fillStyle=Math.abs(z.v)<=tol?'#8fe3a8':'#ff7a5c';g.fill()}}
+ const z=trilha[trilha.length-1];if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.beginPath();g.arc(x-(t-z.t)*x/5000,Y(v),11,0,7);g.fillStyle=Math.abs(z.v)<=tol?'#8fe3a8':'#ff7a5c';g.fill()}}
 function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if(dt<30)return;antes=t;if(ouve())return;const tol=$('prec').value/100;
  if(estado==='tocando'&&(ctx.currentTime>=fimSom||t>fim+3000)){fim=t;estado='ouvindo';dica(exemplo?'Exemplo: a linha é a voz de quem canta.':'Agora canta!')}
  if(estado==='ouvindo'||estado==='calibra'){let m=null;
@@ -422,7 +452,7 @@ function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if
    if(v!=null&&Math.abs(v)<=tol){seguro+=dt;quase=0}else if((quase+=dt)>200)seguro=Math.max(0,seguro-dt*2);const meta=emSerie()?500:1000; // milissegundos segurando a nota
    $('seg').firstChild.style.width=Math.min(100,seguro/meta*100)+'%';
    if(seguro>=meta){if(emSerie()&&grau<seq.length-1)avanca();else acertou()}else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?melodia()?'Boa! Agora lê a próxima nota.':emSerie()?`Boa! Agora sobe para ${nomeDe(escAlvo)}.`:`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}
- desenha(estado==='mostra'&&trilha.length?trilha.at(-1).t:t,tol)}
-pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);requestAnimationFrame(passo);
+ desenha(estado==='mostra'&&trilha.length?trilha[trilha.length-1].t:t,tol)}
+pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('cena').innerHTML=$('gato').outerHTML.replace('id="gato"','');inicio();requestAnimationFrame(passo);
 }
 </script></body></html>

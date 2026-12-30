@@ -18,7 +18,7 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `INST`: receita de som de cada instrumento (piano, violão, baixo, órgão).
 - `som(m)`: toca a nota no instrumento escolhido, sintetizada com Web Audio. `m` é o número MIDI da nota.
 - `mic()`: pede o microfone.
-- `altura(x, sr)`: descobre a frequência da voz pelo método McLeod, de 38 a 1200 Hz. Abaixo de `CLAREZA`, não conta como nota. Usa `fft()`.
+- `altura(x, sr)`: descobre a frequência da voz pelo método McLeod, de 38 a 1200 Hz. Abaixo de `CLAREZA`, não conta como nota. Usa `compara()` e `fft()`.
 - `dobra(x)`: aceita a nota em qualquer oitava.
 - `passo(t)`: laço principal (ouve, compara, desenha).
 - `escreve(m, bemol)` e `nomeDe(n)`: nota escrita, com altura, letra e acidente (dó♯ e ré♭ são diferentes).
@@ -35,6 +35,8 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `pautaLarga()` e `armadura()`: pauta das escalas, com os acidentes fixos do tom.
 - `botoes()` e `responde(v, b)`: respostas do modo Ouvir. Só vale ponto acertar de primeira.
 - `pinta()`: aplica o tema (automático, claro, escuro) e tira a paleta das cores principal e secundária, garantindo contraste.
+- `inicio()`, `abre(m, t)` e `NOMES`: tela inicial. `data-tela` no `body` é "inicio" ou "treino". Na primeira visita, o botão leva para Uma nota, no fácil, com piano.
+- `pausa()` e `telaAcesa()`: desliga o microfone ao sair da página e não deixa a tela apagar enquanto a pessoa canta.
 - Estados: parado, tocando, ouvindo, responde, mostra, calibra.
 
 ## Situação
@@ -42,10 +44,10 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - Testado com gravações de voz no computador e num celular real. Falta testar num aparelho antigo.
 
 ## Antes de entregar, uma etapa por vez
-1. Acordes: teste e correções.
-2. Aparelho: medir quanto o site baixa e quanto a detecção pesa.
-3. Outras vozes: feminina e mais grave.
-4. Começo simples: botão "Começar por aqui", que leva para Uma nota, no fácil, com piano.
+1. Acordes: feito. Falta um teste curto no iPhone.
+2. Aparelho: feito. O site baixa uns 130 KB, e a detecção é leve.
+3. Outras vozes: feito com vozes simuladas. Falta testar com pessoas.
+4. Começo simples: feito.
 5. Três gatos em SVG: ranzinza (erra ou pula), energético (acerta) e manhoso (espera). Mostrar os desenhos antes de colocar no site.
 
 ## Para depois do primeiro uso real (não começar sem pedido)
