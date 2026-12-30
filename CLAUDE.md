@@ -36,6 +36,7 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `botoes()` e `responde(v, b)`: respostas do modo Ouvir. Só vale ponto acertar de primeira.
 - `pinta()`: aplica o tema (automático, claro, escuro) e tira a paleta das cores principal e secundária, garantindo contraste.
 - `inicio()`, `abre(m, t)` e `NOMES`: tela inicial. `data-tela` no `body` é "inicio" ou "treino". Na primeira visita, o botão leva para Uma nota, no fácil, com piano.
+- `GATOS`, `montaCena()`, `mia(i)` e `abertura()`: os três gatos e a animação da tela inicial. No cabeçalho, `data-m` escolhe o gato: espera (manhoso), feliz (energético) ou bravo (ranzinza).
 - `pausa()` e `telaAcesa()`: desliga o microfone ao sair da página e não deixa a tela apagar enquanto a pessoa canta.
 - Estados: parado, tocando, ouvindo, responde, mostra, calibra.
 
