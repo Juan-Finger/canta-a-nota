@@ -20,7 +20,7 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `mic()`: pede o microfone.
 - `altura(x, sr)`: descobre a frequência da voz pelo método McLeod, de 38 a 1200 Hz. Abaixo de `CLAREZA`, não conta como nota. Usa `compara()` e `fft()`.
 - `dobra(x)`: aceita a nota em qualquer oitava.
-- `passo(t)`: laço principal (ouve, compara, desenha).
+- `passo(t)`: laço principal. Chama `escuta(t, dt, tol)` umas 30 vezes por segundo (ouve e compara) e `desenha(t, tol)` a cada quadro, mas só quando algo mudou.
 - `escreve(m, bemol)` e `nomeDe(n)`: nota escrita, com altura, letra e acidente (dó♯ e ré♭ são diferentes).
 - `pauta(...notas)`: desenha notas escritas na partitura, em clave de sol ou de fá (o baixo sempre em fá, escrito uma oitava acima).
 - `braco(m, b)`: desenha o braço do baixo, a posição da nota `m` e a da nota de partida `b`. O baixo sorteia de mi (28) a sol (55).
@@ -43,7 +43,20 @@ Site de treino de afinação e percepção para quem estuda canto. O piano toca 
 - `data-contorno`: em fundo escuro, `pinta()` liga um contorno claro em volta dos gatos. A classe `bigode` é a parte do fio fora do rosto, que também fica clara.
 - O corpo dos gatos continua por baixo da cabeça, para ela poder subir e inclinar sem descolar.
 - `pausa()` e `telaAcesa()`: desliga o microfone ao sair da página e não deixa a tela apagar enquanto a pessoa canta.
+- `dica(texto, tom)`: a frase do painel. `tom` é opcional: 'certo', 'erro' ou 'mic' põe um desenho na frente.
+- `anima(e, classe)`: recomeça uma animação do CSS. `barra(q)`: quanto a nota já foi segurada, de 0 a 1. `entra()`: entrada suave ao trocar de modo ou treino.
+- `vePainel()`: no celular, rola até o painel quando o exercício começa.
+- `foca(e)`: só para quem usa o teclado, leva o foco para o próximo botão útil.
+- `pedindo`: verdadeiro enquanto o navegador pergunta do microfone. Um pedido por vez.
 - Estados: parado, tocando, ouvindo, responde, mostra, calibra.
+
+## Aparência (um bloco só de CSS, no começo do arquivo)
+- Cor, espaço, letra, canto e tempo são variáveis na parte 1 do CSS. Usar sempre elas: `--e1` a `--e6` (espaço, múltiplos de 4), `--t1` a `--t5` (letra, em rem), `--rapido`, `--medio` e `--lento` (150, 220 e 300 ms).
+- Animação de interface: até 300 ms, só com `transform` e `opacity`, e nunca antes de um som. Tudo para com "reduzir movimento".
+- Coral (`--voz`) é só a voz. Acerto é verde com ✓, erro é creme com ×: nunca só a cor.
+- O painel não muda de altura no meio do exercício: `#dica` guarda lugar para a frase mais comprida (`--linhas`).
+- A partir de 1024 px, os ajustes ficam ao lado do exercício (`#mesa`).
+- Testar sempre nos dois modos, nos dois temas e de 320 a 1280 px.
 
 ## Situação
 - No ar pelo GitHub Pages, a partir da `main`: o que entra nela aparece no site.
