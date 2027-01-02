@@ -20,7 +20,11 @@
  /* tempos e curvas: rapido para botões, medio para avisos, lento para trocar de tela. A mola passa um pouquinho do ponto e volta */
  --rapido:150ms;--medio:220ms;--lento:300ms;--curva:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.3,1.4,.6,1);
  /* o anel que mostra onde o teclado está: tinta na página, creme dentro do painel escuro */
- --foco:var(--ink)}
+ --foco:var(--ink);
+ /* desenhos de certo, errado e microfone desligado. Só a forma: a cor vem de quem usa */
+ --i-certo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.500 13l5 5L19.500 6.500'/%3E%3C/svg%3E");
+ --i-erro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+ --i-mic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5.500a3 3 0 0 1 6 0V11M9 11a3 3 0 0 0 4 2.800M5.500 11a6.500 6.500 0 0 0 10 5.500M18.500 11v1M12 18v3M4 3l16 18'/%3E%3C/svg%3E")}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c2624;--ink:#fbe3a0;--btn:#f8c93e;--btnink:#10312e}
 
 /* ---------- 2. BASE ---------- */
@@ -77,12 +81,14 @@ header p{margin:var(--e1) 0 var(--e3)}
 /* uma chave só: o fundo escuro desliza até o modo escolhido */
 .troca{position:relative;display:flex;border:2px solid var(--ink);border-radius:var(--r1)}
 .troca::before{content:"";position:absolute;top:-2px;bottom:-2px;left:-2px;width:calc(50% + 2px);border-radius:var(--r1);background:var(--btn);transition:transform var(--medio) var(--curva)}[data-modo=ouve] .troca::before{transform:translateX(100%)}
-.troca button{flex:1;min-height:44px;border:0}.troca [aria-pressed=true]{color:var(--btnink)}
+.troca button::after{top:0;right:0;bottom:0;left:0;border-radius:12px}.troca button{flex:1;min-height:44px;border:0}.troca [aria-pressed=true]{color:var(--btnink)}
 #qualTreino{display:flex;align-items:center;gap:var(--e3);margin:var(--e2) 0 var(--e4);font-weight:500}#treino{flex:1}
 
 /* ---------- 6. PAINEL DO EXERCÍCIO ---------- */
-#palco{--foco:var(--on);background:var(--panel);color:var(--on);border-radius:var(--r2);overflow:hidden}
+#palco{position:relative;--foco:var(--on);background:var(--panel);color:var(--on);border-radius:var(--r2);overflow:hidden}
 #palco button{border-color:var(--on)}
+/* no acerto, o painel todo ganha uma moldura verde, que dá para ver de longe */
+#palco::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border:4px solid var(--ok);border-radius:inherit;opacity:0;pointer-events:none;transition:opacity var(--medio) var(--curva)}#palco[data-m=feliz]::after{opacity:1}
 .topo{display:flex;align-items:center;gap:var(--e3);padding:var(--e4) var(--e4) var(--e2)}
 /* os dois lados têm largura própria: a partitura do meio não anda quando o nome da nota muda */
 .topo>div{flex:1 1 0}.topo>.canta{flex:none;width:60px;text-align:right}
@@ -92,16 +98,23 @@ header p{margin:var(--e1) 0 var(--e3)}
 #pedido,#escrita{padding:0 var(--e4) var(--e2);font-size:var(--t4);font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
 #graf{display:block;width:100%;height:clamp(150px,27vh,300px)}
 [data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(140px,21vh,220px)}
-#seg{height:8px;background:var(--line)}#seg i{display:block;height:100%;width:0;background:var(--ok)}
+#seg{height:8px;background:var(--line)}#seg i{display:block;height:100%;background:var(--ok);transform:scaleX(0);transform-origin:0 0}
 #braco{display:block;width:100%;max-width:520px;margin:auto;padding:var(--e3) var(--e2) 0}
 /* a altura já conta com a frase mais comprida, para os botões de baixo não saírem do lugar */
 #dica{display:flex;align-items:center;min-height:82px;padding:var(--e4);font-size:var(--t3);font-weight:500;line-height:1.25}
+/* certo, erro e microfone: um desenho na frente da frase. Nunca só a cor */
+#dica[data-tom]::before,#notas .certa::before,#notas .errada::before{content:"";flex:none;background:var(--cor);-webkit-mask:var(--desenho) center/contain no-repeat;mask:var(--desenho) center/contain no-repeat}
+#dica[data-tom]::before{width:28px;height:28px;margin-right:var(--e3);animation:surge var(--medio) var(--mola)}
+[data-tom=certo]{--cor:var(--ok);--desenho:var(--i-certo)}[data-tom=erro]{--cor:var(--voz);--desenho:var(--i-erro)}[data-tom=mic]{--cor:var(--voz);--desenho:var(--i-mic)}
+.surge{animation:surge var(--medio) var(--mola)}
 
 /* respostas do modo Ouvir */
 #notas{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e2);padding:var(--e2) var(--e4)}
 #notas button{min-height:56px;padding:var(--e1);white-space:pre-line}
 [data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
-#notas .certa{background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1}#notas .errada{text-decoration:line-through}
+#notas .certa::before,#notas .errada::before{position:absolute;top:5px;right:5px;width:14px;height:14px}
+#notas .certa{--cor:var(--panel);--desenho:var(--i-certo);background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1;animation:confirma var(--medio) var(--mola)}
+#notas .errada{--cor:var(--voz);--desenho:var(--i-erro);border-color:var(--voz);text-decoration:line-through;opacity:.8;animation:nega var(--lento) ease-out}
 /* escrever a melodia */
 #ditado{padding:0 var(--e4) var(--e2)}#escrita{padding-inline:0}
 #setas{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}#conf{grid-column:1/-1}
@@ -112,7 +125,7 @@ header p{margin:var(--e1) 0 var(--e3)}
 #ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:var(--t3);min-height:56px}
 #ir:disabled:not([aria-busy=true]){background:transparent;color:var(--ink);border-color:var(--ink)}
 .placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin-bottom:var(--e5)}
-.placar div{padding:var(--e3) var(--e1);text-align:center}.placar b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}
+.placar div{padding:var(--e3) var(--e1);text-align:center}.bate{animation:bate var(--lento) var(--curva)}.placar b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}
 /* 280px: o texto mais longo cabe inteiro no campo */
 .aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--e4)}#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .aj label{display:grid;gap:var(--e1);font-weight:500}
@@ -158,6 +171,7 @@ header p{margin:var(--e1) 0 var(--e3)}
 @keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
 @keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
 @keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}45%{transform:translateY(-8px)}}@keyframes inclina{0%,100%{transform:none}30%,70%{transform:rotate(8deg)}}
+@keyframes surge{from{opacity:0;transform:scale(.7)}}@keyframes confirma{from{transform:scale(.92)}}@keyframes nega{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}@keyframes bate{40%{transform:scale(1.25)}}
 @keyframes gira{to{transform:rotate(1turn)}}@keyframes aparece{from{opacity:0}}
 @keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
 /* Quem pede menos movimento no aparelho vê tudo parado, mas sem perder nenhuma informação */
@@ -242,7 +256,7 @@ let treino=['inter','escala','melodia','acorde'].includes(le('treino'))?le('trei
 const RECORDE={'canta uma':'rc','ouve uma':'rc-ouve','canta inter':'rc-canta-inter','ouve inter':'rc-ouve-inter','canta escala':'rc-canta-escala','ouve escala':'rc-ouve-escala','canta melodia':'rc-canta-melodia','ouve melodia':'rc-ouve-melodia','canta acorde':'rc-canta-acorde','ouve acorde':'rc-ouve-acorde'},placar={};
 for(const k in RECORDE)placar[k]={ac:0,sq:0,rc:+le(RECORDE[k])||0};const qual=()=>modo+' '+treino;
 function mostraPlacar(){for(const i of['ac','sq','rc'])$(i).textContent=placar[qual()][i]}
-function ponto(){const p=placar[qual()];p.ac++;p.sq++;if(p.sq>p.rc){p.rc=p.sq;guarda(RECORDE[qual()],p.rc)}mostraPlacar()}
+function ponto(){const p=placar[qual()];p.ac++;p.sq++;if(p.sq>p.rc){p.rc=p.sq;guarda(RECORDE[qual()],p.rc)}mostraPlacar();anima($('ac'),'bate')}
 function perdeSeguidas(){placar[qual()].sq=0;mostraPlacar()}
 for(const i of['inst','pool','prec','ints','dir','esc','tam','mov','tom','aco','jeito']){const v=le(i);if(v&&[...$(i).options].some(o=>o.value===v))$(i).value=v}
 const poeAltura=v=>{centro=+v;const o=$('alt').options;if(![...o].some(x=>x.value===String(v))){o[3].value=v;o[3].hidden=false}$('alt').value=String(v)};
@@ -273,7 +287,7 @@ async function mic(){if(fluxo)return true;audio();espera(true);
   sessao('play-and-record');
   fluxo=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);ctx.createMediaStreamSource(fluxo).connect(an);$('off').hidden=false;fluxo.getTracks().forEach(t=>t.onended=pausa);telaAcesa();if(ouve()){desligaMic();return false}return true}
- catch(e){if(!ouve())dica(e.name==='NotFoundError'?'Não achei um microfone neste aparelho.':'O microfone não foi liberado aqui. Se estiver num aplicativo, abre o link no navegador.');return false}
+ catch(e){if(!ouve())dica(e.name==='NotFoundError'?'Não achei um microfone neste aparelho.':'O microfone não foi liberado aqui. Se estiver num aplicativo, abre o link no navegador.','mic');return false}
  finally{espera(false)}}
 const espera=sim=>{for(const i of['ir','cal'])$(i).setAttribute('aria-busy',sim)}; // enquanto o navegador pergunta do microfone
 // Enquanto a pessoa canta ela não toca na tela, e o celular apagaria sozinho
@@ -314,8 +328,12 @@ const distancia=m=>{const meio=base==null?alvo:(base+alvo)/2;return dobra(m-meio
 let teclado=false;addEventListener('keydown',()=>teclado=true,true);addEventListener('pointerdown',()=>teclado=false,true);
 const foca=e=>{if(teclado&&e&&!$('ajustes').contains(document.activeElement))e.focus()};
 const baixo=()=>$('inst').value==='baixo';
-const dica=t=>{if($('dica').textContent!==t)$('dica').textContent=t},gato=m=>$('gato').dataset.m=m;
-function para(){cala();estado='parado';alvo=base=escAlvo=escBase=intervalo=tipo=tonica=null;seq=[];grau=0;graus=[];escrito=[];vez=0;conferido=[];$('pedido').textContent='';trilha=[];ult=[];seguro=0;exemplo=0;$('alvo').textContent='?';$('voz').textContent='–';$('seg').firstChild.style.width=0;
+// tom: 'certo', 'erro' ou 'mic' põe um desenho na frente da frase
+const dica=(t,tom)=>{const d=$('dica');if(tom){delete d.dataset.tom;void d.offsetWidth;d.dataset.tom=tom}else if(d.dataset.tom)delete d.dataset.tom;if(d.textContent!==t)d.textContent=t};
+const gato=m=>$('gato').dataset.m=$('palco').dataset.m=m; // o painel também sabe se foi acerto
+const anima=(e,classe)=>{e.classList.remove(classe);void e.offsetWidth;e.classList.add(classe)}; // recomeça uma animação do CSS. Nunca vem antes de um som
+const barra=q=>$('seg').firstChild.style.transform=`scaleX(${Math.min(1,q)})`; // de 0 a 1: quanto a nota já foi segurada
+function para(){cala();estado='parado';alvo=base=escAlvo=escBase=intervalo=tipo=tonica=null;seq=[];grau=0;graus=[];escrito=[];vez=0;conferido=[];$('pedido').textContent='';trilha=[];ult=[];seguro=0;exemplo=0;$('alvo').textContent='?';$('voz').textContent='–';barra(0);
  $('ir').textContent=ouve()?tr().ouvir:'Ouvir e cantar';$('ir').disabled=false;$('rep').disabled=$('pul').disabled=$('refEsc').disabled=true;pauta();braco();botoes();gato('espera');dica('Toca no botão, escuta e '+(ouve()?tr().fazOuvindo:tr().fazCantando))}
 function sorteia(){const p=[],[de,ate]=baixo()?[28,55]:[centro-6,centro+6];for(let m=de;m<=ate;m++)if(($('pool').value==='t'||NATURAL.includes(pc(m)))&&m!==alvo)p.push(m);return p[Math.floor(Math.random()*p.length)]}
 
@@ -396,7 +414,7 @@ $('antes').onclick=()=>{vez--;mostraDitado();if($('antes').disabled)foca($('depo
 $('depois').onclick=()=>{if(vez+1<escrito.length){vez++;mostraDitado()}else poeNota(vez+1,escrito[vez]);if($('depois').disabled)foca($('sobe'))}; // a nota nova começa na altura da anterior
 $('conf').onclick=()=>{if(estado!=='responde'||escrito.length<seq.length)return;conferido=escrito.map((d,i)=>d===graus[i]);const certas=conferido.filter(c=>c).length;
  if(certas===seq.length)return acertou();
- errou=true;perdeSeguidas();gato('errou');vez=conferido.indexOf(false);mostraDitado();dica(`${certas} de ${seq.length} ${certas===1?'certa':'certas'}. Escuta de novo e corrige as marcadas com ×.`)};
+ errou=true;perdeSeguidas();gato('errou');vez=conferido.indexOf(false);mostraDitado();dica(`${certas} de ${seq.length} ${certas===1?'certa':'certas'}. Escuta de novo e corrige as marcadas com ×.`,'erro')};
 $('pautaL').onclick=e=>{if(!ditado()||estado!=='responde')return; // do ponto tocado na tela para a coluna e a linha da pauta
  const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pautaL').getScreenCTM().inverse()),l=lugarLargo();
  poeNota(Math.max(0,Math.min(seq.length-1,Math.round((q.x-l.x)/l.espaco))),Math.round((60-q.y)/4)-linhaDe(tonica,l.sol))};
@@ -442,11 +460,11 @@ $('rep').onclick=()=>{if(alvo==null)return;if(estado==='mostra'){cala();tr().rep
 $('pul').onclick=()=>{perdeSeguidas();mostra();gato('errou');dica(tr().resposta()+' '+tr().outro)};
 $('cal').onclick=async()=>{if(!await mic())return;para();calib=[];estado='calibra';dica('Canta "ááá" numa nota confortável, sem forçar.')};
 $('ex').onclick=()=>{audio();exemplo=performance.now();nova();$('ir').disabled=false};
-function mostra(){estado='mostra';$('pedido').textContent=emSerie()?'':tr().pedido();$('alvo').textContent=tr().titulo(true);pauta(escBase,escAlvo);botoes();$('ir').disabled=false;$('pul').disabled=true;$('rep').disabled=!tr().repete;foca($('ir'))}
-function acertou(){const ex=exemplo;let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`);return}
- if(ajudou){dica(`Completa! ${tr().resposta()} Tenta a próxima sem ouvir antes.`);return}
- if(errou){dica(`Agora sim! ${tr().resposta()}${onde}`);return}
- ponto();dica(`Isso! ${tr().resposta()}${onde}`)}
+function mostra(){estado='mostra';$('pedido').textContent=emSerie()?'':tr().pedido();$('alvo').textContent=tr().titulo(true);anima($('alvo'),'surge');pauta(escBase,escAlvo);botoes();$('ir').disabled=false;$('pul').disabled=true;$('rep').disabled=!tr().repete;foca($('ir'))}
+function acertou(){const ex=exemplo;let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`,'certo');return}
+ if(ajudou){dica(`Completa! ${tr().resposta()} Tenta a próxima sem ouvir antes.`,'certo');return}
+ if(errou){dica(`Agora sim! ${tr().resposta()}${onde}`,'certo');return}
+ ponto();dica(`Isso! ${tr().resposta()}${onde}`,'certo')}
 $('alt').onchange=e=>{centro=+e.target.value;guarda('alt',centro);para()};
 for(const i of['pool','prec','ints','dir','esc','tam','mov','tom','aco','jeito'])$(i).onchange=e=>{guarda(i,e.target.value);if(i!=='prec')para()};
 // O baixo tem região própria: ao entrar ou sair dele, a nota atual não serve mais e a altura da voz não muda o sorteio
@@ -458,7 +476,7 @@ $('inst').onchange=e=>{guarda('inst',e.target.value);if($('braco').hasAttribute(
 function botoes(){mostraDitado();if(!ouve())return;$('notas').classList.toggle('muitos',acorde()&&tiposAcorde().length>4);$('notas').replaceChildren(...tr().opcoes().map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.disabled=estado!=='responde';
   if(estado==='mostra'&&v===tr().certa())b.className='certa';b.onclick=()=>responde(v,b);return b}))}
 function responde(v,b){if(estado!=='responde')return;if(v===tr().certa())return acertou();
- errou=true;perdeSeguidas();b.disabled=true;b.className='errada';gato('errou');dica(`Não é ${b.textContent.replace('\n','/')}. Escuta de novo e tenta outra.`);foca($('notas').querySelector('button:enabled'))}
+ errou=true;perdeSeguidas();b.disabled=true;b.className='errada';gato('errou');dica(`Não é ${b.textContent.replace('\n','/')}. Escuta de novo e tenta outra.`,'erro');foca($('notas').querySelector('button:enabled'))}
 
 // ---------- PERSONALIZAR: a pessoa escolhe duas cores e as outras saem delas ----------
 const ORIG=['#f8c93e','#10312e'],CREME='#fff4d2',raiz=document.documentElement;let grade='#24474380';
@@ -575,7 +593,7 @@ function pautaLarga(){const{sol,x,espaco}=lugarLargo(),fim=estado==='mostra',vis
  for(const[l,s]of arm.some(a=>a<0)?BEMOIS:SUSTENIDOS)if(arm[l]){h+=sinal(arm[l],xa,s-(sol?0:2),'var(--on)');xa+=9}
  if(ditado()&&!fim)for(let i=0;i<seq.length;i++){const X=x+i*espaco,d=escrito[i],c=conferido[i]; // o que a pessoa escreveu: a coluna da vez fica destacada
   h=`<rect x="${X-19}" y="6" width="38" height="100" rx="8" style="fill:var(--line)" opacity="${i===vez?.9:.25}"/>`+h;
-  if(d!=null){h+=bolinha(notaDoGrau(d),X,c?'var(--ok)':'var(--on)',sol,arm[notaDoGrau(d).l]);if(c===false)h+=`<text x="${X}" y="4" font-size="20" font-weight="600" text-anchor="middle" style="fill:var(--on)">×</text>`}}
+  if(d!=null){h+=bolinha(notaDoGrau(d),X,c?'var(--ok)':'var(--on)',sol,arm[notaDoGrau(d).l]);if(c===false)h+=`<text x="${X}" y="4" font-size="20" font-weight="600" text-anchor="middle" style="fill:var(--voz)">×</text>`}}
  // ouvindo uma escala, antes da resposta, só a tônica aparece
  else (visivel?seq:tonicaVisivel()?seq.slice(0,1):[]).forEach((n,i)=>h+=`<g opacity="${i>grau&&!fim?.45:1}">${bolinha(n,x+i*espaco,visivel&&(i<grau||fim&&(ditado()||acorde()&&ouve()))?'var(--ok)':'var(--on)',sol,arm[n.l])}</g>`);
  if(acorde()&&fim)seq.forEach((n,i)=>h+=bolinha(n,x+seq.length*espaco+18,'var(--ok)',sol,0,i%2*11)); // o acorde empilhado
@@ -610,10 +628,10 @@ function passo(t){requestAnimationFrame(passo);const dt=Math.min(100,t-antes);if
   else if(an){an.getFloatTimeDomainData(buf);const f=altura(buf,ctx.sampleRate);if(f)m=midi(f)}
   ult.push(m);if(ult.length>5)ult.shift();const b=ult.filter(v=>v!=null).sort((a,c)=>a-c);m=b.length>=3?b[b.length>>1]:null;
   $('voz').textContent=m==null?'–':nome(Math.round(m));
-  if(estado==='calibra'){if(m!=null){calib.push(m);$('seg').firstChild.style.width=Math.min(100,calib.length*3)+'%';if(calib.length>=34){const c=Math.round(calib.sort((a,b)=>a-b)[17]);para();poeAltura(Math.max(46,Math.min(74,c+2)));guarda('alt',centro);pauta();dica(`Pronto, tua nota confortável é ${nome(c)}. Ajustei o treino em volta dela.`)}}}
+  if(estado==='calibra'){if(m!=null){calib.push(m);barra(calib.length*.03);if(calib.length>=34){const c=Math.round(calib.sort((a,b)=>a-b)[17]);para();poeAltura(Math.max(46,Math.min(74,c+2)));guarda('alt',centro);pauta();dica(`Pronto, tua nota confortável é ${nome(c)}. Ajustei o treino em volta dela.`,'certo')}}}
   else{const v=m==null?null:distancia(m);trilha.push({t,v});while(trilha[0]&&t-trilha[0].t>5200)trilha.shift();
    if(v!=null&&Math.abs(v)<=tol){seguro+=dt;quase=0}else if((quase+=dt)>200)seguro=Math.max(0,seguro-dt*2);const meta=emSerie()?500:1000; // milissegundos segurando a nota
-   $('seg').firstChild.style.width=Math.min(100,seguro/meta*100)+'%';
+   barra(seguro/meta);
    if(seguro>=meta){if(emSerie()&&grau<seq.length-1)avanca();else acertou()}else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?melodia()?'Boa! Agora lê a próxima nota.':emSerie()?`Boa! Agora sobe para ${nomeDe(escAlvo)}.`:`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}
  desenha(estado==='mostra'&&trilha.length?trilha[trilha.length-1].t:t,tol)}
 pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('gato').innerHTML=Object.entries(QUADRO).map(([k,t])=>`<g class="bicho gato ${k}"><g class="pulo"><g transform="${t}">${desenhaGato(k)}</g></g></g>`).join('');montaCena();inicio();abertura();requestAnimationFrame(passo);
