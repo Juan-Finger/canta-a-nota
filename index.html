@@ -97,8 +97,9 @@ header p{margin:var(--e1) 0 var(--e3)}
 #pauta{width:132px;height:84px;flex:none;overflow:visible}
 #pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 var(--e2)}
 #pedido,#escrita{padding:0 var(--e4) var(--e2);font-size:var(--t4);font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
-#graf{display:block;width:100%;height:clamp(150px,27vh,300px)}
-[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(140px,21vh,220px)}
+/* o gráfico fica com a altura que sobra (--resto é tudo o que vem antes e o botão), para o botão principal aparecer sem rolar */
+#graf{--resto:536px;display:block;width:100%;height:clamp(120px,27vh,300px);height:clamp(120px,calc(100svh - var(--resto)),300px)}
+[data-treino=inter] #graf{--resto:572px}[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{--resto:630px;max-height:220px}
 #seg{height:8px;background:var(--line)}#seg i{display:block;height:100%;background:var(--ok);transform:scaleX(0);transform-origin:0 0}
 #braco{display:block;width:100%;max-width:520px;margin:auto;padding:var(--e3) var(--e2) 0}
 /* a altura já conta com a frase mais comprida, para os botões de baixo não saírem do lugar */
@@ -138,12 +139,14 @@ header p{margin:var(--e1) 0 var(--e3)}
 @media(min-width:370px){#notas.muitos{grid-template-columns:repeat(3,1fr)}#notas.muitos button{font-size:var(--t1)}}
 /* Estreita: o principal na linha toda e, embaixo, os outros lado a lado */
 @media(max-width:520px){
- header p{min-height:3em}
+ /* menos folga em cima, para o botão principal aparecer sem rolar */
+ main{padding-top:var(--e4)}header p{min-height:3em;margin-bottom:var(--e2)}
+ .topo{padding-top:var(--e3)}
  .topo{gap:var(--e2)}:is([data-treino=inter],[data-treino=escala],[data-treino=acorde]) .topo b{font-size:clamp(1.125rem,5.6vw,var(--t4));line-height:1.15}
- #dica{min-height:107px}#dica[data-tom]::before{width:24px;height:24px;margin-right:var(--e2)}
+ #dica{min-height:99px;padding-block:var(--e3)}#dica[data-tom]::before{width:24px;height:24px;margin-right:var(--e2)}
  #jogo{display:grid;grid-template-columns:1fr 1fr}#jogo button{padding-inline:var(--e1)}#ir,#ref,#refEsc{grid-column:1/-1}}
 /* Bem estreita: frase um pouco menor, para a resposta mais comprida caber em três linhas */
-@media(max-width:380px){#dica{font-size:var(--t2)}}
+@media(max-width:380px){#dica{font-size:var(--t2);min-height:88px}}
 /* Larga: os ajustes ficam ao lado do exercício, à mão, começando na altura do botão Cantar */
 @media(min-width:1024px){
  [data-tela=treino] main{max-width:1120px}
