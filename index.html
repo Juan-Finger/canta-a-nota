@@ -175,7 +175,7 @@ header p{margin:var(--e1) 0 var(--e3)}
  main{padding-top:var(--e4)}
  header p{min-height:3em;margin-bottom:var(--e2)}
  .topo{padding-top:var(--e3);gap:var(--e2)}
- :is([data-treino=inter],[data-treino=escala],[data-treino=acorde]) #alvo{font-size:clamp(1.125rem,5.6vw,var(--t4));line-height:1.15}
+ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.6vw,var(--t4));line-height:1.15}
  #dica{--linhas:3;min-height:calc(var(--linhas)*1.25em + 2*var(--e3));padding-block:var(--e3)}
  #dica[data-tom]::before{width:24px;height:24px;margin-right:var(--e2)}
  #jogo{display:grid;grid-template-columns:1fr 1fr}
@@ -188,8 +188,9 @@ header p{margin:var(--e1) 0 var(--e3)}
  [data-tela=treino] main{max-width:1120px}
  #mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--e6);align-items:start}
  #ajustes{padding-top:calc(160px*120/136 - 4px)}/* a altura do gato */
- #ajustes .aj{gap:var(--e3)}
- :is([data-treino=uma],[data-treino=inter]) .topo>.canta{flex:1 1 0}}
+ #ajustes .aj{gap:var(--e3)}}
+/* Com espaço, a partitura pequena fica bem no meio */
+@media(min-width:521px){:is([data-treino=uma],[data-treino=inter]) .topo>.canta{flex:1 1 0}}
 
 /* ---------- 9. GATOS ---------- */
 /* data-g diz quem acompanha o treino. Em "tres", há um gato para cada momento. O que entra sobe de trás do quadro */
