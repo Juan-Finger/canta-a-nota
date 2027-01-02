@@ -60,7 +60,7 @@ button:active:not(:disabled)::after{opacity:.16;transition-duration:0s}
 button:disabled{opacity:.4;cursor:default}
 /* a ação principal da tela: só existe uma por vez */
 .principal{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:var(--e2) var(--e5);border-radius:32px;background:var(--btn);color:var(--btnink);font:600 var(--t3)/1.1 var(--titulo);box-shadow:var(--sombra)}
-.principal:disabled:not([aria-busy=true]){background:var(--campo);color:var(--tinta);opacity:.6;box-shadow:none}
+.principal:disabled:not([aria-busy=true]){background:var(--campo);color:var(--tinta);opacity:.75;box-shadow:none}
 /* esperando a pessoa liberar o microfone: uma rodinha, que só aparece se demorar */
 [aria-busy=true]{opacity:1!important}
 [aria-busy=true]::before{content:"";position:absolute;top:50%;right:22px;width:20px;height:20px;margin-top:-10px;border:3px solid;border-right-color:transparent;border-radius:50%;animation:gira .8s linear infinite,aparece var(--medio) .35s backwards}
@@ -69,7 +69,7 @@ button:disabled{opacity:.4;cursor:default}
 
 /* ---------- 3. O QUE APARECE EM CADA TELA, MODO E TREINO ---------- */
 /* O que é só de alguns treinos tem data-so no HTML e ganha a classe some. data-fase: parado, exemplo, joga, mostra ou calibra */
-[data-tela=inicio] #mesa,[data-tela=treino] #inicio,[data-modo=canta] .ouve,[data-modo=ouve] .canta,.some,[hidden],[data-fase=parado] #jogada,[data-fase=calibra] #jogada,[data-fase=parado] #seg,body:not([data-fase=parado]) #convite{display:none!important}
+[data-tela=inicio] #mesa,[data-tela=treino] #inicio,[data-modo=canta] .ouve,[data-modo=ouve] .canta,.some,[hidden],[data-fase=parado] #jogada,[data-fase=calibra] #jogada,[data-fase=parado] #seg,body:not([data-fase=parado]) #convite,body:not([data-fase=parado]) #sigilo{display:none!important}
 
 /* ---------- 4. TELA INICIAL ---------- */
 #inicio{--margem:20px;position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow:hidden}
@@ -86,7 +86,6 @@ button:disabled{opacity:.4;cursor:default}
 .anel{fill:none;stroke:#10312e;stroke-width:6;opacity:0;pointer-events:none}
 #cena .lugar:focus-visible .anel{opacity:1}
 .piano{fill:#fffaf0}
-.dente{fill:#e6cf94}
 .preta{fill:#10312e}
 .brilho{fill:#fff;opacity:.09}
 .luz{fill:var(--ok);opacity:0;transition:opacity var(--rapido) var(--curva)}/* minha: a tecla do gato que vai junto no treino */
@@ -94,7 +93,7 @@ button:disabled{opacity:.4;cursor:default}
 .voa{font-size:60px;fill:#10312e;opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
 /* a folha creme que sobe por cima do piano */
 #acao,#lista{position:relative;z-index:1;background:var(--folha);color:var(--tinta);padding:0 var(--margem)}
-#acao{margin-top:-36px;border-radius:var(--r3) var(--r3) 0 0;padding-top:var(--e5);text-align:center}
+#acao{margin-top:-12px;border-radius:var(--r3) var(--r3) 0 0;padding-top:var(--e5);text-align:center}
 #comeca{width:100%;background:var(--btnf);color:var(--btnfink)}
 #comecaTxt{margin-top:var(--e3);font-size:var(--t1)}
 #lista{flex:1;padding-top:var(--e5);padding-bottom:40px}
@@ -118,7 +117,7 @@ header{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap;padding:var(
 .troca{position:relative;display:flex;min-width:0;margin:auto;padding:4px;border-radius:28px;background:var(--claro)}
 .troca::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:24px;background:var(--on);transition:transform var(--medio) var(--curva)}
 [data-modo=ouve] .troca::before{transform:translateX(100%)}
-.troca button{width:calc(56px + 3rem);min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:24px;font-size:var(--t1)}
+.troca button{width:calc(56px + 3rem);max-width:30vw;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:24px;font-size:var(--t1)}
 .troca .ico{width:18px;height:18px}
 .troca [aria-pressed=true]{color:var(--panel)}
 /* o nome do treino também troca de treino */
@@ -135,13 +134,14 @@ header{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap;padding:var(
 #gato{width:64px;height:64px;flex:none;display:block;border-radius:50%;box-shadow:0 0 0 5px rgba(248,201,62,.16);overflow:visible}
 #disco{fill:var(--disco)}
 [data-fase=parado] #falas,[data-fase=calibra] #falas{flex:1;flex-direction:column;justify-content:center;text-align:center;gap:0;padding-bottom:var(--e3)}
-[data-fase=parado] #gato,[data-fase=calibra] #gato{width:min(264px,34vh);height:min(264px,34vh);margin:var(--e5) 0 40px;box-shadow:0 0 0 20px rgba(248,201,62,.12),0 0 0 44px rgba(248,201,62,.06)}
+[data-fase=parado] #gato,[data-fase=calibra] #gato{width:min(264px,29vh);height:min(264px,29vh);margin:var(--e5) 0 40px;box-shadow:0 0 0 20px rgba(248,201,62,.12),0 0 0 44px rgba(248,201,62,.06)}
 #convite{font-size:clamp(1.625rem,8.2vw,2.125rem);max-width:13em}
 /* a fala. Ela guarda lugar para três linhas, para o resto não sair do lugar */
 #dica{flex:1;display:flex;align-items:center;min-height:calc(3.6*var(--t2)*1.3 + 8px);padding:var(--e2) var(--e4);border-radius:22px 22px 22px 6px;background:var(--claro);font:600 var(--t3)/1.2 var(--titulo)}
 #dica[data-tom]{font:600 var(--t2)/1.3 var(--texto)}
 /* certo, erro e microfone: cor, desenho e fundo mudam juntos. Nunca só a cor. O coral fica só para a voz */
 #dica[data-tom]::before{content:"";flex:none;width:26px;height:26px;margin-right:var(--e3);background:currentColor;-webkit-mask:var(--desenho) center/contain no-repeat;mask:var(--desenho) center/contain no-repeat;animation:surge var(--medio) var(--mola)}
+#dica[data-tom=exemplo]::before{display:none}
 [data-tom=certo]{--desenho:var(--i-certo)}
 [data-tom=erro]{--desenho:var(--i-erro)}
 [data-tom=mic]{--desenho:var(--i-mic)}
@@ -149,6 +149,7 @@ header{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap;padding:var(
 #dica[data-tom=erro],#dica[data-tom=mic]{background:var(--on);color:#10312e}
 [data-fase=parado] #dica,[data-fase=calibra] #dica{flex:none;max-width:28em;margin-top:var(--e3);min-height:0;border-radius:22px;text-align:left}
 [data-fase=parado] #dica:not([data-tom]){background:none;padding:0;text-align:center;font:500 var(--t2)/1.45 var(--texto)}
+#sigilo{margin-top:var(--e2);font-size:var(--t1)}
 [data-fase=calibra] #dica{background:none;font-size:var(--t4);text-align:center}
 [data-fase=calibra] #seg{order:1;margin-top:0;margin-bottom:var(--e5)}
 
@@ -188,6 +189,10 @@ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.8vw,var(--t4));line
 [data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}
 [data-treino=inter] #notas button,#notas.muitos button{font-size:var(--t2)}
 [data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
+/* com poucas respostas, os botões crescem e a pauta não fica perdida numa folha alta */
+@media(max-width:999px){
+ [data-treino=escala] #notas:not(.muitos),[data-treino=acorde] #notas:not(.muitos){flex-grow:8;max-height:calc(var(--filas)*17vh + 8px)}
+ [data-modo=ouve][data-treino=escala] #pautaL,[data-modo=ouve][data-treino=acorde] #pautaL{max-height:34vh}}
 #notas .certa::before,#notas .errada::before{content:"";position:absolute;top:7px;right:9px;width:15px;height:15px;background:currentColor;-webkit-mask:var(--desenho) center/contain no-repeat;mask:var(--desenho) center/contain no-repeat}
 #notas .certa{--desenho:var(--i-certo);background:var(--ok);color:#10312e;opacity:1;animation:confirma var(--medio) var(--mola)}
 #notas .errada{--desenho:var(--i-erro);opacity:.72;text-decoration:line-through;animation:nega var(--lento) ease-out}
@@ -248,25 +253,25 @@ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.8vw,var(--t4));line
  #jogo.tres .principal{font-size:1.125rem}}
 @media(min-width:380px){
  #notas.muitos{grid-template-columns:repeat(3,1fr)}}
-/* Tela baixa: depois de começar, o placar sobe para a linha do nome, só com os desenhos e os números */
+/* Tela baixa: o gato do convite encolhe e o placar sobe para a linha do nome, só com os desenhos e os números */
 @media(max-height:700px) and (max-width:599px){
  #palco{position:relative}
- body:not([data-fase=parado]) .placar{position:absolute;right:calc(var(--lado) + 4px);top:84px;gap:14px;padding:0}
- body:not([data-fase=parado]) .placar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+ .placar{position:absolute;right:calc(var(--lado) + 4px);top:84px;gap:14px;padding:0}
+ [data-fase=parado] #gato{width:25vh;height:25vh;margin:18px 0 30px;box-shadow:0 0 0 14px rgba(248,201,62,.12),0 0 0 28px rgba(248,201,62,.06)}
+ .placar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-height:620px) and (max-width:999px){
  header{padding-top:8px}
- body:not([data-fase=parado]) .placar{top:80px}
+ .placar{top:80px}
  #palco{padding-bottom:8px}
  #falas{padding-top:8px}
- #tela{min-height:72px}
+ #tela{min-height:60px}
  #notas{--fila:50px}
  .principal,.lateral{min-height:56px}
  [data-modo=canta] #pautaL{max-height:60px}
  #dica{min-height:68px}
  #dica[data-tom]{font-size:var(--t1)}
  .topo b{font-size:1.75rem}
- [data-fase=parado] #gato{width:28vh;height:28vh}
- [data-fase=parado] #gato{margin:var(--e4) 0 30px;box-shadow:0 0 0 14px rgba(248,201,62,.12),0 0 0 28px rgba(248,201,62,.06)}
+ [data-fase=parado] #gato{width:20vh;height:20vh;margin:14px 0 26px;box-shadow:0 0 0 14px rgba(248,201,62,.12),0 0 0 28px rgba(248,201,62,.06)}
  #jogo{padding:8px 16px 10px}}
 @media(min-width:600px){
  #palco{--lado:28px}
@@ -280,13 +285,17 @@ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.8vw,var(--t4));line
  #dica[data-tom]{font-size:1.1875rem}}
 /* Celular deitado: os botões vão para o lado */
 @media(max-height:480px) and (min-width:600px) and (max-width:999px){
- #mesa{flex-direction:row}
+ #mesa{flex-direction:row;position:relative}
  #palco{border-radius:0 var(--r2) var(--r2) 0}
  #nome{order:0;flex:1}
- .placar{padding-top:var(--e2)}
+ .placar{position:absolute;z-index:3;top:20px;right:0;width:200px;padding:0;gap:14px;color:var(--ink)}
+ .placar .ico{color:inherit}
+ .placar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .troca{margin:0}
  .topo,#falas{padding-top:0}
- #tela{min-height:90px}
+ #tela{min-height:60px}
+ #dica,#dica[data-tom]{font-size:var(--t2);min-height:56px}
+ [data-modo=canta] #pautaL{max-height:52px}
  #jogo{flex:0 0 200px;flex-direction:column;justify-content:center;height:100vh;top:0;padding:16px}
  #jogo .principal,#jogo .lateral{flex:0 0 auto}
  #jogo .principal .ico{display:none}
@@ -303,7 +312,8 @@ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.8vw,var(--t4));line
  #comeca{background:var(--btn);color:var(--btnink);width:auto;margin:0;flex:none;padding:0 32px}
  #comecaTxt{margin:0;max-width:11em}
  #cena{grid-area:1/1/5/2;align-self:end;justify-self:end;width:var(--cena);max-width:none;margin:0 calc(var(--margem) - 40px) 0 0;z-index:0}
- #humor{grid-area:1/1;justify-self:end;align-self:start;margin:28px var(--margem) 0 0;padding:10px 18px;border-radius:22px;background:var(--folha);color:var(--tinta)}
+ /* a pergunta fica em cima do gato do meio, perto de quem se toca */
+ #humor{grid-area:1/1/5/2;justify-self:end;align-self:end;margin:0 calc(var(--margem) - 40px + var(--cena)*.49) calc(var(--cena)*.57 + 10px) 0;transform:translateX(50%);padding:10px 18px;border-radius:22px;background:var(--folha);color:var(--tinta)}
  #lista{grid-area:5/1;margin-top:-40px;border-radius:40px 40px 0 0;padding-top:28px}
  #outros{grid-template-columns:repeat(5,1fr);gap:14px}
  .cartao,.cartao:first-child{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px}
@@ -340,11 +350,15 @@ body:not([data-treino=uma]) #alvo{font-size:clamp(1.125rem,5.8vw,var(--t4));line
  #fecha,#veu{display:none}
  .cabeca-aj{min-height:44px}}
 
+@media(min-width:1000px) and (max-height:760px){
+ [data-fase=parado] #gato{width:24vh;height:24vh;margin:18px 0 44px}
+ #convite{font-size:2.25rem}}
 @media(min-width:1000px) and (max-width:1199px){
  #acao{flex-direction:column;align-items:flex-start;gap:var(--e3);margin-top:22px}
  #comecaTxt{max-width:none}}
 
 /* ---------- 9. GATOS ---------- */
+body:not([data-fase=parado]):not([data-fase=calibra]) .tampo{display:none}
 /* data-g diz quem acompanha o treino. Em "tres", há um gato para cada momento. O que entra sobe de trás do círculo */
 .bicho{display:none}
 [data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=errou] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block}
@@ -374,7 +388,9 @@ body:not([data-fase=parado]):not([data-fase=calibra]) .ranzinza .pose{transform:
 
 /* ---------- 10. MOVIMENTOS ---------- */
 /* Trocar de tela, de modo ou de treino: o conteúdo novo entra subindo de leve. O velho sai na hora, para ninguém esperar */
-.entra-tela,.entra #jogada,.entra #falas,#visual{animation:entra var(--lento) var(--curva)}
+.entra #jogada,.entra #falas,#visual{animation:entra var(--lento) var(--curva)}
+/* a tela inteira entra só clareando: se ela andasse, o painel de ajustes, que é fixo, andaria junto */
+.entra-tela{animation:aparece var(--lento) var(--curva)}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
 @keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}
 @keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
@@ -394,6 +410,7 @@ body:not([data-fase=parado]):not([data-fase=calibra]) .ranzinza .pose{transform:
 @keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
 /* Alto contraste do Windows: ele troca os fundos, então os botões ganham borda e os desenhos, a cor do texto */
 @media(forced-colors:active){
+ #pauta,#pautaL,#braco{forced-color-adjust:none;color:var(--on);background:var(--panel)!important}
  button,.campo,#dica,#ajustes{border:1px solid}
  #dica::before,#notas button::before{background:CanvasText!important}
  .troca [aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
@@ -441,7 +458,7 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 <button id="abre" class="redondo" aria-label="Ajustes" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-ajustes"/></svg></button></header>
 
 <div id="jogada">
-<div class="topo"><div><span data-so="uma">Nota tocada</span><span data-so="inter">Notas</span><span data-so="escala">Escala</span><span data-so="melodia">Tom</span><span data-so="acorde">Acorde</span><b id="alvo">?</b></div><svg id="pauta" data-so="uma inter" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta"><span>Tua voz</span><b id="voz">–</b></div></div>
+<div class="topo"><div><span data-so="uma">Nota tocada</span><span data-so="inter">Notas</span><span data-so="escala">Escala</span><span data-so="melodia">Tom</span><span data-so="acorde">Acorde</span><b id="alvo">?</b></div><svg id="pauta" data-so="uma inter" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta"><span id="dono">Tua voz</span><b id="voz">–</b></div></div>
 <svg id="pautaL" data-so="escala melodia acorde" viewBox="0 0 340 112" aria-hidden="true"></svg>
 <p id="pedido" class="canta" data-so="inter escala melodia acorde"></p>
 <div id="ditado" class="ouve" data-so="melodia"><p id="escrita" aria-live="polite"></p><div id="setas" role="group" aria-label="Escrever a melodia"><button id="antes"><svg class="ico" aria-hidden="true"><use href="#i-voltar"/></svg>Anterior</button><button id="desce"><svg class="ico" aria-hidden="true"><use href="#i-baixo"/></svg>Descer</button><button id="sobe"><svg class="ico" aria-hidden="true"><use href="#i-cima"/></svg>Subir</button><button id="depois"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg>Próxima</button></div></div>
@@ -451,7 +468,7 @@ document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
 <div id="seg" class="canta" aria-hidden="true"><i></i></div>
 
 <div id="falas"><svg id="gato" data-m="espera" viewBox="-100 -100 200 200" role="img" aria-label="Gato que reage ao teu canto"></svg>
-<h2 id="convite"></h2><p id="dica" role="status">Toca no botão, escuta e canta de volta.</p></div>
+<h2 id="convite"></h2><p id="dica" role="status">Toca no botão, escuta e canta de volta.</p><p id="sigilo" class="canta">O microfone só escuta: nada é gravado nem enviado.</p></div>
 <div class="placar"><div><svg class="ico" aria-hidden="true"><use href="#i-certo"/></svg><b id="ac">0</b> <span>acertos</span></div><div><svg class="ico" aria-hidden="true"><use href="#i-fogo"/></svg><b id="sq">0</b> <span>seguidas</span></div><div><svg class="ico" aria-hidden="true"><use href="#i-trofeu"/></svg><b id="rc">0</b> <span>recorde</span></div></div></section>
 
 <!-- os botões de baixo. fase() mostra só os que servem no momento, e o primeiro vira o principal -->
@@ -501,7 +518,8 @@ let treino=['inter','escala','melodia','acorde'].includes(le('treino'))?le('trei
 // Um placar para cada combinação de modo e treino. O texto é o nome com que o recorde fica guardado
 const RECORDE={'canta uma':'rc','ouve uma':'rc-ouve','canta inter':'rc-canta-inter','ouve inter':'rc-ouve-inter','canta escala':'rc-canta-escala','ouve escala':'rc-ouve-escala','canta melodia':'rc-canta-melodia','ouve melodia':'rc-ouve-melodia','canta acorde':'rc-canta-acorde','ouve acorde':'rc-ouve-acorde'},placar={};
 for(const k in RECORDE)placar[k]={ac:0,sq:0,rc:+le(RECORDE[k])||0};const qual=()=>modo+' '+treino;
-function mostraPlacar(){for(const[i,um]of[['ac','acerto'],['sq','seguida'],['rc']]){const n=placar[qual()][i];$(i).textContent=n;if(um)$(i).nextElementSibling.textContent=um+(n===1?'':'s')}}
+function mostraPlacar(){const zero=!Object.values(placar[qual()]).some(n=>n);document.querySelector('.placar').style.visibility=zero?'hidden':''; // sem nenhum ponto ainda, só guarda o lugar
+ for(const[i,um]of[['ac','acerto'],['sq','seguida'],['rc']]){const n=placar[qual()][i];$(i).textContent=n;if(um)$(i).nextElementSibling.textContent=um+(n===1?'':'s')}}
 function ponto(){const p=placar[qual()];p.ac++;p.sq++;if(p.sq>p.rc){p.rc=p.sq;guarda(RECORDE[qual()],p.rc)}mostraPlacar();anima($('ac'),'bate')}
 function perdeSeguidas(){placar[qual()].sq=0;mostraPlacar()}
 for(const i of['inst','pool','prec','ints','dir','esc','tam','mov','tom','aco','jeito']){const v=le(i);if(v&&[...$(i).options].some(o=>o.value===v))$(i).value=v}
@@ -588,7 +606,7 @@ function para(){cala();estado='parado';alvo=base=escAlvo=escBase=intervalo=tipo=
  rotulo('ir',ouve()?tr().ouvir:'Ouvir e cantar');icone('ir','toca');$('ir').disabled=false;pauta();braco();fase('parado');botoes();gato('espera');dica('Toca no botão, escuta e '+(ouve()?tr().fazOuvindo:tr().fazCantando))}
 // Em que pé está o exercício: parado (o gato convida), exemplo, joga (ouvindo, cantando ou respondendo), mostra (a resposta) ou calibra.
 // Cada fase tem os seus botões embaixo. O primeiro da lista é o principal, grande; os outros ficam ao lado
-function fase(f){const ja=document.body.dataset.fase,d=$('gato').getBoundingClientRect(),tinha=document.activeElement;document.body.dataset.fase=f;
+function fase(f){const ja=document.body.dataset.fase,d=$('gato').getBoundingClientRect(),tinha=document.activeElement;document.body.dataset.fase=f;if(f!=='mostra')$('dono').textContent=f==='exemplo'?'Exemplo':'Tua voz';
  const l={parado:ouve()?['ir']:['ir','exJa'],exemplo:['ir'],calibra:['ir'],mostra:tr().repete?['ir','rep']:['ir'],joga:[...ditado()?['conf']:[],'rep',...treino==='uma'&&ouve()?['ref']:[],...emSerie()&&!ouve()?['refEsc']:[],'pul']}[f];
  for(const b of $('jogo').children){const i=l.indexOf(b.id);b.hidden=i<0;b.className=i?'lateral':'principal';b.style.order=i}
  $('jogo').classList.toggle('tres',l.length>2);
@@ -728,7 +746,7 @@ $('cal').onclick=async()=>{if(!await mic())return vePainel();para();calib=[];est
 function vePainel(){ajustes(false);if(scrollY>0)scrollTo({top:0,behavior:calmo.matches?'auto':'smooth'})}
 $('ex').onclick=$('exJa').onclick=()=>{audio();exemplo=performance.now();nova();vePainel()};
 function mostra(){estado='mostra';$('pedido').textContent=emSerie()?'':tr().pedido();$('alvo').textContent=tr().titulo(true);anima($('alvo'),'surge');pauta(escBase,escAlvo);$('ir').disabled=false;fase('mostra');botoes();foca($('ir'))}
-function acertou(){const ex=exemplo;acertouEm=performance.now();let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`,'certo');return}
+function acertou(){const ex=exemplo;acertouEm=performance.now();let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`,'exemplo');return}
  if(ajudou){dica(`Completa! ${tr().resposta()} Tenta a próxima sem ouvir antes.`,'certo');return}
  if(errou){dica(`Agora sim! ${tr().resposta()}${onde}`,'certo');return}
  ponto();dica(`Isso! ${tr().resposta()}${onde}`,'certo')}
@@ -820,6 +838,9 @@ function desenhaGato(nome){const {x,cor,partes}=GATOS[nome];
 
 // No treino aparece um gato por vez, dentro de um círculo. Aqui, o tamanho e o lugar de cada um
 const QUADRO={manhoso:'translate(-118 -291) scale(.52)',energetico:'translate(-227 -233) scale(.45)',ranzinza:'translate(-391 -302) scale(.52)'};
+// No convite, o gato grande fica em cima do piano, como na tela inicial
+const tampo=k=>{const[y,...pretas]={manhoso:[40,6,72],energetico:[51,-74,-8],ranzinza:[29,-66,2]}[k]; // altura da tecla e lugar das pretas, longe do rabo
+ return`<g class="tampo"><path class="piano" d="M-110 ${y}H110V110H-110z"/><path class="preta" d="M-110 ${y-2}H110v4H-110z${pretas.map(x=>`M${x-1} ${y}h2v70h-2zM${x-18} ${y}h36v26q0 6-6 6h-24q-6 0-6-6z`).join('')}"/></g>`};
 // A cena: três gatos em cima de um piano de cinco teclas. Cada um tem a sua nota, e juntas formam o acorde de dó maior
 const CANTORES=[['manhoso',250,440,60,0],['energetico',345,420,64,2],['ranzinza',705,460,67,4]]; // gato, de onde sai a notinha (x e y), nota, tecla
 // "Como tu tá hoje?": o gato tocado vira a companhia do treino. Vale até o fim do dia e fica só no aparelho
@@ -827,10 +848,10 @@ const HUMOR={manhoso:'Dia de manha.',energetico:'Dia de energia.',ranzinza:'Dia 
 function companhia(){const [g,dia]=(le('gato')||'').split('|');return HUMOR[g]&&dia===new Date().toDateString()?g:'tres'}
 function mostraCompanhia(){const g=companhia();$('gato').dataset.g=g;$('humor').textContent=HUMOR[g]?HUMOR[g]+' Ele treina contigo.':'Como tu tá hoje? Toca num gato.';
  document.querySelectorAll('.lugar').forEach((e,i)=>{const meu=CANTORES[i][0]===g;e.setAttribute('aria-pressed',meu);document.querySelectorAll('.tecla')[CANTORES[i][4]].classList.toggle('minha',meu)})}
-const tecla=(i,classe)=>`<path class="${classe}" d="M${130+i*149} 638h145v120q0 12-12 12h-121q-12 0-12-12z"/>`,dente=i=>`<path class="dente" d="M${130+i*149} 748v10q0 12 12 12h121q12 0 12-12v-10q0 12-12 12h-121q-12 0-12-12z"/>`;
+const tecla=(i,classe)=>`<path class="${classe}" d="M${130+i*149} 638h145v190q0 12-12 12h-121q-12 0-12-12z"/>`;
 // A tecla i=0 é o dó do gato preto e branco. Só as cinco do meio acendem; as outras levam o piano de ponta a ponta da tela
 function montaCena(){const lados=[];for(let i=-14;i<12;i++)lados.push(i);
- const teclas=lados.filter(i=>i<0||i>4).map(i=>tecla(i,'piano')).join('')+[0,1,2,3,4].map(i=>`<g class="tecla">${tecla(i,'piano')+tecla(i,'luz')}</g>`).join('')+lados.map(dente).join('')+
+ const teclas='<path class="preta" d="M-1960 632H1920v200H-1960z"/>'+lados.filter(i=>i<0||i>4).map(i=>tecla(i,'piano')).join('')+[0,1,2,3,4].map(i=>`<g class="tecla">${tecla(i,'piano')+tecla(i,'luz')}</g>`).join('')+
   lados.filter(i=>![0,3].includes((i%7+7)%7)).map(i=>`<path class="preta" d="M${91+i*149} 638h74v58q0 12-12 12h-50q-12 0-12-12z"/><path class="brilho" d="M${99+i*149} 638h58v46q0 8-8 8h-42q-8 0-8-8z"/>`).join('')+'<path class="preta" d="M-1960 630H1920v8H-1960z"/>';
  $('cena').innerHTML=`<svg viewBox="84 300 812 470" role="group" aria-label="Três gatos num piano">${teclas}`+CANTORES.map(([g],i)=>`<g class="lugar" role="button" tabindex="0" aria-label="Gato ${['preto e branco','preto','laranja'][i]}: ${HUMOR[g].slice(0,-1).toLowerCase()}, nota ${['dó','mi','sol'][i]}"><rect class="anel" x="${[96,368,640][i]}" y="${[432,316,432][i]}" width="${[262,262,262][i]}" height="${[334,450,334][i]}" rx="28"/><g class="entra" style="animation-delay:${.2+i*.35}s"><g class="gato ${g}">${desenhaGato(g)}</g></g></g>`).join('')+'<g id="notinhas"></g></svg>';
  document.querySelectorAll('.lugar').forEach((e,i)=>{const f=()=>{if($('inicio').classList.contains('abertura'))return;som(CANTORES[i][3],0,.9,.3);mia(i);guarda('gato',CANTORES[i][0]+'|'+new Date().toDateString());mostraCompanhia()};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}}})}
@@ -868,8 +889,9 @@ function bolinha(n,x,cor,sol,doTom=0,recuo=0){ // doTom: acidente que a armadura
  const s=linhaDe(n,sol),y=alturaLinha(s);let h=''; // a linha depende da letra, sem o acidente
  for(let i=-2;i>=s;i-=2)h+=traco(x-13,x+13,i);for(let i=10;i<=s;i+=2)h+=traco(x-13,x+13,i);
  return h+`<ellipse cx="${x}" cy="${y}" rx="6.500" ry="4.500" transform="rotate(-18 ${x} ${y})" style="fill:${cor}"/>`+(n.a!==doTom?sinal(n.a,x-(n.a>0?24:20)-recuo,s,cor):'')}
+const duvida=(x,y,tam)=>`<text x="${x}" y="${y}" font-size="${tam}" font-family="Fredoka,sans-serif" font-weight="600" text-anchor="middle" style="fill:var(--disco)">?</text>`; // no lugar da nota que a pessoa ainda vai descobrir
 function pauta(...notas){if(emSerie())return pautaLarga();notas=notas.filter(n=>n);const sol=usaSol(notas);
- $('pauta').innerHTML=linhasEClave(126,sol)+notas.map((n,i)=>bolinha(n,inter()?[62,106][i]:91,n===escBase?'var(--on)':'var(--ok)',sol)).join('')}
+ $('pauta').innerHTML=linhasEClave(126,sol)+notas.map((n,i)=>bolinha(n,inter()?[62,106][i]:91,n===escBase?'var(--on)':'var(--ok)',sol)).join('')+(ouve()&&estado!=='mostra'?duvida(inter()?102:86,55,38):'')}
 // Ordem em que os acidentes entram na armadura: [letra, linha na clave de sol]. Na de fá, ficam 2 posições abaixo
 const SUSTENIDOS=[[3,8],[0,5],[4,9],[1,6],[5,3],[2,7],[6,4]],BEMOIS=[[6,4],[2,7],[5,3],[1,6],[4,2],[0,5],[3,1]];
 // Ouvindo, a pauta não pode dar pista: a clave sai só da tônica, e dó♯ ou ré♭ ficam escondidos, porque a escrita depende do tipo
@@ -879,11 +901,12 @@ function lugarLargo(){const sol=ouve()?usaSol(tonica?[{m:tonica.m+(escala()?6:4)
 function pautaLarga(){const{sol,x,espaco}=lugarLargo(),fim=estado==='mostra',visivel=fim||!ouve()||melodia(),arm=armaduraVisivel(),larga=escala()||!seq.length?340:x+seq.length*espaco+(acorde()?44:4);let h=linhasEClave(larga-6,sol),xa=38; // larga: com poucas notas, a pauta é mais curta e por isso aparece maior
  for(const[l,s]of arm.some(a=>a<0)?BEMOIS:SUSTENIDOS)if(arm[l]){h+=sinal(arm[l],xa,s-(sol?0:2),'var(--on)');xa+=9}
  if(ditado()&&!fim)for(let i=0;i<seq.length;i++){const X=x+i*espaco,d=escrito[i],c=conferido[i]; // o que a pessoa escreveu: a coluna da vez fica destacada
-  h=`<rect x="${X-19}" y="6" width="38" height="100" rx="8" style="fill:var(--line)" opacity="${i===vez?.9:.25}"/>`+h;
+  h=`<rect x="${X-19}" y="6" width="38" height="100" rx="8" style="fill:var(--line)" opacity="${i===vez?1:.5}"/>`+h;
   if(d!=null){h+=bolinha(notaDoGrau(d),X,c?'var(--ok)':'var(--on)',sol,arm[notaDoGrau(d).l]);if(c===false)h+=`<text x="${X}" y="4" font-size="20" font-weight="600" text-anchor="middle" style="fill:var(--on)">×</text>`}}
  // ouvindo uma escala, antes da resposta, só a tônica aparece
  else (visivel?seq:tonicaVisivel()?seq.slice(0,1):[]).forEach((n,i)=>h+=`<g opacity="${i>grau&&!fim?.45:1}">${bolinha(n,x+i*espaco,visivel&&(i<grau||fim&&(ditado()||acorde()&&ouve()))?'var(--ok)':'var(--on)',sol,arm[n.l])}</g>`);
  if(acorde()&&fim)seq.forEach((n,i)=>h+=bolinha(n,x+seq.length*espaco+18,'var(--ok)',sol,0,i%2*11)); // o acorde empilhado
+ if(!visivel&&seq.length)h+=duvida((escala()?x+(larga-x)/2:(larga+34)/2),60,40);
  $('pautaL').setAttribute('viewBox',`0 ${ditado()?-20:0} ${larga} ${ditado()?132:92}`);$('pautaL').innerHTML=h}
 
 // ---------- 6. BRAÇO DO BAIXO: cada casa sobe meio tom, então casa = nota - corda solta ----------
@@ -905,9 +928,12 @@ const ro=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.cl
 function desenha(t,tol){g.clearRect(0,0,W,H);rastro=g.createLinearGradient(0,0,W*.45,0);rastro.addColorStop(0,cores.voz+'00');rastro.addColorStop(1,cores.voz);const u=H/9,Y=v=>H/2-v*u,x=W-70;
  for(let i=-4;i<=4;i++){g.globalAlpha=.5;g.fillStyle=cores.grade;g.fillRect(0,Y(i)-.5,W,1)}
   g.globalAlpha=.3;g.fillStyle=cores.ok;g.fillRect(0,Y(tol),W,2*tol*u);g.globalAlpha=1;g.fillRect(0,Y(0)-1,W,2);
- g.lineJoin=g.lineCap='round';g.beginPath();let lig=false,py=0;
- for(const p of trilha){if(p.v==null){lig=false;continue}const v=Math.max(-4.3,Math.min(4.3,p.v)),px=x-(t-p.t)*x/5000;if(lig&&Math.abs(v-py)<3)g.lineTo(px,Y(v));else g.moveTo(px,Y(v));lig=true;py=v}
- g.strokeStyle=rastro;g.globalAlpha=.18;g.lineWidth=17;g.stroke();g.globalAlpha=1;g.lineWidth=5;g.stroke(); // o mesmo caminho duas vezes: um brilho largo por baixo e a linha por cima
+ g.lineJoin=g.lineCap='round';g.beginPath();
+ // Cada trecho contínuo da voz vira uma curva. A média de uns 200 ms tira o tremido só do desenho: a bolinha e o acerto usam o valor de verdade
+ const trechos=[];let lig=false,py=0;for(const p of trilha){if(p.v==null){lig=false;continue}const v=Math.max(-4.3,Math.min(4.3,p.v));if(!lig||Math.abs(v-py)>=3)trechos.push([]);trechos[trechos.length-1].push([x-(t-p.t)*x/5000,v]);lig=true;py=v}
+ for(const c of trechos){const y=c.map((_,i)=>{const r=Math.min(3,i,c.length-1-i);let soma=0;for(let k=i-r;k<=i+r;k++)soma+=c[k][1];return Y(soma/(2*r+1))});
+  g.moveTo(c[0][0],y[0]);for(let i=1;i<c.length-1;i++)g.quadraticCurveTo(c[i][0],y[i],(c[i][0]+c[i+1][0])/2,(y[i]+y[i+1])/2);g.lineTo(c[c.length-1][0],y[c.length-1])}
+ g.strokeStyle=rastro;g.globalAlpha=.18;g.lineWidth=17;g.stroke();g.globalAlpha=1;g.lineWidth=6;g.stroke(); // o mesmo caminho duas vezes: um brilho largo por baixo e a linha por cima
  const z=trilha[trilha.length-1];if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.fillStyle=Math.abs(z.v)<=tol?cores.ok:cores.voz;g.globalAlpha=.25;g.beginPath();g.arc(x,Y(v),19,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(x,Y(v),10,0,7);g.fill()}
  // as legendas vêm por último, com um contorno da cor do painel, para a linha nunca riscar o texto
  g.font='500 14px Figtree,sans-serif';g.strokeStyle=cores.panel;g.lineWidth=6;g.fillStyle=cores.on;for(const[texto,y]of[['mais agudo',20],['mais grave',H-12]]){g.strokeText(texto,borda,y);g.fillText(texto,borda,y)}}
@@ -928,6 +954,6 @@ function escuta(t,dt,tol){
    if(v!=null&&Math.abs(v)<=tol){seguro+=dt;quase=0}else if((quase+=dt)>200)seguro=Math.max(0,seguro-dt*2);const meta=emSerie()?500:1000; // milissegundos segurando a nota
    barra(seguro/meta);
    if(seguro>=meta){if(emSerie()&&grau<seq.length-1)avanca();else acertou()}else if(!exemplo&&v!=null)dica(Math.abs(v)<=tol?'Isso, segura!':base!=null&&Math.abs(v-base+alvo)<=.5?melodia()?'Boa! Agora lê a próxima nota.':emSerie()?`Boa! Agora sobe para ${nomeDe(escAlvo)}.`:`Essa é a nota que tocou. ${alvo>base?'Sobe':'Desce'} a partir dela.`:v<0?(v<-1.500?'Sobe mais':'Sobe só um pouquinho'):(v>1.500?'Desce mais':'Desce só um pouquinho'))}}}
-pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('gato').innerHTML='<clipPath id="redondo"><circle r="100"/></clipPath><circle id="disco" r="100"/><g clip-path="url(#redondo)">'+Object.entries(QUADRO).map(([k,t])=>`<g class="bicho gato ${k}"><g class="pulo"><g class="pose" transform="${t}">${desenhaGato(k)}</g></g></g>`).join('')+'</g>';montaCena();inicio();abertura();requestAnimationFrame(passo);
+pinta();modoBaixo();trocaTreino(treino);trocaModo(modo);$('gato').innerHTML='<clipPath id="redondo"><circle r="100"/></clipPath><circle id="disco" r="100"/><g clip-path="url(#redondo)">'+Object.entries(QUADRO).map(([k,t])=>`<g class="bicho gato ${k}">${tampo(k)}<g class="pulo"><g class="pose" transform="${t}">${desenhaGato(k)}</g></g></g>`).join('')+'</g>';montaCena();inicio();abertura();requestAnimationFrame(passo);
 }
 </script></body></html>
