@@ -2,60 +2,130 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Canta a nota</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310312e'/%3E%3Cellipse cx='12' cy='22.500' rx='5' ry='4' fill='%23f8c93e'/%3E%3Cpath d='M15.500 22.500V7Q22 9 22 15' fill='none' stroke='%23f8c93e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Treino de afinação para quem canta. A página toca uma nota de piano, a pessoa canta de volta no microfone e vê a própria voz como uma linha subindo ou descendo até a faixa certa. Fundo amarelo, gráfico escuro e um gato que reage. Parecido com um afinador vocal ou jogo de solfejo.">
+<meta name="description" content="Treino de afinação e percepção para quem canta: ouve a nota, canta de volta e vê a tua voz como uma linha.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Music&display=swap">
 <style>
-/* Amarelo do coração, tinta verde-escura, coral para a voz */
-:root{color-scheme:light;--bg:#f8c93e;--ink:#10312e;--panel:#10312e;--line:#2f5551;--on:#fff4d2;--voz:#ff7a5c;--ok:#8fe3a8;--btn:#10312e;--btnink:#fff4d2}
+/* ---------- 1. MEDIDAS: tudo o que se repete no site sai daqui ---------- */
+:root{color-scheme:light;
+ /* cores: amarelo do coração, tinta verde-escura, coral para a voz. pinta() troca algumas quando a pessoa personaliza */
+ --bg:#f8c93e;--ink:#10312e;--panel:#10312e;--line:#2f5551;--on:#fff4d2;--voz:#ff7a5c;--ok:#8fe3a8;--btn:#10312e;--btnink:#fff4d2;--pelo:#12312c;
+ /* espaços: sempre múltiplos de 4 */
+ --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;
+ /* letras: em rem, para acompanhar quem aumenta a letra no aparelho (1rem = 16px) */
+ --t1:.9375rem;--t2:1.0625rem;--t3:1.25rem;--t4:1.5rem;--t5:2rem;
+ /* cantos e menor altura de um alvo de toque */
+ --r1:14px;--r2:22px;--toque:48px}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c2624;--ink:#fbe3a0;--btn:#f8c93e;--btnink:#10312e}
+
+/* ---------- 2. BASE ---------- */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
-main{max-width:860px;margin:auto;padding:20px 16px 40px}
-h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:600;margin:0}
-button,select{font:500 17px/1.2 Fredoka,system-ui,sans-serif;min-height:46px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:inherit;padding:8px 16px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t2)/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:var(--e5) var(--e4) var(--e7)}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;font-weight:600;margin:0}
+p{margin:0;text-wrap:pretty}
+button,select,input{font:500 var(--t2)/1.2 Fredoka,system-ui,sans-serif;min-height:var(--toque);border-radius:var(--r1);border:2px solid var(--ink);background:transparent;color:inherit;padding:var(--e2) var(--e4);cursor:pointer}
+/* a setinha é desenhada aqui para o campo ficar igual em todos os navegadores */
+select{width:100%;-webkit-appearance:none;appearance:none;padding-right:36px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 20px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 14px center/6px 6px no-repeat}
 option{color:#10312e;background:#fff}
-button:disabled,select:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--voz);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<script>
-// Fica no começo para a página já abrir no tema certo, sem piscar
-const temaEscuro=()=>{let t;try{t=localStorage.getItem('canta-tema')}catch{}return t==='escuro'||t!=='claro'&&matchMedia('(prefers-color-scheme:dark)').matches};
-document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
-</script></head><body data-tela="inicio" data-modo="canta" data-treino="uma"><main>
-<style>
-/* A tela inicial e a do treino nunca aparecem juntas */
-[data-tela=inicio] main>:not(#inicio),[data-tela=treino] #inicio{display:none!important}
-#inicio{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;max-width:460px;margin:auto}
-#inicio p{margin:0}#inicio h1{font-size:clamp(40px,12vw,60px)}
+input[type=color]{display:block;width:100%;height:var(--toque);padding:var(--e1)}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--voz);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.nota{font-size:var(--t1);max-width:62ch}
+
+/* ---------- 3. O QUE APARECE EM CADA TELA, MODO E TREINO ---------- */
+/* A tela inicial e a do treino nunca aparecem juntas. O que é só de alguns treinos tem data-so no HTML e ganha a classe some */
+[data-tela=inicio] #mesa,[data-tela=treino] #inicio,[data-modo=canta] .ouve,[data-modo=ouve] .canta,.some,[hidden]{display:none!important}
+
+/* ---------- 4. TELA INICIAL ---------- */
+#inicio{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;gap:var(--e5);text-align:center;max-width:460px;margin:auto}
+#inicio p{text-wrap:balance}#inicio h1{font-size:clamp(2.5rem,12vw,3.75rem);margin-bottom:var(--e1)}
 #cena svg{display:block;width:100%;overflow:visible}
 /* Sem a caixa do navegador em volta do gato. No teclado, um brilho mostra qual está escolhido */
-#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}#inicio.abertura .entra{animation:pousa .5s cubic-bezier(.3,1.4,.6,1) backwards}
-#cena .cantando .cabeca{animation:solta .5s ease-in-out}#cena .cantando .pata{animation:acena .25s ease-in-out 2 alternate}
-.tecla{fill:#fff;stroke:#12312c;stroke-width:5;transition:fill .15s}/* minha: a tecla do gato que vai junto no treino */
+#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}#cena .lugar:focus-visible{filter:drop-shadow(0 0 5px var(--voz))}
+.tecla{fill:#fff;stroke:var(--pelo);stroke-width:5;transition:fill .15s}/* minha: a tecla do gato que vai junto no treino */
 .tecla.toca,.tecla.minha{fill:var(--ok)}
 .voa{font-size:56px;fill:var(--ink);opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
-@keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
-@keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
-#inicio #humor{margin-top:10px;font-weight:500}
+#humor{margin-top:var(--e3);font-weight:500}
+#comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:var(--t3);min-height:64px;width:100%}
+#comecaTxt{margin-top:var(--e2)}#comecaTxt,#outrosTxt{font-size:var(--t1)}
+/* A largura máxima deixa três botões em cima e dois embaixo em qualquer tela */
+#outros{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:var(--e2) auto 0;max-width:340px}#outros button{font-size:var(--t1);border-width:1px;padding:var(--e1) var(--e3)}
 /* Durante a abertura, só o título e os gatos. O resto já tem o lugar guardado, para nada pular */
 #inicio .depois{transition:opacity .6s,transform .6s}#inicio.abertura .depois{opacity:0;transform:translateY(14px);visibility:hidden}
-#comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:22px;min-height:64px;width:100%}
-/* A largura máxima deixa três botões em cima e dois embaixo em qualquer tela */
-#outros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto 0;max-width:340px}#outros button{font-size:15px;border-width:1px;padding:6px 14px;min-height:44px}
-</style>
-<section id="inicio" aria-label="Início"><div><h1>Canta a nota</h1><p>Treina o ouvido e a voz, uma nota de cada vez.</p></div>
-<div><div id="cena"></div><p id="humor" class="depois" aria-live="polite"></p></div>
-<div class="depois"><button id="comeca">Começar por aqui</button><p id="comecaTxt" style="margin-top:8px;font-size:15px"></p></div>
-<div class="depois"><p id="outrosTxt" style="font-size:15px">Ou escolhe um treino</p><div id="outros"></div></div></section>
-<style>
-header{display:flex;align-items:end;justify-content:space-between;gap:12px}
-header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display:block;margin-bottom:-4px}
+#inicio.abertura .entra{animation:pousa .5s cubic-bezier(.3,1.4,.6,1) backwards}
+
+/* ---------- 5. TREINO: topo, modo e treino escolhido ---------- */
+header{display:flex;align-items:end;justify-content:space-between;gap:var(--e3)}
+header p{margin:var(--e1) 0 var(--e3)}
+#gato{width:clamp(100px,28vw,160px);flex:none;display:block;margin-bottom:-4px;overflow:hidden}
+.troca{display:flex;gap:var(--e2)}.troca button{flex:1}
+.troca [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+#qualTreino{display:flex;align-items:center;gap:var(--e3);margin:var(--e2) 0 var(--e4);font-weight:500}#treino{flex:1}
+
+/* ---------- 6. PAINEL DO EXERCÍCIO ---------- */
+#palco{background:var(--panel);color:var(--on);border-radius:var(--r2);overflow:hidden}
+#palco button{border-color:var(--on)}
+.topo{display:flex;align-items:center;gap:var(--e3);padding:var(--e4) var(--e4) var(--e2)}
+/* os dois lados têm largura própria: a partitura do meio não anda quando o nome da nota muda */
+.topo>div{flex:1 1 0}.topo>.canta{flex:none;width:60px;text-align:right}
+.topo b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}.topo span{display:block;font-size:var(--t1);white-space:nowrap}
+#pauta{width:132px;height:84px;flex:none;overflow:visible}
+#pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 var(--e2)}
+#pedido,#escrita{padding:0 var(--e4) var(--e2);font-size:var(--t4);font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
+#graf{display:block;width:100%;height:clamp(150px,27vh,300px)}
+[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(140px,21vh,220px)}
+#seg{height:8px;background:var(--line)}#seg i{display:block;height:100%;width:0;background:var(--ok)}
+#braco{display:block;width:100%;max-width:520px;margin:auto;padding:var(--e3) var(--e2) 0}
+/* a altura já conta com a frase mais comprida, para os botões de baixo não saírem do lugar */
+#dica{display:flex;align-items:center;min-height:82px;padding:var(--e4);font-size:var(--t3);font-weight:500;line-height:1.25}
+
+/* respostas do modo Ouvir */
+#notas{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e2);padding:var(--e2) var(--e4)}
+#notas button{min-height:56px;padding:var(--e1);white-space:pre-line}
+[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
+#notas .certa{background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1}#notas .errada{text-decoration:line-through}
+/* escrever a melodia */
+#ditado{padding:0 var(--e4) var(--e2)}#escrita{padding-inline:0}
+#setas{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}#conf{grid-column:1/-1}
+#conf:not(:disabled){background:var(--ok);border-color:var(--ok);color:var(--panel)}
+
+/* ---------- 7. BOTÕES DO JOGO, PLACAR E AJUSTES ---------- */
+#jogo{margin:var(--e4) 0 var(--e5)}
+#ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:var(--t3);min-height:56px}
+.placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin-bottom:var(--e5)}
+.placar div{padding:var(--e3) var(--e1);text-align:center}.placar b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}
+/* 280px: o texto mais longo cabe inteiro no campo */
+.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--e4)}#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.aj label{display:grid;gap:var(--e1);font-weight:500}
+#ajustes>*+*{margin-top:var(--e4)}#visual .acoes,#visual .nota{margin-top:var(--e4)}
+#mais{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}#mais button{padding-inline:var(--e1)}#off{grid-column:1/-1}
+#mais button,#visual button{font-size:var(--t1)}
+
+/* ---------- 8. TELAS ESTREITAS E LARGAS ---------- */
+@media(min-width:370px){#notas.muitos{grid-template-columns:repeat(3,1fr)}#notas.muitos button{font-size:var(--t1)}}
+/* Estreita: o principal na linha toda e, embaixo, os outros lado a lado */
+@media(max-width:520px){
+ header p{min-height:3em}
+ .topo{gap:var(--e2)}[data-treino=inter] .topo b,[data-treino=escala] .topo b,[data-treino=acorde] .topo b{font-size:var(--t4);line-height:1.15}
+ #dica{min-height:107px}
+ #jogo{display:grid;grid-template-columns:1fr 1fr}#jogo button{padding-inline:var(--e1)}#ir,#ref,#refEsc{grid-column:1/-1}}
+/* Larga: os ajustes ficam ao lado do exercício, à mão, começando na altura do botão Cantar */
+@media(min-width:1024px){
+ [data-tela=treino] main{max-width:1120px}
+ #mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--e7);align-items:start}
+ #ajustes{padding-top:137px}#ajustes .aj{gap:var(--e3)}
+ :is([data-treino=uma],[data-treino=inter]) .topo>.canta{flex:1 1 0}}
+
+/* ---------- 9. GATOS ---------- */
 /* data-g diz quem acompanha o treino. Em "tres", há um gato para cada momento. O que entra sobe de trás do quadro */
-#gato{overflow:hidden}.bicho{display:none}[data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=errou] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block;animation:sobe .35s cubic-bezier(.3,1.5,.6,1)}
-.gato .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pisca 4.2s infinite}
+.bicho{display:none}[data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=errou] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block;animation:sobe .35s cubic-bezier(.3,1.5,.6,1)}
 /* "cantando", e não "canta": essa já esconde o que é só do modo Cantar */
 .gato .aberta,.cantando .fechada{display:none}.cantando .aberta{display:block}
+#cena .cantando .cabeca{animation:solta .5s ease-in-out}#cena .cantando .pata{animation:acena .25s ease-in-out 2 alternate}
+.gato .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pisca 4.2s infinite}
 .gato .rabo{animation:rabo 2.6s ease-in-out infinite alternate}
 .manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}.manhoso .olhos{animation-duration:6s}
 .energetico .rabo{animation-duration:.8s}.energetico .pata{animation:acena 1.2s ease-in-out infinite alternate}.ranzinza .rabo{animation-duration:1.6s}
@@ -63,45 +133,40 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 [data-m=feliz] .pulo{animation:pula .4s ease-out}[data-g=tres][data-m=feliz] .pulo{animation-delay:.3s}
 #gato[data-m=errou] .cabeca{animation:inclina .9s ease-in-out}
 .mansa,[data-m=errou] .seria,[data-m=feliz] .seria{display:none}[data-m=errou] .mansa,[data-m=feliz] .mansa{display:block}
-/* Em fundo escuro, um contorno claro separa os gatos do fundo */
-.contorno{display:none;fill:none;stroke:#fff4d2;stroke-linecap:round;stroke-linejoin:round}[data-contorno=sim] .contorno{display:block}
-/* bigode: só a parte do fio que passa da borda do rosto */
-[data-contorno=sim] .bigode{stroke:#fff4d2}
+/* Em fundo escuro, um contorno claro separa os gatos do fundo. bigode: só a parte do fio que passa da borda do rosto */
+.contorno{display:none;fill:none;stroke:var(--on);stroke-linecap:round;stroke-linejoin:round}[data-contorno=sim] .contorno{display:block}
+[data-contorno=sim] .bigode{stroke:var(--on)}
+
+/* ---------- 10. MOVIMENTOS ---------- */
+@keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
+@keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
 @keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
 @keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}45%{transform:translateY(-8px)}}@keyframes inclina{0%,100%{transform:none}30%,70%{transform:rotate(8deg)}}
 @keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+/* Quem pede menos movimento no aparelho vê tudo parado, mas sem perder nenhuma informação */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// Fica no começo para a página já abrir no tema certo, sem piscar
+const temaEscuro=()=>{let t;try{t=localStorage.getItem('canta-tema')}catch{}return t==='escuro'||t!=='claro'&&matchMedia('(prefers-color-scheme:dark)').matches};
+document.documentElement.dataset.theme=temaEscuro()?'dark':'light';
+</script></head><body data-tela="inicio" data-modo="canta" data-treino="uma"><main>
+<section id="inicio" aria-label="Início"><div><h1>Canta a nota</h1><p>Treina o ouvido e a voz, uma nota de cada vez.</p></div>
+<div><div id="cena"></div><p id="humor" class="depois" aria-live="polite"></p></div>
+<div class="depois"><button id="comeca">Começar por aqui</button><p id="comecaTxt"></p></div>
+<div class="depois"><p id="outrosTxt">Ou escolhe um treino</p><div id="outros"></div></div></section>
+
+<!-- mesa: o exercício e, nas telas largas, os ajustes ao lado -->
+<div id="mesa"><div>
 <header><div><h1>Canta a nota</h1><p class="canta" data-so="uma">Ouve a nota, canta igual e vê a tua voz.</p><p class="ouve" data-so="uma">Ouve a nota e diz qual é.</p>
 <p class="canta" data-so="inter">Ouve a nota e canta o intervalo pedido.</p><p class="ouve" data-so="inter">Ouve duas notas e diz qual é o intervalo.</p>
 <p class="canta" data-so="escala">Ouve a primeira nota e canta a escala.</p><p class="canta" data-so="melodia">Lê a partitura e canta a melodia.</p><p class="ouve" data-so="escala">Ouve a escala e diz qual é.</p><p class="canta" data-so="acorde">Ouve a nota e canta o acorde.</p><p class="ouve" data-so="acorde">Ouve o acorde e diz qual é.</p><p class="ouve" data-so="melodia">Ouve a melodia e escreve na partitura.</p></div>
 <svg id="gato" data-m="espera" viewBox="0 0 136 120" role="img" aria-label="Gato que reage ao teu canto"></svg></header>
 
-<style>
-/* Esconde o que é só do outro modo. O que é só de alguns treinos tem data-so no HTML e ganha a classe some */
-[data-modo=canta] .ouve,[data-modo=ouve] .canta,.some{display:none!important}
-.troca{display:flex;gap:10px;margin:0 0 10px}#palco{margin-top:14px}.troca button{flex:1}#qualTreino{display:flex;align-items:center;gap:12px;font-weight:500}#treino{flex:1}.troca [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-#notas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 18px}#notas button{border-color:var(--on);min-height:56px;padding:6px 4px;white-space:pre-line}[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
-#ditado{padding:0 18px 6px}#ditado button{border-color:var(--on);min-height:52px;padding:6px 4px}#ditado #escrita{padding:0 0 10px}#setas{display:grid;grid-template-columns:1fr 1fr;gap:10px}#conf{grid-column:1/-1}#conf:not(:disabled){background:var(--ok);border-color:var(--ok);color:var(--panel)}
-#pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 10px;color:var(--on)}[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{height:clamp(140px,21vh,220px)}
-[data-treino=acorde] #notas{padding-block:6px}@media(min-width:370px){#notas.muitos{grid-template-columns:repeat(3,1fr);gap:8px}#notas.muitos button{font-size:15px;line-height:1.2;min-height:50px}}
-#pedido,#escrita{margin:0;padding:0 18px 8px;font-size:24px;font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
-#notas .certa{background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1}#notas .errada{text-decoration:line-through}
-#palco{background:var(--panel);color:var(--on);border-radius:22px;overflow:hidden}
-.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 6px}
-.topo b{display:block;font-size:30px;line-height:1.1;font-weight:600}.topo span{font-size:15px}
-#graf{display:block;width:100%;height:clamp(150px,27vh,300px)}
-#dica{min-height:62px;padding:8px 18px 14px;font-size:21px;font-weight:500;line-height:1.25;margin:0}
-#seg{height:10px;background:var(--line)}#seg i{display:block;height:100%;width:0;background:var(--ok)}
-#pauta{width:132px;height:84px;flex:none;color:var(--on);overflow:visible}
-#braco{display:block;width:100%;max-width:520px;margin:auto;padding:12px 10px 0}#braco[hidden]{display:none}#braco:not([hidden])+#dica,[data-treino=inter] #dica,[data-treino=escala] #dica,[data-treino=melodia] #dica,[data-treino=acorde] #dica{min-height:76px}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:20px;min-height:56px}
-/* Tela estreita: o principal na linha toda e, embaixo, Ouvir de novo e Pular lado a lado */
-@media(max-width:520px){#jogo{display:grid;grid-template-columns:1fr 1fr}#jogo button{padding-inline:6px}#ir,#ref,#refEsc{grid-column:1/-1}}
-</style>
 <div class="troca" role="group" aria-label="Modo"><button id="mCanta">Cantar</button><button id="mOuve">Ouvir</button></div>
 <label id="qualTreino">Treino<select id="treino"><option value="uma">Uma nota</option><option value="inter">Intervalos</option><option value="escala">Escalas</option><option value="melodia">Solfejo</option><option value="acorde">Acordes</option></select></label>
 <section id="palco" aria-label="Treino">
-<div class="topo"><div><span data-so="uma">Nota tocada</span><span data-so="inter">Notas</span><span data-so="escala">Escala</span><span data-so="melodia">Tom</span><span data-so="acorde">Acorde</span><b id="alvo">?</b></div><svg id="pauta" data-so="uma inter" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta" style="text-align:right"><span>Tua voz</span><b id="voz">–</b></div></div>
+<div class="topo"><div><span data-so="uma">Nota tocada</span><span data-so="inter">Notas</span><span data-so="escala">Escala</span><span data-so="melodia">Tom</span><span data-so="acorde">Acorde</span><b id="alvo">?</b></div><svg id="pauta" data-so="uma inter" viewBox="0 0 132 84" aria-hidden="true"></svg><div class="canta"><span>Tua voz</span><b id="voz">–</b></div></div>
 <svg id="pautaL" data-so="escala melodia acorde" viewBox="0 0 340 112" aria-hidden="true"></svg>
 <p id="pedido" class="canta" data-so="inter escala melodia acorde"></p>
 <div id="ditado" class="ouve" data-so="melodia"><p id="escrita" aria-live="polite"></p><div id="setas" role="group" aria-label="Escrever a melodia"><button id="sobe">▲ Subir</button><button id="antes">◀ Anterior</button><button id="desce">▼ Descer</button><button id="depois">Próxima ▶</button><button id="conf">Conferir</button></div></div>
@@ -112,14 +177,10 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 <p id="dica" role="status">Toca no botão, escuta e canta de volta.</p></section>
 <div class="acoes" id="jogo"><button id="ir">Ouvir e cantar</button><button id="rep" disabled>Ouvir de novo</button><button id="pul" disabled>Pular</button><button id="ref" class="ouve" data-so="uma">Ouvir o dó</button><button id="refEsc" class="canta" data-so="escala melodia acorde" disabled>Ouvir a escala</button></div>
 
-<style>
-.placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin:0 0 20px}.placar div{padding:10px 4px;text-align:center}.placar b{display:block;font-size:32px;line-height:1.1;font-weight:600}
-/* 280px: o texto mais longo cabe inteiro no campo */
-.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.aj label{display:grid;gap:4px;font-weight:500}.aj select{width:100%}
-#visual{margin:0 0 16px}#visual[hidden]{display:none}#visual input{width:100%;height:46px;padding:4px;border:2px solid var(--ink);border-radius:14px;background:transparent;cursor:pointer}
-.nota{font-size:15px;margin:18px 0 0;max-width:62ch}
-</style>
 <div class="placar"><div><b id="ac">0</b>acertos</div><div><b id="sq">0</b>seguidas</div><div><b id="rc">0</b>recorde</div></div>
+</div>
+
+<section id="ajustes" aria-label="Ajustes">
 <div class="aj">
 <label>Instrumento<select id="inst"><option value="piano">Piano</option><option value="violao">Violão</option><option value="baixo">Baixo</option><option value="orgao">Órgão</option></select></label>
 <label>Altura da voz<select id="alt"><option value="51">Grave</option><option value="59" selected>Média</option><option value="66">Aguda</option><option value="0" hidden>Minha voz</option></select></label>
@@ -133,7 +194,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 <label data-so="escala">Tipos de escala<select id="esc"><option value="mm">Maior e menor</option><option value="todas">Com harmônica e melódica</option></select></label>
 <label data-so="inter">Direção<select id="dir"><option value="1">Acima</option><option value="-1">Abaixo</option><option value="0">Acima e abaixo</option></select></label>
 <label class="canta">Precisão<select id="prec"><option value="50">Fácil</option><option value="30">Médio</option><option value="15">Difícil</option></select></label></div>
-<div class="acoes"><button id="cal" class="canta">Achar minha altura</button><button id="ex" class="canta">Ver um exemplo</button><button id="pers" aria-expanded="false" aria-controls="visual">Personalizar</button><button id="volta">Tela inicial</button><button id="off" hidden>Desligar microfone</button></div>
+<div class="acoes" id="mais"><button id="cal" class="canta">Achar minha altura</button><button id="ex" class="canta">Ver um exemplo</button><button id="pers" aria-expanded="false" aria-controls="visual">Personalizar</button><button id="volta">Tela inicial</button><button id="off" hidden>Desligar microfone</button></div>
 <section id="visual" aria-label="Personalizar" hidden><div class="aj">
 <label>Tema<select id="tema"><option value="auto">Automático</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
 <label>Cor principal<input type="color" id="cor1"></label>
@@ -147,6 +208,7 @@ header p{margin:6px 0 14px}#gato{width:clamp(100px,28vw,160px);flex:none;display
 <p class="nota ouve" data-so="escala">Difícil? Presta atenção na terceira nota: na escala maior ela fica mais longe da primeira e soa mais clara. Só vale ponto acertar de primeira.</p>
 <p class="nota ouve" data-so="inter">Difícil? Canta baixinho da primeira nota até a segunda e conta os passos. Só vale ponto acertar de primeira.</p>
 <p class="nota ouve" data-so="uma">Difícil? Ouve o dó e compara com a nota. Só vale ponto acertar de primeira. Este modo não usa o microfone.</p>
+</section></div>
 </main>
 <script>
 {
