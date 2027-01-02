@@ -13,7 +13,7 @@
  /* cores: amarelo do coração, tinta verde-escura, coral para a voz. pinta() troca algumas quando a pessoa personaliza */
  --bg:#f8c93e;--ink:#10312e;--panel:#10312e;--line:#2f5551;--on:#fff4d2;--voz:#ff7a5c;--ok:#8fe3a8;--btn:#10312e;--btnink:#fff4d2;--pelo:#12312c;
  /* espaços: sempre múltiplos de 4 */
- --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;
+ --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:48px;
  /* letras: em rem, para acompanhar quem aumenta a letra no aparelho (1rem = 16px) */
  --t1:.9375rem;--t2:1.0625rem;--t3:1.25rem;--t4:1.5rem;--t5:2rem;
  /* cantos e menor altura de um alvo de toque */
@@ -31,7 +31,7 @@
 /* ---------- 2. BASE ---------- */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t2)/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
-main{max-width:860px;margin:auto;padding:var(--e5) var(--e4) var(--e7)}
+main{max-width:860px;margin:auto;padding:var(--e5) var(--e4) var(--e6)}
 h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;font-weight:600;margin:0}
 p{margin:0;text-wrap:pretty}
 button,select,input{font:500 var(--t2)/1.2 Fredoka,system-ui,sans-serif;min-height:var(--toque);border-radius:var(--r1);border:2px solid var(--ink);background:transparent;color:inherit;padding:var(--e2) var(--e4);cursor:pointer}
@@ -42,8 +42,11 @@ input[type=color]{display:block;width:100%;height:var(--toque);padding:var(--e1)
 /* Estados. Ao tocar, o botão responde na hora (0s) e só a volta é suave. O véu por cima é da cor do próprio texto */
 button{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform var(--rapido) var(--curva)}
 button::after{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border-radius:inherit;background:currentColor;opacity:0;pointer-events:none;transition:opacity var(--rapido) var(--curva)}
-@media(hover:hover){button:hover:not(:disabled)::after{opacity:.1}select:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}}
-button:active:not(:disabled){transform:scale(.97);transition-duration:0s}button:active:not(:disabled)::after{opacity:.2;transition-duration:0s}
+@media(hover:hover){
+ button:hover:not(:disabled)::after{opacity:.1}
+ select:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}}
+button:active:not(:disabled){transform:scale(.97);transition-duration:0s}
+button:active:not(:disabled)::after{opacity:.2;transition-duration:0s}
 #ir:active:not(:disabled),#comeca:active:not(:disabled),#conf:active:not(:disabled){transform:scale(.985)}
 button:disabled,select:disabled{opacity:.45;cursor:default}
 /* esperando a pessoa liberar o microfone: uma rodinha, que só aparece se demorar */
@@ -59,20 +62,27 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 
 /* ---------- 4. TELA INICIAL ---------- */
 #inicio{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;gap:var(--e5);text-align:center;max-width:460px;margin:auto}
-#inicio p{text-wrap:balance}#inicio h1{font-size:clamp(2.5rem,12vw,3.75rem);margin-bottom:var(--e1)}
+#inicio p{text-wrap:balance}
+#inicio h1{font-size:clamp(2.5rem,12vw,3.75rem);margin-bottom:var(--e1)}
 #cena svg{display:block;width:100%;overflow:visible}
 /* Sem a caixa do navegador em volta do gato. No teclado, um anel mostra qual está escolhido */
-#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.anel{fill:none;stroke:var(--ink);stroke-width:6;opacity:0;pointer-events:none}#cena .lugar:focus-visible .anel{opacity:1}
-.tecla{fill:#fff;stroke:var(--pelo);stroke-width:5}.tecla .luz{fill:var(--ok);opacity:0;transition:opacity var(--rapido) var(--curva)}/* minha: a tecla do gato que vai junto no treino */
+#cena .lugar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.anel{fill:none;stroke:var(--ink);stroke-width:6;opacity:0;pointer-events:none}
+#cena .lugar:focus-visible .anel{opacity:1}
+.tecla{fill:#fff;stroke:var(--pelo);stroke-width:5}
+.tecla .luz{fill:var(--ok);opacity:0;transition:opacity var(--rapido) var(--curva)}/* minha: a tecla do gato que vai junto no treino */
 .tecla.toca .luz,.tecla.minha .luz{opacity:1}
 .voa{font-size:56px;fill:var(--ink);opacity:0;animation:voa 1.5s ease-out;pointer-events:none}
 #humor{margin-top:var(--e3);font-weight:500}
 #comeca{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-size:var(--t3);min-height:64px;width:100%}
-#comecaTxt{margin-top:var(--e2)}#comecaTxt,#outrosTxt{font-size:var(--t1)}
+#comecaTxt{margin-top:var(--e2)}
+#comecaTxt,#outrosTxt{font-size:var(--t1)}
 /* A largura máxima deixa três botões em cima e dois embaixo em qualquer tela */
-#outros{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:var(--e2) auto 0;max-width:340px}#outros button{font-size:var(--t1);border-width:1px;padding:var(--e1) var(--e3)}
+#outros{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:var(--e2) auto 0;max-width:340px}
+#outros button{font-size:var(--t1);border-width:1px;padding:var(--e1) var(--e3)}
 /* Durante a abertura, só o título e os gatos. O resto já tem o lugar guardado, para nada pular */
-#inicio .depois{transition:opacity var(--lento) var(--curva),transform var(--lento) var(--curva)}#inicio.abertura .depois{opacity:0;transform:translateY(14px);visibility:hidden}
+#inicio .depois{transition:opacity var(--lento) var(--curva),transform var(--lento) var(--curva)}
+#inicio.abertura .depois{opacity:0;transform:translateY(14px);visibility:hidden}
 #inicio.abertura .entra{animation:pousa .5s var(--mola) backwards}
 
 /* ---------- 5. TREINO: topo, modo e treino escolhido ---------- */
@@ -81,45 +91,58 @@ header p{margin:var(--e1) 0 var(--e3)}
 #gato{width:clamp(100px,28vw,160px);flex:none;display:block;margin-bottom:-4px;overflow:hidden}
 /* uma chave só: o fundo escuro desliza até o modo escolhido */
 .troca{position:relative;display:flex;border:2px solid var(--ink);border-radius:var(--r1)}
-.troca::before{content:"";position:absolute;top:-2px;bottom:-2px;left:-2px;width:calc(50% + 2px);border-radius:var(--r1);background:var(--btn);transition:transform var(--medio) var(--curva)}[data-modo=ouve] .troca::before{transform:translateX(100%)}
-.troca button::after{top:0;right:0;bottom:0;left:0;border-radius:12px}.troca button{flex:1;min-height:44px;border:0}.troca [aria-pressed=true]{color:var(--btnink)}
-#qualTreino{display:flex;align-items:center;gap:var(--e3);margin:var(--e2) 0 var(--e4);font-weight:500}#treino{flex:1}
+.troca::before{content:"";position:absolute;top:-2px;bottom:-2px;left:-2px;width:calc(50% + 2px);border-radius:var(--r1);background:var(--btn);transition:transform var(--medio) var(--curva)}
+[data-modo=ouve] .troca::before{transform:translateX(100%)}
+.troca button::after{top:0;right:0;bottom:0;left:0;border-radius:12px}
+.troca button{flex:1;min-height:44px;border:0}
+.troca [aria-pressed=true]{color:var(--btnink)}
+#qualTreino{display:flex;align-items:center;gap:var(--e3);margin:var(--e2) 0 var(--e4);font-weight:500}
+#treino{flex:1}
 
 /* ---------- 6. PAINEL DO EXERCÍCIO ---------- */
-#palco{position:relative;--foco:var(--on);background:var(--panel);color:var(--on);border-radius:var(--r2);overflow:hidden}
+#palco{position:relative;scroll-margin-top:var(--e2);--foco:var(--on);background:var(--panel);color:var(--on);border-radius:var(--r2);overflow:hidden}
 #palco button{border-color:var(--on)}
 /* no acerto, o painel todo ganha uma moldura verde, que dá para ver de longe */
-#palco::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border:4px solid var(--ok);border-radius:inherit;opacity:0;pointer-events:none;transition:opacity var(--medio) var(--curva)}#palco[data-m=feliz]::after{opacity:1}
+#palco::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border:4px solid var(--ok);border-radius:inherit;opacity:0;pointer-events:none;transition:opacity var(--medio) var(--curva)}
+#palco[data-m=feliz]::after{opacity:1}
 .topo{display:flex;align-items:center;gap:var(--e3);padding:var(--e4) var(--e4) var(--e2)}
 /* os dois lados têm largura própria: a partitura do meio não anda quando o nome da nota muda */
-.topo>div{flex:1 1 0}.topo>.canta{flex:none;width:60px;text-align:right}
-.topo b{display:block;transform-origin:0 50%;font-size:var(--t5);line-height:1.1;font-weight:600}.topo span{display:block;font-size:var(--t1);white-space:nowrap}
-#pauta{width:132px;height:84px;flex:none;overflow:visible}
+.topo>div{flex:1 1 0;min-width:min-content}
+.topo>.canta{flex:none;width:4rem;text-align:right}
+.topo b{display:block;transform-origin:0 50%;font-size:var(--t5);line-height:1.1;font-weight:600}
+.topo span{display:block;font-size:var(--t1);white-space:nowrap}
+#pauta{width:132px;height:84px;overflow:visible}
 #pautaL{display:block;overflow:visible;width:100%;max-width:520px;margin:auto;padding:0 var(--e2)}
 #pedido,#escrita{padding:0 var(--e4) var(--e2);font-size:var(--t4);font-weight:600;line-height:1.2;min-height:37px;color:var(--ok)}
-/* o gráfico fica com a altura que sobra (--resto é tudo o que vem antes e o botão), para o botão principal aparecer sem rolar */
-#graf{--resto:536px;display:block;width:100%;height:clamp(120px,27vh,300px);height:clamp(120px,calc(100svh - var(--resto)),300px)}
-[data-treino=inter] #graf{--resto:572px}[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{--resto:630px;max-height:220px}
-#seg{height:8px;background:var(--line)}#seg i{display:block;height:100%;background:var(--ok);transform:scaleX(0);transform-origin:0 0}
+/* o gráfico cresce em telas altas, com o que sobra depois do resto do painel. --menor é o mínimo: é nele que a pessoa canta */
+#graf{--resto:32.5rem;display:block;width:100%;--menor:168px;height:clamp(var(--menor),27vh,300px);height:clamp(var(--menor),calc(100svh - var(--resto)),300px)}
+[data-treino=escala] #graf,[data-treino=melodia] #graf,[data-treino=acorde] #graf{--resto:39rem;--menor:152px;max-height:220px}
+#seg{height:8px;background:var(--line)}
+#seg i{display:block;height:100%;background:var(--ok);transform:scaleX(0);transform-origin:0 0}
 #braco{display:block;width:100%;max-width:520px;margin:auto;padding:var(--e3) var(--e2) 0}
 /* a altura já conta com a frase mais comprida, para os botões de baixo não saírem do lugar */
-#dica{display:flex;align-items:center;min-height:82px;padding:var(--e4);font-size:var(--t3);font-weight:500;line-height:1.25}
-/* certo, erro e microfone: um desenho na frente da frase. Nunca só a cor */
+#dica{display:flex;align-items:center;--linhas:2;min-height:calc(var(--linhas)*1.25em + 2*var(--e4));padding:var(--e4);font-size:var(--t3);font-weight:500;line-height:1.25}
+/* certo, erro e microfone: um desenho na frente da frase. Nunca só a cor. O coral fica só para a voz */
 #dica[data-tom]::before,#notas .certa::before,#notas .errada::before{content:"";flex:none;background:var(--cor);-webkit-mask:var(--desenho) center/contain no-repeat;mask:var(--desenho) center/contain no-repeat}
 #dica[data-tom]::before{width:28px;height:28px;margin-right:var(--e3);animation:surge var(--medio) var(--mola)}
-[data-tom=certo]{--cor:var(--ok);--desenho:var(--i-certo)}[data-tom=erro]{--cor:var(--voz);--desenho:var(--i-erro)}[data-tom=mic]{--cor:var(--voz);--desenho:var(--i-mic)}
+[data-tom=certo]{--cor:var(--ok);--desenho:var(--i-certo)}
+[data-tom=erro]{--cor:var(--on);--desenho:var(--i-erro)}
+[data-tom=mic]{--cor:var(--on);--desenho:var(--i-mic)}
 .surge{animation:surge var(--medio) var(--mola)}
 
 /* respostas do modo Ouvir */
 #notas{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e2);padding:var(--e2) var(--e4)}
 #notas button{min-height:56px;padding:var(--e1);white-space:pre-line}
-[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
+[data-treino=inter] #notas{grid-template-columns:repeat(3,1fr)}
+[data-treino=escala] #notas,[data-treino=acorde] #notas{grid-template-columns:1fr 1fr}
 #notas .certa::before,#notas .errada::before{position:absolute;top:5px;right:5px;width:14px;height:14px}
 #notas .certa{--cor:var(--panel);--desenho:var(--i-certo);background:var(--ok);border-color:var(--ok);color:var(--panel);opacity:1;animation:confirma var(--medio) var(--mola)}
-#notas .errada{--cor:var(--voz);--desenho:var(--i-erro);border-color:var(--voz);text-decoration:line-through;opacity:.8;animation:nega var(--lento) ease-out}
+#notas .errada{--cor:var(--on);--desenho:var(--i-erro);background:var(--line);border-color:var(--line);text-decoration:line-through;opacity:1;animation:nega var(--lento) ease-out}
 /* escrever a melodia */
-#ditado{padding:0 var(--e4) var(--e2)}#escrita{padding-inline:0}
-#setas{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}#conf{grid-column:1/-1}
+#ditado{padding:0 var(--e4) var(--e2)}
+#escrita{padding-inline:0}
+#setas{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}
+#conf{grid-column:1/-1}
 #conf:not(:disabled){background:var(--ok);border-color:var(--ok);color:var(--panel)}
 
 /* ---------- 7. BOTÕES DO JOGO, PLACAR E AJUSTES ---------- */
@@ -127,49 +150,72 @@ header p{margin:var(--e1) 0 var(--e3)}
 #ir{background:var(--btn);color:var(--btnink);border-color:var(--btn);flex:1 1 220px;font-size:var(--t3);min-height:56px}
 #ir:disabled:not([aria-busy=true]){background:transparent;color:var(--ink);border-color:var(--ink)}
 .placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin-bottom:var(--e5)}
-.placar div{padding:var(--e3) var(--e1);text-align:center}.bate{animation:bate var(--lento) var(--curva)}.placar b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}
+.placar div{padding:var(--e3) var(--e1);text-align:center}
+.bate{animation:bate var(--lento) var(--curva)}
+.placar b{display:block;font-size:var(--t5);line-height:1.1;font-weight:600}
 /* 280px: o texto mais longo cabe inteiro no campo */
-.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--e4)}#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--e4)}
+#visual .aj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .aj label{display:grid;gap:var(--e1);font-weight:500}
-#ajustes>*+*{margin-top:var(--e4)}#visual .acoes,#visual .nota{margin-top:var(--e4)}
-#mais{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}#mais button{padding-inline:var(--e1)}#off{grid-column:1/-1}
-#mais button,#visual button{font-size:var(--t1)}[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#ajustes>*+*{margin-top:var(--e4)}
+#visual .acoes,#visual .nota{margin-top:var(--e4)}
+#mais{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+#mais button{padding-inline:var(--e1)}
+#off{grid-column:1/-1}
+#mais button,#visual button{font-size:var(--t1)}
+[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* ---------- 8. TELAS ESTREITAS E LARGAS ---------- */
-@media(min-width:370px){#notas.muitos{grid-template-columns:repeat(3,1fr)}#notas.muitos button{font-size:var(--t1)}}
+@media(min-width:370px){
+ #notas.muitos{grid-template-columns:repeat(3,1fr)}
+ #notas.muitos button{font-size:var(--t1)}}
 /* Estreita: o principal na linha toda e, embaixo, os outros lado a lado */
 @media(max-width:520px){
- /* menos folga em cima, para o botão principal aparecer sem rolar */
- main{padding-top:var(--e4)}header p{min-height:3em;margin-bottom:var(--e2)}
- .topo{padding-top:var(--e3)}
- .topo{gap:var(--e2)}:is([data-treino=inter],[data-treino=escala],[data-treino=acorde]) .topo b{font-size:clamp(1.125rem,5.6vw,var(--t4));line-height:1.15}
- #dica{min-height:99px;padding-block:var(--e3)}#dica[data-tom]::before{width:24px;height:24px;margin-right:var(--e2)}
- #jogo{display:grid;grid-template-columns:1fr 1fr}#jogo button{padding-inline:var(--e1)}#ir,#ref,#refEsc{grid-column:1/-1}}
-/* Bem estreita: frase um pouco menor, para a resposta mais comprida caber em três linhas */
-@media(max-width:380px){#dica{font-size:var(--t2);min-height:88px}}
+ /* menos folga em cima, para o exercício ficar mais perto do topo */
+ main{padding-top:var(--e4)}
+ header p{min-height:3em;margin-bottom:var(--e2)}
+ .topo{padding-top:var(--e3);gap:var(--e2)}
+ :is([data-treino=inter],[data-treino=escala],[data-treino=acorde]) #alvo{font-size:clamp(1.125rem,5.6vw,var(--t4));line-height:1.15}
+ #dica{--linhas:3;min-height:calc(var(--linhas)*1.25em + 2*var(--e3));padding-block:var(--e3)}
+ #dica[data-tom]::before{width:24px;height:24px;margin-right:var(--e2)}
+ #jogo{display:grid;grid-template-columns:1fr 1fr}
+ #jogo button{padding-inline:var(--e1)}
+ #ir,#ref,#refEsc{grid-column:1/-1}}
+/* Bem estreita: só a frase final do acerto, que se lê de perto, fica um pouco menor para caber no mesmo lugar */
+@media(max-width:380px){#dica[data-tom=certo]{font-size:var(--t2);min-height:calc(3*1.25*var(--t3) + 2*var(--e3))}}
 /* Larga: os ajustes ficam ao lado do exercício, à mão, começando na altura do botão Cantar */
 @media(min-width:1024px){
  [data-tela=treino] main{max-width:1120px}
- #mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--e7);align-items:start}
- #ajustes{padding-top:137px}#ajustes .aj{gap:var(--e3)}
+ #mesa{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--e6);align-items:start}
+ #ajustes{padding-top:calc(160px*120/136 - 4px)}/* a altura do gato */
+ #ajustes .aj{gap:var(--e3)}
  :is([data-treino=uma],[data-treino=inter]) .topo>.canta{flex:1 1 0}}
 
 /* ---------- 9. GATOS ---------- */
 /* data-g diz quem acompanha o treino. Em "tres", há um gato para cada momento. O que entra sobe de trás do quadro */
-.bicho{display:none}[data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=errou] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block;animation:sobe var(--lento) var(--mola)}
+.bicho{display:none}
+[data-g=tres][data-m=espera] .manhoso,[data-g=tres][data-m=feliz] .energetico,[data-g=tres][data-m=errou] .ranzinza,[data-g=manhoso] .manhoso,[data-g=energetico] .energetico,[data-g=ranzinza] .ranzinza{display:block;animation:sobe var(--lento) var(--mola)}
 /* "cantando", e não "canta": essa já esconde o que é só do modo Cantar */
-.gato .aberta,.cantando .fechada{display:none}.cantando .aberta{display:block}
-#cena .cantando .cabeca{animation:solta .5s ease-in-out}#cena .cantando .pata{animation:acena .25s ease-in-out 2 alternate}
+.gato .aberta,.cantando .fechada{display:none}
+.cantando .aberta{display:block}
+#cena .cantando .cabeca{animation:solta .5s ease-in-out}
+#cena .cantando .pata{animation:acena .25s ease-in-out 2 alternate}
 .gato .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pisca 4.2s infinite}
 .gato .rabo{animation:rabo 2.6s ease-in-out infinite alternate}
-.manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}.manhoso .olhos{animation-duration:6s}
-.energetico .rabo{animation-duration:.8s}.energetico .pata{animation:acena 1.2s ease-in-out infinite alternate}.ranzinza .rabo{animation-duration:1.6s}
+.manhoso .cabeca{animation:embala 3.4s ease-in-out infinite alternate}
+.manhoso .olhos{animation-duration:6s}
+.energetico .rabo{animation-duration:.8s}
+.energetico .pata{animation:acena 1.2s ease-in-out infinite alternate}
+.ranzinza .rabo{animation-duration:1.6s}
 /* A reação é curta e igual para os três: um pulinho no acerto, a cabeça inclinada no erro. Nunca com cara de reprovação */
-[data-m=feliz] .pulo{animation:pula .4s ease-out}[data-g=tres][data-m=feliz] .pulo{animation-delay:.3s}
+[data-m=feliz] .pulo{animation:pula .4s ease-out}
+[data-g=tres][data-m=feliz] .pulo{animation-delay:.3s}
 #gato[data-m=errou] .cabeca{animation:inclina .9s ease-in-out}
-.mansa,[data-m=errou] .seria,[data-m=feliz] .seria{display:none}[data-m=errou] .mansa,[data-m=feliz] .mansa{display:block}
+.mansa,[data-m=errou] .seria,[data-m=feliz] .seria{display:none}
+[data-m=errou] .mansa,[data-m=feliz] .mansa{display:block}
 /* Em fundo escuro, um contorno claro separa os gatos do fundo. bigode: só a parte do fio que passa da borda do rosto */
-.contorno{display:none;fill:none;stroke:var(--on);stroke-linecap:round;stroke-linejoin:round}[data-contorno=sim] .contorno{display:block}
+.contorno{display:none;fill:none;stroke:var(--on);stroke-linecap:round;stroke-linejoin:round}
+[data-contorno=sim] .contorno{display:block}
 [data-contorno=sim] .bigode{stroke:var(--on)}
 
 /* ---------- 10. MOVIMENTOS ---------- */
@@ -177,13 +223,26 @@ header p{margin:var(--e1) 0 var(--e3)}
    No painel só o conteúdo se mexe: o fundo escuro fica firme e não pisca */
 .entra-tela,#palco.entra>*,#ajustes.entra,#visual{animation:entra var(--lento) var(--curva)}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
-@keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
+@keyframes solta{40%{transform:translateY(-22px) scale(1.03)}}
+@keyframes pousa{from{opacity:0;transform:translateY(-70px)}}
 @keyframes voa{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(28px,-110px) rotate(14deg)}}
-@keyframes sobe{from{transform:translateY(115px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
-@keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}@keyframes pula{0%,100%{transform:none}45%{transform:translateY(-8px)}}@keyframes inclina{0%,100%{transform:none}30%,70%{transform:rotate(8deg)}}
-@keyframes surge{from{opacity:0;transform:scale(.7)}}@keyframes confirma{from{transform:scale(.92)}}@keyframes nega{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}@keyframes bate{40%{transform:scale(1.25)}}
-@keyframes gira{to{transform:rotate(1turn)}}@keyframes aparece{from{opacity:0}}
+@keyframes sobe{from{transform:translateY(115px)}}
+@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes pisca{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes embala{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
+@keyframes pula{0%,100%{transform:none}45%{transform:translateY(-8px)}}
+@keyframes inclina{0%,100%{transform:none}30%,70%{transform:rotate(8deg)}}
+@keyframes surge{from{opacity:0;transform:scale(.7)}}
+@keyframes confirma{from{transform:scale(.92)}}
+@keyframes nega{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@keyframes bate{40%{transform:scale(1.25)}}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes aparece{from{opacity:0}}
 @keyframes acena{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+/* Alto contraste do Windows: ele troca os fundos, então os desenhos e o modo escolhido são marcados de outro jeito */
+@media(forced-colors:active){
+ #dica::before,#notas button::before{background:CanvasText!important}
+ .troca [aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
 /* Quem pede menos movimento no aparelho vê tudo parado, mas sem perder nenhuma informação */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -293,21 +352,22 @@ function som(m,espera=0,corta=0,forca=.5){const r=INST[$('inst').value],c=audio(
   o.connect(v).connect(g);o.start(t);o.stop(fim+.1)})}
 
 // ---------- 2. MICROFONE ----------
-async function mic(){if(fluxo)return true;audio();espera(true);
+async function mic(){if(fluxo)return true;if(pedindo)return false;audio();marcaPedindo(true);
  try{if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotFoundError'});
   sessao('play-and-record');
   fluxo=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);ctx.createMediaStreamSource(fluxo).connect(an);$('off').hidden=false;fluxo.getTracks().forEach(t=>t.onended=pausa);telaAcesa();if(ouve()){desligaMic();return false}return true}
  catch(e){if(!ouve())dica(e.name==='NotFoundError'?'Não achei um microfone neste aparelho.':'O microfone não foi liberado aqui. Se estiver num aplicativo, abre o link no navegador.','mic');return false}
- finally{espera(false)}}
-const espera=sim=>{for(const i of['ir','cal'])$(i).setAttribute('aria-busy',sim)}; // enquanto o navegador pergunta do microfone
+ finally{marcaPedindo(false)}}
+// Enquanto o navegador pergunta do microfone: um pedido por vez, senão um segundo microfone ficaria ligado sem ninguém para desligar
+let pedindo=false;function marcaPedindo(sim){pedindo=sim;$('ir').setAttribute('aria-busy',sim)}
 // Enquanto a pessoa canta ela não toca na tela, e o celular apagaria sozinho
 let acesa=null;async function telaAcesa(){try{const l=await navigator.wakeLock?.request('screen');if(fluxo)acesa=l;else l?.release()}catch{}}
 // Ao bloquear o celular ou trocar de aplicativo, o microfone pode voltar mudo. Por isso ele é desligado, e o botão liga de novo
 function pausa(){if(!fluxo)return;desligaMic();para();dica('Fizemos uma pausa. Toca no botão para continuar.')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
 function desligaMic(){fluxo?.getTracks().forEach(t=>t.stop());fluxo=an=null;$('off').hidden=true;acesa?.release().catch(()=>{});acesa=null;sessao('playback')}
-$('off').onclick=()=>{desligaMic();para();dica('Microfone desligado.')};
+$('off').onclick=()=>{desligaMic();para();dica('Microfone desligado.');if(teclado)$('ir').focus()};
 
 // ---------- 3. ACHAR A NOTA NA VOZ (método McLeod): compara a onda com ela mesma deslocada e procura onde mais se parece ----------
 // Método de Philip McLeod e Geoff Wyvill ("A Smarter Way to Find Pitch"). Referência: biblioteca Pitchy, de Ian Johnson (licença MIT)
@@ -335,8 +395,10 @@ const dobra=x=>((x+6)%12+12)%12-6; // aceita qualquer oitava
 const distancia=m=>{const meio=base==null?alvo:(base+alvo)/2;return dobra(m-meio)+meio-alvo};
 
 // ---------- 4. JOGO ----------
+document.addEventListener('touchstart',()=>{},{passive:true}); // o Safari do iPhone só mostra o botão apertado se a página escutar o toque
 // Quem usa o teclado não pode perder o lugar quando um botão some ou desliga. Com o dedo ou o mouse, isso não muda nada
-let teclado=false;addEventListener('keydown',()=>teclado=true,true);addEventListener('pointerdown',()=>teclado=false,true);
+let teclado=false;addEventListener('keydown',e=>{teclado=true;if(e.repeat&&e.key==='Enter')e.preventDefault()},true); // Enter segurado não pode responder sozinho
+addEventListener('pointerdown',()=>teclado=false,true);
 const foca=e=>{if(teclado&&e&&!$('ajustes').contains(document.activeElement))e.focus()};
 const baixo=()=>$('inst').value==='baixo';
 // tom: 'certo', 'erro' ou 'mic' põe um desenho na frente da frase
@@ -466,13 +528,15 @@ function toca(){cala();tr().toca();
 function nova(){estado='tocando';tr().sorteia();
  usaBemol=escAlvo.a<0||escBase?.a<0||seq.some(n=>n.a<0);errou=ajudou=false;$('alvo').textContent=tr().titulo(false);$('pedido').textContent=tr().pedido();pauta(escBase);braco(null,emSerie()?tonica.m:base);
  $('ir').textContent=tr().proximo;$('ir').disabled=true;$('rep').disabled=$('pul').disabled=$('refEsc').disabled=false;toca();botoes();foca(!ouve()?$('rep'):ditado()?$('sobe'):$('notas').firstChild)}
-$('ir').onclick=async()=>{exemplo=0;$('ir').disabled=true;if(ouve()||await mic())nova();else $('ir').disabled=false};
+$('ir').onclick=async()=>{exemplo=0;$('ir').disabled=true;if(ouve()||await mic())nova();else $('ir').disabled=false;vePainel()};
 $('rep').onclick=()=>{if(alvo==null)return;if(estado==='mostra'){cala();tr().repete?.()}else toca()};
 $('pul').onclick=()=>{perdeSeguidas();mostra();gato('errou');dica(tr().resposta()+' '+tr().outro)};
-$('cal').onclick=async()=>{if(!await mic())return;para();calib=[];estado='calibra';dica('Canta "ááá" numa nota confortável, sem forçar.')};
-$('ex').onclick=()=>{audio();exemplo=performance.now();nova();$('ir').disabled=false};
+$('cal').onclick=async()=>{if(!await mic())return vePainel();para();calib=[];estado='calibra';dica('Canta "ááá" numa nota confortável, sem forçar.');vePainel()};
+// No celular, quem começa precisa ver o painel: se ele não está inteiro na tela, a página rola até ele
+function vePainel(){const r=$('palco').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('palco').scrollIntoView({block:'start',behavior:calmo.matches?'auto':'smooth'})}
+$('ex').onclick=()=>{audio();exemplo=performance.now();nova();$('ir').disabled=false;vePainel()};
 function mostra(){estado='mostra';$('pedido').textContent=emSerie()?'':tr().pedido();$('alvo').textContent=tr().titulo(true);anima($('alvo'),'surge');pauta(escBase,escAlvo);botoes();$('ir').disabled=false;$('pul').disabled=true;$('rep').disabled=!tr().repete;foca($('ir'))}
-function acertou(){const ex=exemplo;let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`,'certo');return}
+function acertou(){const ex=exemplo;let onde='';if(emSerie()){grau=seq.length;braco(ditado()||acorde()&&ouve()?null:alvo,tonica.m)}else if(baixo())onde=' '+braco(alvo,base);mostra();gato('feliz');if(ex){exemplo=0;$('palco').dataset.m='espera';dica(`${tr().resposta()}${onde} É assim que funciona, agora é contigo!`,'certo');return}
  if(ajudou){dica(`Completa! ${tr().resposta()} Tenta a próxima sem ouvir antes.`,'certo');return}
  if(errou){dica(`Agora sim! ${tr().resposta()}${onde}`,'certo');return}
  ponto();dica(`Isso! ${tr().resposta()}${onde}`,'certo')}
@@ -505,7 +569,7 @@ function pinta(){const escuro=temaEscuro(),p=cor(0),s=cor(1),v={};raiz.dataset.t
   v.btnink=legivel(v.btn,escuro?v.panel:CREME,CREME)}
  for(const k of['bg','ink','panel','line','btn','btnink'])v[k]?raiz.style.setProperty('--'+k,v[k]):raiz.style.removeProperty('--'+k);
  raiz.dataset.contorno=contraste(v.bg||(escuro?'#0c2624':ORIG[0]),'#12312c')<3?'sim':'nao'; // fundo escuro: os gatos ganham contorno
- const css=getComputedStyle(raiz),c=k=>css.getPropertyValue('--'+k).trim();cores={grade:c('line'),ok:c('ok'),voz:c('voz'),on:c('on')};desenhado=''; // as cores do gráfico são as mesmas do CSS
+ const css=getComputedStyle(raiz),c=k=>css.getPropertyValue('--'+k).trim();cores={grade:c('line'),ok:c('ok'),voz:c('voz'),on:c('on'),panel:c('panel')};desenhado=''; // as cores do gráfico são as mesmas do CSS
  document.querySelector('[name=theme-color]').content=c('bg')}
 $('tema').value={claro:'claro',escuro:'escuro'}[le('tema')]||'auto';
 $('tema').onchange=e=>{guarda('tema',e.target.value);pinta()};
@@ -606,7 +670,7 @@ function pautaLarga(){const{sol,x,espaco}=lugarLargo(),fim=estado==='mostra',vis
  for(const[l,s]of arm.some(a=>a<0)?BEMOIS:SUSTENIDOS)if(arm[l]){h+=sinal(arm[l],xa,s-(sol?0:2),'var(--on)');xa+=9}
  if(ditado()&&!fim)for(let i=0;i<seq.length;i++){const X=x+i*espaco,d=escrito[i],c=conferido[i]; // o que a pessoa escreveu: a coluna da vez fica destacada
   h=`<rect x="${X-19}" y="6" width="38" height="100" rx="8" style="fill:var(--line)" opacity="${i===vez?.9:.25}"/>`+h;
-  if(d!=null){h+=bolinha(notaDoGrau(d),X,c?'var(--ok)':'var(--on)',sol,arm[notaDoGrau(d).l]);if(c===false)h+=`<text x="${X}" y="4" font-size="20" font-weight="600" text-anchor="middle" style="fill:var(--voz)">×</text>`}}
+  if(d!=null){h+=bolinha(notaDoGrau(d),X,c?'var(--ok)':'var(--on)',sol,arm[notaDoGrau(d).l]);if(c===false)h+=`<text x="${X}" y="4" font-size="20" font-weight="600" text-anchor="middle" style="fill:var(--on)">×</text>`}}
  // ouvindo uma escala, antes da resposta, só a tônica aparece
  else (visivel?seq:tonicaVisivel()?seq.slice(0,1):[]).forEach((n,i)=>h+=`<g opacity="${i>grau&&!fim?.45:1}">${bolinha(n,x+i*espaco,visivel&&(i<grau||fim&&(ditado()||acorde()&&ouve()))?'var(--ok)':'var(--on)',sol,arm[n.l])}</g>`);
  if(acorde()&&fim)seq.forEach((n,i)=>h+=bolinha(n,x+seq.length*espaco+18,'var(--ok)',sol,0,i%2*11)); // o acorde empilhado
@@ -630,10 +694,11 @@ const ro=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.cl
 function desenha(t,tol){g.clearRect(0,0,W,H);const u=H/9,Y=v=>H/2-v*u,x=W-70;
  for(let i=-4;i<=4;i++){g.globalAlpha=.5;g.fillStyle=cores.grade;g.fillRect(0,Y(i)-.5,W,1)}
   g.globalAlpha=.3;g.fillStyle=cores.ok;g.fillRect(0,Y(tol),W,2*tol*u);g.globalAlpha=1;g.fillRect(0,Y(0)-1,W,2);
- g.font='500 15px Fredoka,sans-serif';g.fillStyle=cores.on;g.fillText('mais agudo',16,20);g.fillText('mais grave',16,H-12);
  g.strokeStyle=cores.voz;g.lineWidth=5;g.lineJoin=g.lineCap='round';g.beginPath();let lig=false,py=0;
  for(const p of trilha){if(p.v==null){lig=false;continue}const v=Math.max(-4.3,Math.min(4.3,p.v)),px=x-(t-p.t)*x/5000;if(lig&&Math.abs(v-py)<3)g.lineTo(px,Y(v));else g.moveTo(px,Y(v));lig=true;py=v}g.stroke();
- const z=trilha[trilha.length-1];if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.beginPath();g.arc(x-(t-z.t)*x/5000,Y(v),11,0,7);g.fillStyle=Math.abs(z.v)<=tol?cores.ok:cores.voz;g.fill()}}
+ const z=trilha[trilha.length-1];if(z&&z.v!=null&&t-z.t<200){const v=Math.max(-4.3,Math.min(4.3,z.v));g.beginPath();g.arc(x,Y(v),11,0,7);g.fillStyle=Math.abs(z.v)<=tol?cores.ok:cores.voz;g.fill()}
+ // as legendas vêm por último, com um contorno da cor do painel, para a linha nunca riscar o texto
+ g.font='500 15px Fredoka,sans-serif';g.strokeStyle=cores.panel;g.lineWidth=6;g.fillStyle=cores.on;for(const[texto,y]of[['mais agudo',20],['mais grave',H-12]]){g.strokeText(texto,16,y);g.fillText(texto,16,y)}}
 // O desenho acompanha a tela enquanto a linha anda. Parado, só desenha de novo se algo mudou, para poupar bateria
 let desenhado='';document.fonts?.ready.then(()=>desenhado='');
 function passo(t){requestAnimationFrame(passo);if(ouve())return;const tol=$('prec').value/100,dt=Math.min(100,t-antes);if(dt>=30){antes=t;escuta(t,dt,tol)}
